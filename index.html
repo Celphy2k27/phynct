@@ -894,31 +894,27 @@
             playOmnitrixBeep();
         }
 
-        // Web Audio API Synthesized Sci-Fi Dial Beep (Zero external audio files needed)
+        // Custom Ben 10 Hero Time & Timeout Toggle Audio
+        const heroAudio = new Audio('herotime.mp3');
+        const timeoutAudio = new Audio('timeout.mp3');
+        let isHeroMode = false;
+
         function playOmnitrixBeep() {
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                const ctx = new AudioCtx();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
+            // Stop any currently playing sound so they don't overlap
+            heroAudio.pause();
+            heroAudio.currentTime = 0;
+            timeoutAudio.pause();
+            timeoutAudio.currentTime = 0;
 
-                osc.type = "triangle";
-                osc.frequency.setValueAtTime(520, ctx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(1040, ctx.currentTime + 0.14);
+            isHeroMode = !isHeroMode;
 
-                gain.gain.setValueAtTime(0.12, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
-
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-
-                osc.start();
-                osc.stop(ctx.currentTime + 0.19);
-            } catch (e) {
-                // Ignore if browser blocks audio before gesture
+            if (isHeroMode) {
+                heroAudio.play().catch(e => console.log("Audio blocked:", e));
+            } else {
+                timeoutAudio.play().catch(e => console.log("Audio blocked:", e));
             }
         }
-
+        
         // Live Countdown Timer
         function startCountdown() {
             const targetTime = new Date(SITE_CONFIG.EVENT_DATE_ISO).getTime();

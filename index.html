@@ -424,29 +424,6 @@
         </div>
     </div>
 
-    <!-- ORGANISER QUICK EDIT GUIDE MODAL -->
-    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-        <div class="bg-omni-card border-2 border-omni-green rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
-            <button onclick="closeAdminGuide()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-omni-black border border-omni-green/40 text-gray-300 hover:text-omni-green flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <h3 class="font-hero font-bold text-lg text-omni-green mb-2">
-                <i class="fa-solid fa-wrench mr-1"></i> HOW TO EDIT THIS WEBSITE LATER
-            </h3>
-            <p class="text-xs text-gray-300 mb-4">
-                This website is built with a dual-mode engine so your department can update rules, contacts, or registration links anytime without breaking your QR code:
-            </p>
-            <ol class="list-decimal list-inside space-y-2.5 text-xs sm:text-sm text-gray-200 mb-5">
-                <li><strong>Registration Link:</strong> Open <code>index.html</code> and paste your Google Form URL inside <code>REGISTRATION_FORM_URL</code> at the top of the script.</li>
-                <li><strong>No-Code Live Edits (Google Sheets):</strong> Put your events in a Google Sheet with columns: <code>id, category, title, subtitle, teamSize, icon, rules</code> (separate rules with <code>|</code>).</li>
-                <li>Click <strong>File → Share → Publish to web → CSV</strong> in Google Sheets, and paste that link into <code>GOOGLE_SHEET_CSV_URL</code>.</li>
-                <li>Any future edits in your Google Sheet will immediately appear on this website!</li>
-            </ol>
-            <button onclick="closeAdminGuide()" class="w-full bg-omni-green text-black font-hero font-bold text-xs py-2.5 rounded-xl">
-                GOT IT!
-            </button>
-        </div>
-    </div>
 
     <!-- CUSTOM TOAST MESSAGE (Replaces alert) -->
     <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden bg-omni-card border border-omni-green text-white px-4 py-3 rounded-xl shadow-[0_0_20px_rgba(57,255,20,0.4)] text-xs sm:text-sm max-w-xs">

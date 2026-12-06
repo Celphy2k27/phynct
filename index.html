@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CELPHY'2K27 | Department of Physics - National College (Autonomous)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron (Sci-Fi/Omnitrix) & Inter (Clean Readability) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        hero: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        omni: {
+                            black: '#050805',
+                            dark: '#0C120C',
+                            card: '#111911',
+                            green: '#39FF14',
+                            greenDim: '#24B30B',
+                            silver: '#D1D5DB',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Ben 10 / Omnitrix Theme Styling */
+        body {
+            background-color: #050805;
+            color: #F3F4F6;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(57, 255, 20, 0.12) 0%, transparent 55%),
+                linear-gradient(rgba(57, 255, 20, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(57, 255, 20, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+            overflow-x: hidden;
+        }
+
+        /* Hero Mode Boost Class (Toggled when clicking Omnitrix) */
+        body.hero-mode-active {
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(57, 255, 20, 0.28) 0%, transparent 65%),
+                linear-gradient(rgba(57, 255, 20, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(57, 255, 20, 0.07) 1px, transparent 1px);
+        }
+
+        /* Glowing Text & Borders */
+        .omni-glow-text {
+            text-shadow: 0 0 12px rgba(57, 255, 20, 0.65), 0 0 28px rgba(57, 255, 20, 0.35);
+        }
+
+        .omni-card {
+            background: linear-gradient(145deg, #111911 0%, #0A0F0A 100%);
+            border: 1.5px solid rgba(57, 255, 20, 0.25);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .omni-card:hover {
+            border-color: #39FF14;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 28px rgba(57, 255, 20, 0.22);
+        }
+
+        /* Interactive Omnitrix Dial SVG Animation */
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.06); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.7; }
+        }
+
+        .omnitrix-dial-container {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .omnitrix-dial-container:hover {
+            transform: scale(1.05);
+        }
+
+        .omnitrix-dial-container:active {
+            transform: scale(0.94);
+        }
+
+        .omnitrix-pulse {
+            animation: pulseRing 3s infinite ease-in-out;
+            transform-origin: center;
+        }
+
+        .omnitrix-spin {
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: center;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050805;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F3A1A;
+            border-radius: 4px;
+            border: 1px solid #39FF14;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-omni-green selection:text-black">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-omni-black/90 backdrop-blur-md border-b border-omni-green/30">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <!-- Mini Omnitrix Icon -->
+                <svg class="w-8 h-8 text-omni-green group-hover:rotate-90 transition-transform duration-300" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="#111" stroke="#39FF14" stroke-width="6"/>
+                    <polygon points="22,22 78,22 50,50" fill="#39FF14"/>
+                    <polygon points="22,78 78,78 50,50" fill="#39FF14"/>
+                </svg>
+                <span class="font-hero font-bold text-lg tracking-wider text-white">CELPHY<span class="text-omni-green">'2K27</span></span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
+                <a href="#events" class="hover:text-omni-green transition-colors">Events & Rules</a>
+                <a href="#guidelines" class="hover:text-omni-green transition-colors">General Info</a>
+                <a href="#contact" class="hover:text-omni-green transition-colors">Contact</a>
+            </div>
+
+            <button onclick="openRegistration()" class="bg-omni-green hover:bg-white text-black font-hero font-bold text-xs sm:text-sm px-4 py-2 rounded-lg shadow-[0_0_15px_rgba(57,255,20,0.4)] transition-all">
+                REGISTER NOW
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative pt-10 pb-14 px-4 text-center border-b border-omni-green/20">
+        <div class="max-w-4xl mx-auto">
+            <!-- College Header -->
+            <div class="inline-block bg-omni-card/90 border border-omni-green/30 rounded-2xl px-5 py-3 mb-6 shadow-lg">
+                <h2 class="font-hero font-bold text-base sm:text-xl text-white tracking-wide">
+                    NATIONAL COLLEGE <span class="text-omni-green font-normal text-sm sm:text-base">(Autonomous)</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-gray-300 mt-0.5">
+                    (Nationally Re-accredited "A" Grade by NAAC)
+                </p>
+                <p class="text-xs text-omni-green/90 font-medium mt-0.5">
+                    Tiruchirappalli, Tamil Nadu
+                </p>
+            </div>
+
+            <!-- Department Sub-header -->
+            <p class="font-hero text-xs sm:text-sm uppercase tracking-[0.25em] text-omni-green font-semibold mb-3">
+                Department of Physics Presents
+            </p>
+
+            <!-- Interactive Classic Omnitrix Dial SVG -->
+            <div class="flex justify-center my-4">
+                <div id="omnitrixDial" onclick="triggerOmnitrix()" title="Click to Activate Hero Mode!" class="omnitrix-dial-container relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center">
+                    <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_22px_rgba(57,255,20,0.55)]">
+                        <!-- Outer Metallic Bezel -->
+                        <circle cx="100" cy="100" r="92" fill="#181C18" stroke="#9CA3AF" stroke-width="6"/>
+                        <circle cx="100" cy="100" r="82" fill="#050805" stroke="#39FF14" stroke-width="3" class="omnitrix-pulse"/>
+                        
+                        <!-- 4 Classic Bezel Pins -->
+                        <circle cx="100" cy="14" r="5" fill="#39FF14"/>
+                        <circle cx="100" cy="186" r="5" fill="#39FF14"/>
+                        <circle cx="14" cy="100" r="5" fill="#39FF14"/>
+                        <circle cx="186" cy="100" r="5" fill="#39FF14"/>
+
+                        <!-- Rotating Hourglass Core -->
+                        <g id="omnitrixCore" class="omnitrix-spin">
+                            <circle cx="100" cy="100" r="70" fill="#0B120B"/>
+                            <!-- Top & Bottom Neon Green Triangles (Hourglass) -->
+                            <polygon points="48,48 152,48 100,100" fill="#39FF14"/>
+                            <polygon points="48,152 152,152 100,100" fill="#39FF14"/>
+                            <!-- Left & Right Dark Plates -->
+                            <polygon points="42,56 92,100 42,144" fill="#111611" stroke="#374151" stroke-width="2"/>
+                            <polygon points="158,56 108,100 158,144" fill="#111611" stroke="#374151" stroke-width="2"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+            <p id="heroModeStatus" class="text-[11px] font-hero tracking-widest text-gray-400 uppercase mb-3">
+                [ Tap Omnitrix Core to Energize ]
+            </p>
+
+            <!-- Main Event Title -->
+            <h1 class="font-hero font-black text-4xl sm:text-6xl md:text-7xl tracking-wider text-white omni-glow-text mb-3">
+                CELPHY<span class="text-omni-green">'2K27</span>
+            </h1>
+
+            <!-- Tagline Banner -->
+            <div class="inline-block bg-omni-green/15 border border-omni-green rounded-full px-5 py-1.5 mb-6">
+                <p class="font-hero font-bold text-xs sm:text-base tracking-widest text-omni-green">
+                    "IT'S HERO TIME: ENERGIZE THE FUTURE"
+                </p>
+            </div>
+
+            <!-- Event Date & Live Countdown -->
+            <div class="max-w-xl mx-auto bg-omni-card border border-omni-green/40 rounded-2xl p-4 sm:p-5 mb-7 shadow-xl">
+                <div class="flex items-center justify-center gap-2 text-white font-hero font-bold text-base sm:text-lg mb-3">
+                    <i class="fa-regular fa-calendar-check text-omni-green"></i>
+                    <span>12 FEBRUARY 2027</span>
+                    <span class="text-xs bg-omni-green text-black px-2 py-0.5 rounded font-bold">9:00 AM ONWARDS</span>
+                </div>
+
+                <!-- Countdown Grid -->
+                <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-4 text-center">
+                    <div class="bg-omni-black border border-omni-green/30 rounded-xl py-2.5">
+                        <span id="cd-days" class="block font-hero font-extrabold text-xl sm:text-3xl text-omni-green">00</span>
+                        <span class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider">Days</span>
+                    </div>
+                    <div class="bg-omni-black border border-omni-green/30 rounded-xl py-2.5">
+                        <span id="cd-hours" class="block font-hero font-extrabold text-xl sm:text-3xl text-white">00</span>
+                        <span class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider">Hours</span>
+                    </div>
+                    <div class="bg-omni-black border border-omni-green/30 rounded-xl py-2.5">
+                        <span id="cd-mins" class="block font-hero font-extrabold text-xl sm:text-3xl text-white">00</span>
+                        <span class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider">Mins</span>
+                    </div>
+                    <div class="bg-omni-black border border-omni-green/30 rounded-xl py-2.5">
+                        <span id="cd-secs" class="block font-hero font-extrabold text-xl sm:text-3xl text-omni-green">00</span>
+                        <span class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider">Secs</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                <button onclick="openRegistration()" class="w-full sm:w-auto bg-omni-green hover:bg-white text-black font-hero font-extrabold text-sm sm:text-base px-8 py-3.5 rounded-xl shadow-[0_0_25px_rgba(57,255,20,0.45)] transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bolt"></i> REGISTER YOUR TEAM
+                </button>
+                <a href="#events" class="w-full sm:w-auto bg-omni-card hover:bg-omni-green/10 text-white border border-omni-green/50 font-hero font-bold text-sm sm:text-base px-7 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-list-check text-omni-green"></i> EXPLORE 11 EVENTS
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- EVENTS & RULES SECTION -->
+    <main id="events" class="max-w-6xl mx-auto px-4 py-12">
+        <div class="text-center mb-8">
+            <span class="text-xs font-hero tracking-widest text-omni-green uppercase">Intercollegiate Competitions</span>
+            <h2 class="font-hero font-extrabold text-2xl sm:text-4xl text-white mt-1">
+                EVENT ARENA & <span class="text-omni-green">RULES</span>
+            </h2>
+            <p class="text-sm text-gray-400 mt-2 max-w-xl mx-auto">
+                Select your category below and tap any event card to inspect full rules, team size, and judging criteria.
+            </p>
+        </div>
+
+        <!-- Filter Tabs & Search Bar -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8 bg-omni-card p-3 sm:p-4 rounded-2xl border border-omni-green/25">
+            <!-- Category Filter Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2 w-full md:w-auto" id="categoryFilters">
+                <button data-cat="ALL" class="filter-btn active bg-omni-green text-black font-hero font-bold text-xs px-4 py-2.5 rounded-xl transition-all">
+                    ALL (11)
+                </button>
+                <button data-cat="UG" class="filter-btn bg-omni-black text-gray-300 hover:text-omni-green border border-omni-green/30 font-hero font-bold text-xs px-4 py-2.5 rounded-xl transition-all">
+                    UG EVENTS (6)
+                </button>
+                <button data-cat="PG" class="filter-btn bg-omni-black text-gray-300 hover:text-omni-green border border-omni-green/30 font-hero font-bold text-xs px-4 py-2.5 rounded-xl transition-all">
+                    PG EVENTS (4)
+                </button>
+                <button data-cat="BOTH" class="filter-btn bg-omni-black text-gray-300 hover:text-omni-green border border-omni-green/30 font-hero font-bold text-xs px-4 py-2.5 rounded-xl transition-all">
+                    UG & PG (1)
+                </button>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative w-full md:w-64">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-omni-green text-xs"></i>
+                <input type="text" id="eventSearch" placeholder="Search quiz, team, photo..." 
+                    class="w-full bg-omni-black border border-omni-green/30 focus:border-omni-green rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none">
+            </div>
+        </div>
+
+        <!-- Live Data Sync Status Indicator (Hidden unless Google Sheet URL is active) -->
+        <div id="sheetSyncBadge" class="hidden mb-4 text-center">
+            <span class="inline-flex items-center gap-2 text-xs bg-omni-green/10 border border-omni-green/40 text-omni-green px-3 py-1 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-omni-green animate-ping"></span> Live Synced with Organiser Database
+            </span>
+        </div>
+
+        <!-- Events Grid -->
+        <div id="eventsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Event cards are dynamically injected by JavaScript -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="noEventsFound" class="hidden text-center py-12 bg-omni-card rounded-2xl border border-omni-green/20">
+            <i class="fa-solid fa-triangle-exclamation text-3xl text-omni-green mb-2"></i>
+            <p class="font-hero text-white text-base">No matching events found!</p>
+            <p class="text-xs text-gray-400 mt-1">Try clearing your search or switching category tabs.</p>
+        </div>
+    </main>
+
+    <!-- GENERAL INSTRUCTIONS & COORDINATORS -->
+    <section id="guidelines" class="max-w-6xl mx-auto px-4 pb-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- General Guidelines Box -->
+            <div class="omni-card rounded-2xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-omni-green/15 border border-omni-green flex items-center justify-center text-omni-green">
+                        <i class="fa-solid fa-shield-halved text-lg"></i>
+                    </div>
+                    <h3 class="font-hero font-bold text-lg sm:text-xl text-white">GENERAL PROTOCOL</h3>
+                </div>
+                <ul class="space-y-3 text-sm text-gray-300">
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
+                        <span>All participants must carry a valid <strong>College ID Card</strong> and bonafide certificate.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
+                        <span>Reporting time at the registration desk is <strong>08:45 AM</strong> on 12th February 2027.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
+                        <span>UG students can participate in UG & Common events; PG students in PG & Common events.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
+                        <span>Judges' decision will be final and binding across all competitions.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Contact & Venue Box -->
+            <div id="contact" class="omni-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-omni-green/15 border border-omni-green flex items-center justify-center text-omni-green">
+                            <i class="fa-solid fa-headset text-lg"></i>
+                        </div>
+                        <h3 class="font-hero font-bold text-lg sm:text-xl text-white">COMMAND CENTER & CONTACT</h3>
+                    </div>
+
+                    <div id="coordinatorsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                        <!-- Dynamically populated from config -->
+                    </div>
+                </div>
+
+                <div class="bg-omni-black border border-omni-green/30 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="text-xs text-gray-300">
+                        <p class="font-bold text-white">Department of Physics</p>
+                        <p>National College (Autonomous), Dindigul Road, Karumandapam, Tiruchirappalli - 620001.</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=National+College+Tiruchirappalli" target="_blank" rel="noopener noreferrer" 
+                        class="shrink-0 bg-omni-green/15 hover:bg-omni-green hover:text-black text-omni-green border border-omni-green px-3 py-2 rounded-lg text-xs font-hero font-bold transition-all">
+                        <i class="fa-solid fa-location-dot"></i> MAP
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-omni-green/25 bg-omni-black py-6 px-4 text-center text-xs text-gray-400">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>© 2027 <span class="text-white font-semibold">Department of Physics, National College (Autonomous)</span>, Trichy.</p>
+            <button onclick="openAdminGuide()" class="text-omni-green hover:underline font-hero text-[11px] flex items-center gap-1.5">
+                <i class="fa-solid fa-sliders"></i> ORGANISER EDIT GUIDE
+            </button>
+        </div>
+    </footer>
+
+    <!-- EVENT DETAILS MODAL (OMNITRIX HOLOGRAM POPUP) -->
+    <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="bg-omni-card border-2 border-omni-green rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-[0_0_40px_rgba(57,255,20,0.3)] relative max-h-[90vh] overflow-y-auto">
+            <!-- Close Button -->
+            <button onclick="closeEventModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-omni-black border border-omni-green/40 text-gray-300 hover:text-omni-green hover:border-omni-green flex items-center justify-center transition-all">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Modal Badges -->
+            <div class="flex flex-wrap items-center gap-2 mb-2 pr-10">
+                <span id="modalCategoryBadge" class="text-[11px] font-hero font-bold px-2.5 py-0.5 rounded bg-omni-green text-black">UG EVENT</span>
+                <span id="modalTypeBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-omni-black border border-omni-green/40 text-omni-green">Quiz</span>
+            </div>
+
+            <!-- Modal Title -->
+            <h3 id="modalTitle" class="font-hero font-extrabold text-xl sm:text-2xl text-white mb-2">EVENT TITLE</h3>
+
+            <!-- Team Size Info -->
+            <div class="inline-flex items-center gap-2 text-xs text-gray-300 bg-omni-black px-3 py-1.5 rounded-lg border border-gray-800 mb-4">
+                <i class="fa-solid fa-users text-omni-green"></i>
+                <span id="modalTeamSize">Team of 2 members</span>
+            </div>
+
+            <!-- Rules List -->
+            <div class="mb-6">
+                <h4 class="font-hero text-xs uppercase tracking-wider text-omni-green mb-2.5 border-b border-omni-green/20 pb-1">
+                    Rules & Regulations
+                </h4>
+                <ul id="modalRulesList" class="space-y-2.5 text-sm text-gray-200">
+                    <!-- Injected via JS -->
+                </ul>
+            </div>
+
+            <!-- Modal Action Footer -->
+            <div class="flex items-center gap-3">
+                <button onclick="openRegistration()" class="flex-1 bg-omni-green hover:bg-white text-black font-hero font-extrabold text-xs sm:text-sm py-3 rounded-xl transition-all text-center">
+                    REGISTER FOR THIS EVENT
+                </button>
+                <button onclick="closeEventModal()" class="px-4 py-3 rounded-xl bg-omni-black border border-gray-700 text-gray-300 hover:text-white text-xs font-hero">
+                    CLOSE
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORGANISER QUICK EDIT GUIDE MODAL -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="bg-omni-card border-2 border-omni-green rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+            <button onclick="closeAdminGuide()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-omni-black border border-omni-green/40 text-gray-300 hover:text-omni-green flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-hero font-bold text-lg text-omni-green mb-2">
+                <i class="fa-solid fa-wrench mr-1"></i> HOW TO EDIT THIS WEBSITE LATER
+            </h3>
+            <p class="text-xs text-gray-300 mb-4">
+                This website is built with a dual-mode engine so your department can update rules, contacts, or registration links anytime without breaking your QR code:
+            </p>
+            <ol class="list-decimal list-inside space-y-2.5 text-xs sm:text-sm text-gray-200 mb-5">
+                <li><strong>Registration Link:</strong> Open <code>index.html</code> and paste your Google Form URL inside <code>REGISTRATION_FORM_URL</code> at the top of the script.</li>
+                <li><strong>No-Code Live Edits (Google Sheets):</strong> Put your events in a Google Sheet with columns: <code>id, category, title, subtitle, teamSize, icon, rules</code> (separate rules with <code>|</code>).</li>
+                <li>Click <strong>File → Share → Publish to web → CSV</strong> in Google Sheets, and paste that link into <code>GOOGLE_SHEET_CSV_URL</code>.</li>
+                <li>Any future edits in your Google Sheet will immediately appear on this website!</li>
+            </ol>
+            <button onclick="closeAdminGuide()" class="w-full bg-omni-green text-black font-hero font-bold text-xs py-2.5 rounded-xl">
+                GOT IT!
+            </button>
+        </div>
+    </div>
+
+    <!-- CUSTOM TOAST MESSAGE (Replaces alert) -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden bg-omni-card border border-omni-green text-white px-4 py-3 rounded-xl shadow-[0_0_20px_rgba(57,255,20,0.4)] text-xs sm:text-sm max-w-xs">
+        <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-info text-omni-green mt-0.5"></i>
+            <p id="toastMessage">Registration link will open here!</p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CONFIGURATION & DATA SCRIPT (EASY TO EDIT FOR ORGANISERS)             -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * 1. QUICK SETTINGS (EDIT THESE ANYTIME)
+         */
+        const SITE_CONFIG = {
+            // Paste your Google Form registration link between the quotes below:
+            REGISTRATION_FORM_URL: "", 
+            
+            // OPTIONAL: Paste your "Published to Web (CSV)" Google Sheet link here to manage events from Google Sheets!
+            // Leave empty ("") to use the built-in event list below.
+            GOOGLE_SHEET_CSV_URL: "",
+
+            // Event Date for Countdown Timer (YYYY-MM-DDTHH:MM:SS)
+            EVENT_DATE_ISO: "2027-02-12T09:00:00+05:30",
+
+            // Contact Details (Edit names and phone numbers below)
+            COORDINATORS: [
+                { role: "Staff Coordinator", name: "Dr. A. Physics Faculty", phone: "+91 98765 43210" },
+                { role: "Student Secretary", name: "M. Student Organiser", phone: "+91 91234 56789" }
+            ]
+        };
+
+        /**
+         * 2. BUILT-IN EVENTS DATA (ALL 11 EVENTS FROM CELPHY'2K27 PDF)
+         * Categories: "UG", "PG", or "BOTH"
+         */
+        const DEFAULT_EVENTS_DATA = [
+            {
+                id: 1,
+                category: "UG",
+                title: "THE VOLTAGE QUIZ",
+                subtitle: "Quiz",
+                teamSize: "Team of 2 members",
+                icon: "fa-bolt",
+                rules: [
+                    "Team of 2 members can participate.",
+                    "Prelims: 50 questions (including MCQs, Fill Ups, puzzles etc.).",
+                    "Top 5 teams will qualify for the mains.",
+                    "Mains: consists of 5 Rounds.",
+                    "Negative marks for wrong answers in mains.",
+                    "No marks will be awarded for partial answers.",
+                    "In case of tie, Tie-Breaker round will be conducted."
+                ]
+            },
+            {
+                id: 2,
+                category: "UG",
+                title: "VELOCITY QUEST: FIND THE OMNITRIX",
+                subtitle: "Treasure Hunt",
+                teamSize: "Team of 2 members",
+                icon: "fa-compass",
+                rules: [
+                    "Team of 2 members.",
+                    "Prelims: a written or puzzle round, and the top teams qualify for the final hunt.",
+                    "Finals: teams follow clues around the campus to find the final \"Omnitrix\".",
+                    "Each team gets the same set of clues, so every team follows its own route.",
+                    "Do not damage or remove any clue or property.",
+                    "No outside help and no sharing of clues with other teams.",
+                    "The team that finishes first with all clues correct wins. Time penalties apply for wrong answers."
+                ]
+            },
+            {
+                id: 3,
+                category: "UG",
+                title: "ZAP THE MARKET",
+                subtitle: "Ad-Zap",
+                teamSize: "Team of max. 4 members",
+                icon: "fa-bullhorn",
+                rules: [
+                    "Team of max. 4 members.",
+                    "Teams get a product or a funny topic on the spot, with some time to prepare.",
+                    "Performance time is max. 3 minutes.",
+                    "No vulgar or offensive content.",
+                    "Judging: creativity, humour, teamwork, message."
+                ]
+            },
+            {
+                id: 4,
+                category: "UG",
+                title: "SPECTRUM CAPTURE",
+                subtitle: "Photography",
+                teamSize: "Individual event",
+                icon: "fa-camera",
+                rules: [
+                    "Individual event.",
+                    "Photos must be taken on campus during the event time.",
+                    "Topics will be given on the spot, and each person submits 1 best photo.",
+                    "Mobile cameras only allowed.",
+                    "No editing or AI-generated images.",
+                    "Judging: creativity, theme relevance, composition."
+                ]
+            },
+            {
+                id: 5,
+                category: "UG",
+                title: "VIRAL RESONANCE",
+                subtitle: "Meme Creation",
+                teamSize: "Individual event",
+                icon: "fa-face-laugh-squint",
+                rules: [
+                    "Individual event.",
+                    "Topic will be given on the spot, and the time limit is 30 minutes.",
+                    "Memes must be original, clean and related to the topic.",
+                    "No personal attacks, politics, religion, or abusive content.",
+                    "Judging: creativity, humour, relevance."
+                ]
+            },
+            {
+                id: 6,
+                category: "UG",
+                title: "SLIDE FUSION",
+                subtitle: "PowerPoint Presentation",
+                teamSize: "Individual or team of 2",
+                icon: "fa-display",
+                rules: [
+                    "Individual or team of 2 participants.",
+                    "Maximum 3 minutes to present, plus 2 minutes for questions.",
+                    "Content must be original and based on the given topic.",
+                    "Send the PPT to the organisers before the deadline. Bring a pendrive as backup.",
+                    "Judging: content, design, delivery, Q&A."
+                ]
+            },
+            {
+                id: 7,
+                category: "PG",
+                title: "CRYSTAL LATTICE GALLERY",
+                subtitle: "Poster Presentation",
+                teamSize: "Individual or team of 2",
+                icon: "fa-atom",
+                rules: [
+                    "Individual or team of 2.",
+                    "Poster size is A1 or as announced.",
+                    "It can be hand-made or digitally printed, but must be original.",
+                    "Present for 3 to 5 minutes and answer the judges' questions.",
+                    "Judging: scientific content, design, presentation."
+                ]
+            },
+            {
+                id: 8,
+                category: "PG",
+                title: "OMNITRIX MORPH",
+                subtitle: "Face Painting",
+                teamSize: "Team of 2 (1 painter, 1 model)",
+                icon: "fa-palette",
+                rules: [
+                    "Team of 2: one painter and one model.",
+                    "Topic is given on the spot, and the time limit is 45 to 60 minutes.",
+                    "Only skin-safe colours are allowed. Organisers will not provide colours, so bring your own.",
+                    "No inappropriate designs, and the model must be comfortable.",
+                    "Judging: creativity, theme match, neatness."
+                ]
+            },
+            {
+                id: 9,
+                category: "PG",
+                title: "GALVAN CIPHER",
+                subtitle: "Equation Decoder",
+                teamSize: "Individual or team of 2",
+                icon: "fa-square-root-variable",
+                rules: [
+                    "Individual or team of 2.",
+                    "Equations or physics formulas are given in a coded or jumbled form, and you must decode them.",
+                    "Multiple rounds, and the time limit is fixed per round.",
+                    "No mobile phones or books.",
+                    "The most correct answers in the least time wins."
+                ]
+            },
+            {
+                id: 10,
+                category: "PG",
+                title: "OMNITRIX: THE ULTIMATE LINK",
+                subtitle: "Connection",
+                teamSize: "Team of 2 members",
+                icon: "fa-link",
+                rules: [
+                    "Team of 2 members can participate.",
+                    "Prelims: Consists of 30 questions.",
+                    "Top 5 teams will qualify for the mains.",
+                    "Mains: consists of 5 Rounds.",
+                    "Negative marks for wrong answers in mains.",
+                    "No marks will be awarded for partial answers.",
+                    "In case of tie, Tie-Breaker round will be conducted."
+                ]
+            },
+            {
+                id: 11,
+                category: "BOTH",
+                title: "ENERGISE THE STAGE",
+                subtitle: "Culturals",
+                teamSize: "Solo or group (max. 6 members)",
+                icon: "fa-music",
+                rules: [
+                    "Singing, dancing, mime and other performances are allowed.",
+                    "Solo or group, with a maximum of 6 members per group.",
+                    "Time limit is 4 to 5 minutes.",
+                    "Bring your own music track in a pendrive, and submit it before the event.",
+                    "No vulgar or offensive content.",
+                    "Judging: talent, stage presence, creativity, overall impact."
+                ]
+            }
+        ];
+
+        // =====================================================================
+        // APPLICATION LOGIC (NO NEED TO EDIT BELOW THIS LINE)
+        // =====================================================================
+        let activeEvents = [...DEFAULT_EVENTS_DATA];
+        let currentCategory = "ALL";
+        let currentSearch = "";
+        let dialRotation = 0;
+        let heroMode = false;
+
+        // Initialize Website
+        window.addEventListener("DOMContentLoaded", async () => {
+            renderCoordinators();
+            startCountdown();
+            setupFilters();
+
+            // Check if Google Sheet CSV URL is provided for live updates
+            if (SITE_CONFIG.GOOGLE_SHEET_CSV_URL && SITE_CONFIG.GOOGLE_SHEET_CSV_URL.trim() !== "") {
+                await loadEventsFromGoogleSheet(SITE_CONFIG.GOOGLE_SHEET_CSV_URL.trim());
+            }
+
+            renderEvents();
+        });
+
+        // Parse CSV from Google Sheets if configured
+        async function loadEventsFromGoogleSheet(csvUrl) {
+            try {
+                const response = await fetch(csvUrl);
+                if (!response.ok) throw new Error("Failed to fetch Google Sheet");
+                const csvText = await response.text();
+                const rows = parseCSV(csvText);
+                
+                // Expected headers: id, category, title, subtitle, teamSize, icon, rules
+                if (rows.length > 1) {
+                    const parsedEvents = [];
+                    for (let i = 1; i < rows.length; i++) {
+                        const row = rows[i];
+                        if (!row[2]) continue; // Skip empty rows
+                        parsedEvents.push({
+                            id: row[0] || i,
+                            category: (row[1] || "UG").toUpperCase().trim(),
+                            title: row[2].trim(),
+                            subtitle: (row[3] || "Competition").trim(),
+                            teamSize: (row[4] || "See rules").trim(),
+                            icon: (row[5] || "fa-bolt").trim(),
+                            rules: row[6] ? row[6].split("|").map(r => r.trim()).filter(Boolean) : ["Rules will be announced on the spot."]
+                        });
+                    }
+                    if (parsedEvents.length > 0) {
+                        activeEvents = parsedEvents;
+                        document.getElementById("sheetSyncBadge").classList.remove("hidden");
+                    }
+                }
+            } catch (err) {
+                console.warn("Using default built-in events due to sheet fetch error:", err);
+            }
+        }
+
+        // Robust CSV Parser supporting quoted commas
+        function parseCSV(text) {
+            const rows = [];
+            let currentRow = [];
+            let currentCell = "";
+            let insideQuotes = false;
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const nextChar = text[i + 1];
+
+                if (char === '"' && insideQuotes && nextChar === '"') {
+                    currentCell += '"';
+                    i++;
+                } else if (char === '"') {
+                    insideQuotes = !insideQuotes;
+                } else if (char === ',' && !insideQuotes) {
+                    currentRow.push(currentCell);
+                    currentCell = "";
+                } else if ((char === '\r' || char === '\n') && !insideQuotes) {
+                    if (char === '\r' && nextChar === '\n') i++;
+                    currentRow.push(currentCell);
+                    rows.push(currentRow);
+                    currentRow = [];
+                    currentCell = "";
+                } else {
+                    currentCell += char;
+                }
+            }
+            if (currentCell !== "" || currentRow.length > 0) {
+                currentRow.push(currentCell);
+                rows.push(currentRow);
+            }
+            return rows;
+        }
+
+        // Render Event Cards
+        function renderEvents() {
+            const grid = document.getElementById("eventsGrid");
+            const emptyState = document.getElementById("noEventsFound");
+            grid.innerHTML = "";
+
+            const filtered = activeEvents.filter(ev => {
+                const matchesCat = currentCategory === "ALL" || ev.category === currentCategory;
+                const searchStr = `${ev.title} ${ev.subtitle} ${ev.teamSize} ${ev.rules.join(" ")}`.toLowerCase();
+                const matchesSearch = searchStr.includes(currentSearch.toLowerCase());
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+
+            filtered.forEach(ev => {
+                const catLabel = ev.category === "BOTH" ? "UG & PG" : `${ev.category} EVENT`;
+                const catBadgeClass = ev.category === "UG" 
+                    ? "bg-omni-green/20 text-omni-green border-omni-green/40" 
+                    : ev.category === "PG" 
+                        ? "bg-emerald-400/20 text-emerald-300 border-emerald-400/40"
+                        : "bg-white/15 text-white border-white/40";
+
+                const card = document.createElement("div");
+                card.className = "omni-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer group";
+                card.onclick = () => openEventModal(ev);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[10px] font-hero font-bold px-2.5 py-1 rounded-md border ${catBadgeClass}">
+                                ${catLabel}
+                            </span>
+                            <div class="w-9 h-9 rounded-xl bg-omni-black border border-omni-green/30 group-hover:border-omni-green group-hover:bg-omni-green group-hover:text-black text-omni-green flex items-center justify-center transition-all">
+                                <i class="fa-solid ${ev.icon}"></i>
+                            </div>
+                        </div>
+
+                        <p class="text-xs font-semibold text-omni-green uppercase tracking-wider mb-1">${ev.subtitle}</p>
+                        <h3 class="font-hero font-bold text-lg text-white group-hover:text-omni-green transition-colors leading-snug mb-2">
+                            ${ev.title}
+                        </h3>
+                        <p class="text-xs text-gray-400 flex items-center gap-1.5 mb-4">
+                            <i class="fa-solid fa-users text-omni-green/80"></i> ${ev.teamSize}
+                        </p>
+                    </div>
+
+                    <div class="pt-3 border-t border-omni-green/15 flex items-center justify-between text-xs font-hero font-bold text-omni-green">
+                        <span>VIEW RULES</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Category & Search Filter Listeners
+        function setupFilters() {
+            const buttons = document.querySelectorAll(".filter-btn");
+            buttons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    buttons.forEach(b => {
+                        b.classList.remove("active", "bg-omni-green", "text-black");
+                        b.classList.add("bg-omni-black", "text-gray-300", "border", "border-omni-green/30");
+                    });
+                    btn.classList.add("active", "bg-omni-green", "text-black");
+                    btn.classList.remove("bg-omni-black", "text-gray-300", "border", "border-omni-green/30");
+
+                    currentCategory = btn.getAttribute("data-cat");
+                    renderEvents();
+                });
+            });
+
+            document.getElementById("eventSearch").addEventListener("input", (e) => {
+                currentSearch = e.target.value;
+                renderEvents();
+            });
+        }
+
+        // Open Event Rules Modal
+        function openEventModal(ev) {
+            const catLabel = ev.category === "BOTH" ? "BOTH UG & PG" : `${ev.category} EVENT`;
+            document.getElementById("modalCategoryBadge").textContent = catLabel;
+            document.getElementById("modalTypeBadge").textContent = ev.subtitle;
+            document.getElementById("modalTitle").textContent = ev.title;
+            document.getElementById("modalTeamSize").textContent = ev.teamSize;
+
+            const rulesList = document.getElementById("modalRulesList");
+            rulesList.innerHTML = ev.rules.map(rule => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-diamond text-[10px] text-omni-green mt-1.5 shrink-0"></i>
+                    <span>${rule}</span>
+                </li>
+            `).join("");
+
+            const modal = document.getElementById("eventModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeEventModal() {
+            const modal = document.getElementById("eventModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // Close modal when clicking outside card
+        document.getElementById("eventModal").addEventListener("click", (e) => {
+            if (e.target.id === "eventModal") closeEventModal();
+        });
+
+        // Admin Guide Modal
+        function openAdminGuide() {
+            const modal = document.getElementById("adminModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+        function closeAdminGuide() {
+            const modal = document.getElementById("adminModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // Registration Handler
+        function openRegistration() {
+            if (SITE_CONFIG.REGISTRATION_FORM_URL && SITE_CONFIG.REGISTRATION_FORM_URL.trim() !== "") {
+                window.open(SITE_CONFIG.REGISTRATION_FORM_URL.trim(), "_blank", "noopener,noreferrer");
+            } else {
+                showToast("Registration Google Form link not yet attached! Organisers can add the URL in SITE_CONFIG.REGISTRATION_FORM_URL.");
+            }
+        }
+
+        // Render Coordinators
+        function renderCoordinators() {
+            const container = document.getElementById("coordinatorsList");
+            container.innerHTML = SITE_CONFIG.COORDINATORS.map(c => `
+                <div class="bg-omni-black border border-omni-green/25 rounded-xl p-3">
+                    <span class="text-[10px] font-hero uppercase text-omni-green block">${c.role}</span>
+                    <p class="text-sm font-bold text-white mt-0.5">${c.name}</p>
+                    <a href="tel:${c.phone.replace(/\s+/g, '')}" class="text-xs text-gray-300 hover:text-omni-green inline-flex items-center gap-1.5 mt-1">
+                        <i class="fa-solid fa-phone text-[10px] text-omni-green"></i> ${c.phone}
+                    </a>
+                </div>
+            `).join("");
+        }
+
+        // Interactive Omnitrix Dial Sound & Glow Toggle
+        function triggerOmnitrix() {
+            dialRotation += 90;
+            const core = document.getElementById("omnitrixCore");
+            core.style.transform = `rotate(${dialRotation}deg)`;
+
+            heroMode = !heroMode;
+            document.body.classList.toggle("hero-mode-active", heroMode);
+            document.getElementById("heroModeStatus").textContent = heroMode 
+                ? "[ HERO MODE: ACTIVATED ]" 
+                : "[ Tap Omnitrix Core to Energize ]";
+            document.getElementById("heroModeStatus").classList.toggle("text-omni-green", heroMode);
+
+            playOmnitrixBeep();
+        }
+
+        // Web Audio API Synthesized Sci-Fi Dial Beep (Zero external audio files needed)
+        function playOmnitrixBeep() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(520, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1040, ctx.currentTime + 0.14);
+
+                gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start();
+                osc.stop(ctx.currentTime + 0.19);
+            } catch (e) {
+                // Ignore if browser blocks audio before gesture
+            }
+        }
+
+        // Live Countdown Timer
+        function startCountdown() {
+            const targetTime = new Date(SITE_CONFIG.EVENT_DATE_ISO).getTime();
+
+            function update() {
+                const now = Date.now();
+                const diff = targetTime - now;
+
+                if (diff <= 0) {
+                    document.getElementById("cd-days").textContent = "00";
+                    document.getElementById("cd-hours").textContent = "00";
+                    document.getElementById("cd-mins").textContent = "00";
+                    document.getElementById("cd-secs").textContent = "00";
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+                document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+                document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+                document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+            }
+
+            update();
+            setInterval(update, 1000);
+        }
+
+        // Custom Toast Notification
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById("toastBox");
+            document.getElementById("toastMessage").textContent = msg;
+            box.classList.remove("hidden");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => box.classList.add("hidden"), 4500);
+        }
+    </script>
+</body>
+</html>

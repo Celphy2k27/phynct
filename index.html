@@ -894,13 +894,38 @@
             playOmnitrixBeep();
         }
 
-        // Custom Ben 10 Hero Time & Timeout Toggle Audio
+      // Custom Ben 10 Hero Time & Red Timeout Flash Effect
         const heroAudio = new Audio('herotime.mp3');
         const timeoutAudio = new Audio('timeout.mp3');
         let isHeroMode = false;
 
+        // Create hidden red flash overlay for timeout effect
+        const redFlashOverlay = document.createElement('div');
+        redFlashOverlay.style.cssText = 'position:fixed;inset:0;background:radial-gradient(circle, rgba(220,38,38,0.45) 0%, rgba(127,29,29,0.85) 100%);pointer-events:none;opacity:0;transition:opacity 0.35s ease;z-index:9999;';
+        document.body.appendChild(redFlashOverlay);
+
+        function triggerRedTimeoutEffect() {
+            const dial = document.getElementById('omnitrix-dial') || document.querySelector('[onclick*="playOmnitrix"]');
+            
+            // Screen dark red flash pulse
+            redFlashOverlay.style.opacity = '1';
+            if (dial) {
+                dial.style.filter = 'hue-rotate(-115deg) saturate(3) drop-shadow(0 0 25px #ef4444)';
+            }
+
+            // Fade out red flash after 600ms, reset dial after 3 seconds
+            setTimeout(() => {
+                redFlashOverlay.style.opacity = '0';
+            }, 600);
+
+            setTimeout(() => {
+                if (dial && !isHeroMode) {
+                    dial.style.filter = '';
+                }
+            }, 3000);
+        }
+
         function playOmnitrixBeep() {
-            // Stop any currently playing sound so they don't overlap
             heroAudio.pause();
             heroAudio.currentTime = 0;
             timeoutAudio.pause();
@@ -909,9 +934,13 @@
             isHeroMode = !isHeroMode;
 
             if (isHeroMode) {
+                redFlashOverlay.style.opacity = '0';
+                const dial = document.getElementById('omnitrix-dial') || document.querySelector('[onclick*="playOmnitrix"]');
+                if (dial) dial.style.filter = '';
                 heroAudio.play().catch(e => console.log("Audio blocked:", e));
             } else {
                 timeoutAudio.play().catch(e => console.log("Audio blocked:", e));
+                triggerRedTimeoutEffect();
             }
         }
         

@@ -84,7 +84,7 @@
 
         .omnitrix-dial-container {
             cursor: pointer;
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, filter 0.35s ease;
         }
 
         .omnitrix-dial-container:hover {
@@ -105,6 +105,72 @@
             transform-origin: center;
         }
 
+        /* Ben 10 Green Vanish Pop-up Reveal Animations */
+        @keyframes omnitrixGreenVanish {
+            0% {
+                opacity: 0;
+                transform: scale(0.55) translateY(25px);
+                filter: brightness(3.2) drop-shadow(0 0 45px #39FF14);
+            }
+            55% {
+                opacity: 1;
+                transform: scale(1.04) translateY(-4px);
+                filter: brightness(1.5) drop-shadow(0 0 28px #39FF14);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: brightness(1) drop-shadow(0 0 18px rgba(57, 255, 20, 0.75));
+            }
+        }
+
+        @keyframes greenEnergyBurst {
+            0% {
+                transform: scale(0.15);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2.8);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floatHero {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .ben-popup-reveal {
+            animation: omnitrixGreenVanish 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                       floatHero 3s ease-in-out 1.1s infinite;
+        }
+
+        .green-vanish-burst {
+            background: radial-gradient(circle, rgba(57,255,20,0.85) 0%, rgba(57,255,20,0.25) 45%, transparent 70%);
+            animation: greenEnergyBurst 1.15s ease-out forwards;
+        }
+
+        .tap-core-btn {
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.65), inset 0 0 12px rgba(57, 255, 20, 0.45);
+            transition: all 0.25s ease;
+        }
+
+        .tap-core-btn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 32px rgba(57, 255, 20, 0.95), inset 0 0 18px rgba(57, 255, 20, 0.7);
+        }
+
+        /* Main Hero Ben 10 Character Glow */
+        .hero-ben-character {
+            filter: drop-shadow(0 0 18px rgba(57, 255, 20, 0.6));
+            animation: floatHero 3.5s ease-in-out infinite;
+            transition: filter 0.35s ease;
+        }
+
+        .hero-ben-character.timeout-red {
+            filter: drop-shadow(0 0 22px rgba(239, 68, 68, 0.85)) hue-rotate(-110deg) saturate(2.5);
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -120,6 +186,51 @@
     </style>
 </head>
 <body class="antialiased selection:bg-omni-green selection:text-black">
+
+    <!-- ===================================================================== -->
+    <!-- OMNITRIX GREEN VANISH WELCOME POP-UP                                  -->
+    <!-- ===================================================================== -->
+    <div id="heroWelcomePopup" class="fixed inset-0 z-50 flex items-center justify-center bg-black/92 backdrop-blur-md p-4 transition-opacity duration-500">
+        <!-- Expanding Green Vanish Flash Ring -->
+        <div class="green-vanish-burst pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-xl"></div>
+
+        <div class="relative max-w-md w-full rounded-3xl border-2 border-omni-green bg-gradient-to-b from-omni-card via-omni-black to-omni-card p-6 text-center shadow-[0_0_55px_rgba(57,255,20,0.45)] overflow-hidden">
+            
+            <!-- Top Badge -->
+            <span class="inline-block rounded-full border border-omni-green/50 bg-omni-green/10 px-3.5 py-1 text-[10px] sm:text-xs font-hero font-bold tracking-widest text-omni-green uppercase mb-2">
+                Dept. of Physics • National College
+            </span>
+
+            <!-- Ben 10 Character Image (Tappable too) -->
+            <div onclick="enterWithHeroMode()" class="relative mx-auto my-1 flex justify-center cursor-pointer" title="Tap the Core!">
+                <img src="ben10.png" alt="Ben 10 Hero" class="ben-popup-reveal h-56 sm:h-64 w-auto object-contain select-none" />
+            </div>
+
+            <!-- Welcome Message -->
+            <h2 class="font-hero font-black text-2xl sm:text-3xl tracking-wider text-white omni-glow-text mt-1">
+                IT'S <span class="text-omni-green">HERO TIME!</span>
+            </h2>
+            <p class="mt-2 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                Welcome to <strong class="text-white font-hero">CELPHY'2K27</strong> — <span class="text-omni-green font-semibold">Energize the Future!</span><br>
+                National Level Physics Symposium • 12 Feb 2027
+            </p>
+
+            <!-- Tap The Core Trigger Button -->
+            <div class="mt-5 flex flex-col items-center">
+                <button onclick="enterWithHeroMode()" class="tap-core-btn group inline-flex items-center justify-center gap-3 rounded-full border-2 border-omni-green bg-omni-black hover:bg-omni-green hover:text-black px-7 py-3 font-hero font-extrabold text-xs sm:text-sm tracking-widest text-omni-green uppercase cursor-pointer">
+                    <svg class="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" fill="#111" stroke="currentColor" stroke-width="8"/>
+                        <polygon points="22,22 78,22 50,50" fill="currentColor"/>
+                        <polygon points="22,78 78,78 50,50" fill="currentColor"/>
+                    </svg>
+                    TAP THE CORE
+                </button>
+                <span class="mt-2.5 text-[10px] font-hero tracking-widest text-gray-400 uppercase animate-pulse">
+                    [ Tap the Core to Activate Omnitrix & Enter ]
+                </span>
+            </div>
+        </div>
+    </div>
 
     <!-- Top Navigation Bar -->
     <nav class="sticky top-0 z-40 bg-omni-black/90 backdrop-blur-md border-b border-omni-green/30">
@@ -167,36 +278,42 @@
                 Department of Physics Presents
             </p>
 
-            <!-- Interactive Classic Omnitrix Dial SVG -->
-            <div class="flex justify-center my-4">
-                <div id="omnitrixDial" onclick="triggerOmnitrix()" title="Click to Activate Hero Mode!" class="omnitrix-dial-container relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center">
-                    <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_22px_rgba(57,255,20,0.55)]">
-                        <!-- Outer Metallic Bezel -->
-                        <circle cx="100" cy="100" r="92" fill="#181C18" stroke="#9CA3AF" stroke-width="6"/>
-                        <circle cx="100" cy="100" r="82" fill="#050805" stroke="#39FF14" stroke-width="3" class="omnitrix-pulse"/>
-                        
-                        <!-- 4 Classic Bezel Pins -->
-                        <circle cx="100" cy="14" r="5" fill="#39FF14"/>
-                        <circle cx="100" cy="186" r="5" fill="#39FF14"/>
-                        <circle cx="14" cy="100" r="5" fill="#39FF14"/>
-                        <circle cx="186" cy="100" r="5" fill="#39FF14"/>
+            <!-- Ben 10 Mascot + Interactive Classic Omnitrix Dial -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 my-4">
+                <!-- Ben 10 Character Image -->
+                <img id="heroBenCharacter" src="ben10.png" alt="CELPHY'2K27 Hero" onclick="triggerOmnitrix()" title="Tap to Activate Omnitrix!" class="hero-ben-character h-48 sm:h-60 w-auto object-contain cursor-pointer select-none" />
 
-                        <!-- Rotating Hourglass Core -->
-                        <g id="omnitrixCore" class="omnitrix-spin">
-                            <circle cx="100" cy="100" r="70" fill="#0B120B"/>
-                            <!-- Top & Bottom Neon Green Triangles (Hourglass) -->
-                            <polygon points="48,48 152,48 100,100" fill="#39FF14"/>
-                            <polygon points="48,152 152,152 100,100" fill="#39FF14"/>
-                            <!-- Left & Right Dark Plates -->
-                            <polygon points="42,56 92,100 42,144" fill="#111611" stroke="#374151" stroke-width="2"/>
-                            <polygon points="158,56 108,100 158,144" fill="#111611" stroke="#374151" stroke-width="2"/>
-                        </g>
-                    </svg>
+                <!-- Interactive Classic Omnitrix Dial SVG -->
+                <div class="flex flex-col items-center">
+                    <div id="omnitrixDial" onclick="triggerOmnitrix()" title="Click to Activate Hero Mode!" class="omnitrix-dial-container relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center">
+                        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_22px_rgba(57,255,20,0.55)]">
+                            <!-- Outer Metallic Bezel -->
+                            <circle cx="100" cy="100" r="92" fill="#181C18" stroke="#9CA3AF" stroke-width="6"/>
+                            <circle cx="100" cy="100" r="82" fill="#050805" stroke="#39FF14" stroke-width="3" class="omnitrix-pulse"/>
+                            
+                            <!-- 4 Classic Bezel Pins -->
+                            <circle cx="100" cy="14" r="5" fill="#39FF14"/>
+                            <circle cx="100" cy="186" r="5" fill="#39FF14"/>
+                            <circle cx="14" cy="100" r="5" fill="#39FF14"/>
+                            <circle cx="186" cy="100" r="5" fill="#39FF14"/>
+
+                            <!-- Rotating Hourglass Core -->
+                            <g id="omnitrixCore" class="omnitrix-spin">
+                                <circle cx="100" cy="100" r="70" fill="#0B120B"/>
+                                <!-- Top & Bottom Neon Green Triangles (Hourglass) -->
+                                <polygon points="48,48 152,48 100,100" fill="#39FF14"/>
+                                <polygon points="48,152 152,152 100,100" fill="#39FF14"/>
+                                <!-- Left & Right Dark Plates -->
+                                <polygon points="42,56 92,100 42,144" fill="#111611" stroke="#374151" stroke-width="2"/>
+                                <polygon points="158,56 108,100 158,144" fill="#111611" stroke="#374151" stroke-width="2"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <p id="heroModeStatus" class="text-[11px] font-hero tracking-widest text-gray-400 uppercase mt-2">
+                        [ Tap Omnitrix Core to Energize ]
+                    </p>
                 </div>
             </div>
-            <p id="heroModeStatus" class="text-[11px] font-hero tracking-widest text-gray-400 uppercase mb-3">
-                [ Tap Omnitrix Core to Energize ]
-            </p>
 
             <!-- Main Event Title -->
             <h1 class="font-hero font-black text-4xl sm:text-6xl md:text-7xl tracking-wider text-white omni-glow-text mb-3">
@@ -376,7 +493,7 @@
         </div>
     </footer>
 
-      <!-- EVENT DETAILS MODAL (OMNITRIX HOLOGRAM POPUP) -->
+    <!-- EVENT DETAILS MODAL (OMNITRIX HOLOGRAM POPUP) -->
     <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
         <div class="bg-omni-card border-2 border-omni-green rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-[0_0_40px_rgba(57,255,20,0.3)] relative max-h-[90vh] overflow-y-auto">
             <!-- Close Button -->
@@ -420,7 +537,6 @@
             </div>
         </div>
     </div>
-
 
     <!-- CUSTOM TOAST MESSAGE (Replaces alert) -->
     <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden bg-omni-card border border-omni-green text-white px-4 py-3 rounded-xl shadow-[0_0_20px_rgba(57,255,20,0.4)] text-xs sm:text-sm max-w-xs">
@@ -658,6 +774,26 @@
             renderEvents();
         });
 
+        // Welcome Pop-up "TAP THE CORE" Handler
+        function enterWithHeroMode() {
+            // Trigger Hero Mode & Omnitrix Sound
+            if (!heroMode) {
+                triggerOmnitrix();
+            } else {
+                playOmnitrixBeep();
+            }
+
+            // Fade out and close the welcome pop-up
+            const popup = document.getElementById("heroWelcomePopup");
+            if (popup) {
+                popup.style.opacity = "0";
+                popup.style.pointerEvents = "none";
+                setTimeout(() => {
+                    popup.style.display = "none";
+                }, 500);
+            }
+        }
+
         // Parse CSV from Google Sheets if configured
         async function loadEventsFromGoogleSheet(csvUrl) {
             try {
@@ -666,12 +802,11 @@
                 const csvText = await response.text();
                 const rows = parseCSV(csvText);
                 
-                // Expected headers: id, category, title, subtitle, teamSize, icon, rules
                 if (rows.length > 1) {
                     const parsedEvents = [];
                     for (let i = 1; i < rows.length; i++) {
                         const row = rows[i];
-                        if (!row[2]) continue; // Skip empty rows
+                        if (!row[2]) continue;
                         parsedEvents.push({
                             id: row[0] || i,
                             category: (row[1] || "UG").toUpperCase().trim(),
@@ -843,18 +978,6 @@
             if (e.target.id === "eventModal") closeEventModal();
         });
 
-        // Admin Guide Modal
-        function openAdminGuide() {
-            const modal = document.getElementById("adminModal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
-        function closeAdminGuide() {
-            const modal = document.getElementById("adminModal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
         // Registration Handler
         function openRegistration() {
             if (SITE_CONFIG.REGISTRATION_FORM_URL && SITE_CONFIG.REGISTRATION_FORM_URL.trim() !== "") {
@@ -894,7 +1017,7 @@
             playOmnitrixBeep();
         }
 
-      // Custom Ben 10 Hero Time & Red Timeout Flash Effect
+        // Custom Ben 10 Hero Time & Red Timeout Flash Effect
         const heroAudio = new Audio('herotime.mp3');
         const timeoutAudio = new Audio('timeout.mp3');
         let isHeroMode = false;
@@ -905,22 +1028,27 @@
         document.body.appendChild(redFlashOverlay);
 
         function triggerRedTimeoutEffect() {
-            const dial = document.getElementById('omnitrix-dial') || document.querySelector('[onclick*="playOmnitrix"]');
+            const dial = document.getElementById('omnitrixDial');
+            const benChar = document.getElementById('heroBenCharacter');
             
             // Screen dark red flash pulse
             redFlashOverlay.style.opacity = '1';
             if (dial) {
                 dial.style.filter = 'hue-rotate(-115deg) saturate(3) drop-shadow(0 0 25px #ef4444)';
             }
+            if (benChar) {
+                benChar.classList.add('timeout-red');
+            }
 
-            // Fade out red flash after 600ms, reset dial after 3 seconds
+            // Fade out red flash after 600ms, reset dial & Ben 10 glow after 3 seconds
             setTimeout(() => {
                 redFlashOverlay.style.opacity = '0';
             }, 600);
 
             setTimeout(() => {
-                if (dial && !isHeroMode) {
-                    dial.style.filter = '';
+                if (!isHeroMode) {
+                    if (dial) dial.style.filter = '';
+                    if (benChar) benChar.classList.remove('timeout-red');
                 }
             }, 3000);
         }
@@ -935,8 +1063,10 @@
 
             if (isHeroMode) {
                 redFlashOverlay.style.opacity = '0';
-                const dial = document.getElementById('omnitrix-dial') || document.querySelector('[onclick*="playOmnitrix"]');
+                const dial = document.getElementById('omnitrixDial');
+                const benChar = document.getElementById('heroBenCharacter');
                 if (dial) dial.style.filter = '';
+                if (benChar) benChar.classList.remove('timeout-red');
                 heroAudio.play().catch(e => console.log("Audio blocked:", e));
             } else {
                 timeoutAudio.play().catch(e => console.log("Audio blocked:", e));

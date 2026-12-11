@@ -1028,8 +1028,8 @@
         // Render Coordinators
         function renderCoordinators() {
             const container = document.getElementById("coordinatorsList");
-            container.innerHTML = SITE_CONFIG.COORDINATORS.map(c => `
-                <div class="bg-omni-black border border-omni-green/25 rounded-xl p-3">
+            container.innerHTML = SITE_CONFIG.COORDINATORS.map((c, index) => `
+                <div class="bg-omni-black border border-omni-green/25 rounded-xl p-3 ${index === 0 ? 'sm:col-span-2 text-center' : ''}">
                     <span class="text-[10px] font-hero uppercase text-omni-green block">${c.role}</span>
                     <p class="text-sm font-bold text-white mt-0.5">${c.name}</p>
                     <a href="tel:${c.phone.replace(/\s+/g, '')}" class="text-xs text-gray-300 hover:text-omni-green inline-flex items-center gap-1.5 mt-1">
@@ -1038,6 +1038,7 @@
                 </div>
             `).join("");
         }
+        
 
         // Interactive Omnitrix Dial Sound & Glow Toggle
         function triggerOmnitrix() {

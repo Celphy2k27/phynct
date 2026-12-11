@@ -1041,19 +1041,19 @@
         }
 
         // Render Coordinators
-    function renderCoordinators() {
-            const container = document.getElementById("coordinatorsList");
-            container.innerHTML = SITE_CONFIG.COORDINATORS.map((c, index) => `
-                <div class="bg-omni-black border border-omni-green/25 rounded-xl p-3 ${index === 0 ? 'sm:col-span-2 text-center' : ''}">
-                    <span class="text-[10px] font-hero uppercase text-omni-green block">${c.role}</span>
-                    <p class="text-sm font-bold text-white mt-0.5">${c.name}</p>
-                    ${c.designation ? `<p class="text-[11px] text-gray-400 mt-0.5">${c.designation}</p>` : ''}
-                    <a href="tel:${c.phone.replace(/\s+/g, '')}" class="text-xs text-gray-300 hover:text-omni-green inline-flex items-center gap-1.5 mt-1.5">
-                        <i class="fa-solid fa-phone text-[10px] text-omni-green"></i> ${c.phone}
-                    </a>
-                </div>
-            `).join("");
-        }
+     function renderCoordinators() {
+         const container = document.getElementById("coordinatorsList");
+         container.innerHTML = SITE_CONFIG.COORDINATORS.map((c, index) => `
+             <div class="bg-omni-black border border-omni-green/25 rounded-xl p-3 text-center ${index === 0 ? 'sm:col-span-2' : ''}">
+                 <span class="text-[10px] font-hero uppercase text-omni-green block">${c.role}</span>
+                 <p class="text-sm font-bold text-white mt-0.5">${c.name}</p>
+                 ${c.designation ? `<p class="text-[11px] text-gray-400 mt-0.5">${c.designation}</p>` : ''}
+                 <a href="tel:${c.phone.replace(/\s+/g, '')}" class="text-xs text-gray-300 hover:text-omni-green inline-flex items-center justify-center gap-1.5 mt-1.5">
+                     <i class="fa-solid fa-phone text-[10px] text-omni-green"></i> ${c.phone}
+                 </a>
+             </div>
+         `).join("");
+     }
         
         // Interactive Omnitrix Dial Sound & Glow Toggle
         function triggerOmnitrix() {

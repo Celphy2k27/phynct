@@ -232,7 +232,7 @@
         </div>
     </div>
 
-    <!-- Top Navigation Bar -->
+    <!-- Top Navigation Bar (Top-right Register button removed) -->
     <nav class="sticky top-0 z-40 bg-omni-black/90 backdrop-blur-md border-b border-omni-green/30">
         <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
             <a href="#" class="flex items-center gap-2.5 group">
@@ -245,15 +245,11 @@
                 <span class="font-hero font-bold text-lg tracking-wider text-white">CELPHY<span class="text-omni-green">'2K27</span></span>
             </a>
 
-            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
+            <div class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-gray-300">
                 <a href="#events" class="hover:text-omni-green transition-colors">Events & Rules</a>
                 <a href="#guidelines" class="hover:text-omni-green transition-colors">General Info</a>
                 <a href="#contact" class="hover:text-omni-green transition-colors">Contact</a>
             </div>
-
-            <button onclick="openRegistration()" class="bg-omni-green hover:bg-white text-black font-hero font-bold text-xs sm:text-sm px-4 py-2 rounded-lg shadow-[0_0_15px_rgba(57,255,20,0.4)] transition-all">
-                REGISTER NOW
-            </button>
         </div>
     </nav>
 
@@ -356,12 +352,15 @@
                 </div>
             </div>
 
-            <!-- Action Buttons -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-                <button onclick="openRegistration()" class="w-full sm:w-auto bg-omni-green hover:bg-white text-black font-hero font-extrabold text-sm sm:text-base px-8 py-3.5 rounded-xl shadow-[0_0_25px_rgba(57,255,20,0.45)] transition-all flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-bolt"></i> REGISTER YOUR TEAM
+            <!-- Action Buttons: UG Team, PG Team & Explore Events -->
+            <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
+                <button onclick="openUGRegistration()" class="w-full sm:w-auto bg-omni-green hover:bg-white text-black font-hero font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-[0_0_25px_rgba(57,255,20,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-bolt"></i> REGISTER YOUR UG TEAM
                 </button>
-                <a href="#events" class="w-full sm:w-auto bg-omni-card hover:bg-omni-green/10 text-white border border-omni-green/50 font-hero font-bold text-sm sm:text-base px-7 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2">
+                <button onclick="openPGRegistration()" class="w-full sm:w-auto bg-emerald-400 hover:bg-white text-black font-hero font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-[0_0_25px_rgba(52,211,153,0.4)] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-atom"></i> REGISTER YOUR PG TEAM
+                </button>
+                <a href="#events" class="w-full sm:w-auto bg-omni-card hover:bg-omni-green/10 text-white border border-omni-green/50 font-hero font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2">
                     <i class="fa-solid fa-list-check text-omni-green"></i> EXPLORE 11 EVENTS
                 </a>
             </div>
@@ -381,41 +380,41 @@
         </div>
 
         <!-- PATRONS & CONVENER SECTION -->
-    <section class="max-w-6xl mx-auto px-4 pb-12">
-        <div class="omni-card rounded-2xl p-6 text-center">
-            <span class="text-[11px] font-hero tracking-widest text-omni-green uppercase">With Best Compliments From</span>
-            <h3 class="font-hero font-bold text-lg sm:text-xl text-white mt-1 mb-6">PATRONS & CONVENER</h3>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <!-- College Secretary -->
-                <div class="bg-omni-black border border-omni-green/30 rounded-xl p-4">
-                    <span class="inline-block text-[10px] font-hero font-bold uppercase tracking-wider bg-omni-green/15 text-omni-green px-2.5 py-0.5 rounded mb-2">
-                        Chief Patron
-                    </span>
-                    <h4 class="font-bold text-white text-base">Shri. K. RAGHUNATHAN</h4>
-                    <p class="text-xs text-gray-400 mt-1">Secretary</p>
-                </div>
+        <section class="max-w-6xl mx-auto px-4 pb-12">
+            <div class="omni-card rounded-2xl p-6 text-center">
+                <span class="text-[11px] font-hero tracking-widest text-omni-green uppercase">With Best Compliments From</span>
+                <h3 class="font-hero font-bold text-lg sm:text-xl text-white mt-1 mb-6">PATRONS & CONVENER</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- College Secretary -->
+                    <div class="bg-omni-black border border-omni-green/30 rounded-xl p-4">
+                        <span class="inline-block text-[10px] font-hero font-bold uppercase tracking-wider bg-omni-green/15 text-omni-green px-2.5 py-0.5 rounded mb-2">
+                            Chief Patron
+                        </span>
+                        <h4 class="font-bold text-white text-base">Shri. K. RAGHUNATHAN</h4>
+                        <p class="text-xs text-gray-400 mt-1">Secretary</p>
+                    </div>
 
-                <!-- Principal -->
-                <div class="bg-omni-black border border-omni-green/30 rounded-xl p-4">
-                    <span class="inline-block text-[10px] font-hero font-bold uppercase tracking-wider bg-omni-green/15 text-omni-green px-2.5 py-0.5 rounded mb-2">
-                        Patron
-                    </span>
-                    <h4 class="font-bold text-white text-base">Dr. D. PRASANNA BALAJI</h4>
-                    <p class="text-xs text-gray-400 mt-1">Principal</p>
-                </div>
+                    <!-- Principal -->
+                    <div class="bg-omni-black border border-omni-green/30 rounded-xl p-4">
+                        <span class="inline-block text-[10px] font-hero font-bold uppercase tracking-wider bg-omni-green/15 text-omni-green px-2.5 py-0.5 rounded mb-2">
+                            Patron
+                        </span>
+                        <h4 class="font-bold text-white text-base">Dr. D. PRASANNA BALAJI</h4>
+                        <p class="text-xs text-gray-400 mt-1">Principal</p>
+                    </div>
 
-                <!-- HOD -->
-                <div class="bg-omni-black border border-omni-green/30 rounded-xl p-4">
-                    <span class="inline-block text-[10px] font-hero font-bold uppercase tracking-wider bg-omni-green/15 text-omni-green px-2.5 py-0.5 rounded mb-2">
-                        Convener
-                    </span>
-                    <h4 class="font-bold text-white text-base">Dr. T. V. SUNDAR</h4>
-                    <p class="text-xs text-gray-400 mt-1">Vice Principal (Aided),<br>Head,Department of Physics</p>
+                    <!-- HOD -->
+                    <div class="bg-omni-black border border-omni-green/30 rounded-xl p-4">
+                        <span class="inline-block text-[10px] font-hero font-bold uppercase tracking-wider bg-omni-green/15 text-omni-green px-2.5 py-0.5 rounded mb-2">
+                            Convener
+                        </span>
+                        <h4 class="font-bold text-white text-base">Dr. T. V. SUNDAR</h4>
+                        <p class="text-xs text-gray-400 mt-1">Vice Principal (Aided),<br>Head, Department of Physics</p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
         <!-- Filter Tabs & Search Bar -->
         <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8 bg-omni-card p-3 sm:p-4 rounded-2xl border border-omni-green/25">
@@ -530,7 +529,7 @@
         </div>
     </footer>
 
-    <!-- EVENT DETAILS MODAL (OMNITRIX HOLOGRAM POPUP) -->
+    <!-- EVENT DETAILS MODAL (OMNITRIX HOLOGRAM POPUP - Register button removed) -->
     <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
         <div class="bg-omni-card border-2 border-omni-green rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-[0_0_40px_rgba(57,255,20,0.3)] relative max-h-[90vh] overflow-y-auto">
             <!-- Close Button -->
@@ -564,11 +563,8 @@
             </div>
 
             <!-- Modal Action Footer -->
-            <div class="flex items-center gap-3">
-                <button onclick="openRegistration()" class="flex-1 bg-omni-green hover:bg-white text-black font-hero font-extrabold text-xs sm:text-sm py-3 rounded-xl transition-all text-center">
-                    REGISTER FOR THIS EVENT
-                </button>
-                <button onclick="closeEventModal()" class="px-4 py-3 rounded-xl bg-omni-black border border-gray-700 text-gray-300 hover:text-white text-xs font-hero">
+            <div class="flex items-center justify-end">
+                <button onclick="closeEventModal()" class="w-full py-3 rounded-xl bg-omni-black border border-omni-green/40 text-omni-green hover:bg-omni-green hover:text-black text-xs font-hero font-bold transition-all cursor-pointer">
                     CLOSE
                 </button>
             </div>
@@ -591,8 +587,11 @@
          * 1. QUICK SETTINGS (EDIT THESE ANYTIME)
          */
         const SITE_CONFIG = {
-            // Paste your Google Form registration link between the quotes below:
-            REGISTRATION_FORM_URL: "", 
+            // Paste your UG Google Form registration link between the quotes below:
+            UG_REGISTRATION_FORM_URL: "", 
+
+            // Paste your PG Google Form registration link between the quotes below:
+            PG_REGISTRATION_FORM_URL: "", 
             
             // OPTIONAL: Paste your "Published to Web (CSV)" Google Sheet link here to manage events from Google Sheets!
             // Leave empty ("") to use the built-in event list below.
@@ -601,7 +600,7 @@
             // Event Date for Countdown Timer (YYYY-MM-DDTHH:MM:SS)
             EVENT_DATE_ISO: "2027-02-12T09:00:00+05:30",
 
-           // Contact Details (Edit names and phone numbers below)
+            // Contact Details (Edit names and phone numbers below)
             COORDINATORS: [
                 { 
                     role: "Staff Coordinator", 
@@ -829,14 +828,12 @@
 
         // Welcome Pop-up "TAP THE CORE" Handler
         function enterWithHeroMode() {
-            // Trigger Hero Mode & Omnitrix Sound
             if (!heroMode) {
                 triggerOmnitrix();
             } else {
                 playOmnitrixBeep();
             }
 
-            // Fade out and close the welcome pop-up
             const popup = document.getElementById("heroWelcomePopup");
             if (popup) {
                 popup.style.opacity = "0";
@@ -1031,29 +1028,38 @@
             if (e.target.id === "eventModal") closeEventModal();
         });
 
-        // Registration Handler
-        function openRegistration() {
-            if (SITE_CONFIG.REGISTRATION_FORM_URL && SITE_CONFIG.REGISTRATION_FORM_URL.trim() !== "") {
-                window.open(SITE_CONFIG.REGISTRATION_FORM_URL.trim(), "_blank", "noopener,noreferrer");
+        // UG Team Registration Handler
+        function openUGRegistration() {
+            if (SITE_CONFIG.UG_REGISTRATION_FORM_URL && SITE_CONFIG.UG_REGISTRATION_FORM_URL.trim() !== "") {
+                window.open(SITE_CONFIG.UG_REGISTRATION_FORM_URL.trim(), "_blank", "noopener,noreferrer");
             } else {
-                showToast("Registration Google Form link not yet attached! Organisers will update soon.");
+                showToast("UG Team Registration Google Form link not yet attached! Organisers will update soon.");
+            }
+        }
+
+        // PG Team Registration Handler
+        function openPGRegistration() {
+            if (SITE_CONFIG.PG_REGISTRATION_FORM_URL && SITE_CONFIG.PG_REGISTRATION_FORM_URL.trim() !== "") {
+                window.open(SITE_CONFIG.PG_REGISTRATION_FORM_URL.trim(), "_blank", "noopener,noreferrer");
+            } else {
+                showToast("PG Team Registration Google Form link not yet attached! Organisers will update soon.");
             }
         }
 
         // Render Coordinators
-     function renderCoordinators() {
-         const container = document.getElementById("coordinatorsList");
-         container.innerHTML = SITE_CONFIG.COORDINATORS.map((c, index) => `
-             <div class="bg-omni-black border border-omni-green/25 rounded-xl p-3 text-center ${index === 0 ? 'sm:col-span-2' : ''}">
-                 <span class="text-[10px] font-hero uppercase text-omni-green block">${c.role}</span>
-                 <p class="text-sm font-bold text-white mt-0.5">${c.name}</p>
-                 ${c.designation ? `<p class="text-[11px] text-gray-400 mt-0.5">${c.designation}</p>` : ''}
-                 <a href="tel:${c.phone.replace(/\s+/g, '')}" class="text-xs text-gray-300 hover:text-omni-green inline-flex items-center justify-center gap-1.5 mt-1.5">
-                     <i class="fa-solid fa-phone text-[10px] text-omni-green"></i> ${c.phone}
-                 </a>
-             </div>
-         `).join("");
-     }
+        function renderCoordinators() {
+            const container = document.getElementById("coordinatorsList");
+            container.innerHTML = SITE_CONFIG.COORDINATORS.map((c, index) => `
+                <div class="bg-omni-black border border-omni-green/25 rounded-xl p-3 text-center ${index === 0 ? 'sm:col-span-2' : ''}">
+                    <span class="text-[10px] font-hero uppercase text-omni-green block">${c.role}</span>
+                    <p class="text-sm font-bold text-white mt-0.5">${c.name}</p>
+                    ${c.designation ? `<p class="text-[11px] text-gray-400 mt-0.5">${c.designation}</p>` : ''}
+                    <a href="tel:${c.phone.replace(/\s+/g, '')}" class="text-xs text-gray-300 hover:text-omni-green inline-flex items-center justify-center gap-1.5 mt-1.5">
+                        <i class="fa-solid fa-phone text-[10px] text-omni-green"></i> ${c.phone}
+                    </a>
+                </div>
+            `).join("");
+        }
         
         // Interactive Omnitrix Dial Sound & Glow Toggle
         function triggerOmnitrix() {
@@ -1085,7 +1091,6 @@
             const dial = document.getElementById('omnitrixDial');
             const benChar = document.getElementById('heroBenCharacter');
             
-            // Screen dark red flash pulse
             redFlashOverlay.style.opacity = '1';
             if (dial) {
                 dial.style.filter = 'hue-rotate(-115deg) saturate(3) drop-shadow(0 0 25px #ef4444)';
@@ -1094,7 +1099,6 @@
                 benChar.classList.add('timeout-red');
             }
 
-            // Fade out red flash after 600ms, reset dial & Ben 10 glow after 3 seconds
             setTimeout(() => {
                 redFlashOverlay.style.opacity = '0';
             }, 600);

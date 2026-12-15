@@ -171,6 +171,115 @@
             filter: drop-shadow(0 0 22px rgba(239, 68, 68, 0.85)) hue-rotate(-110deg) saturate(2.5);
         }
 
+        /* ========================================================= */
+        /* ALIEN TRANSFORMATION & SIDE-SLIDE STAGE ANIMATIONS        */
+        /* ========================================================= */
+        @keyframes alienFlashSpawn {
+            0% {
+                opacity: 0;
+                transform: scale(0.35) rotate(-6deg);
+                filter: brightness(4) drop-shadow(0 0 40px #39FF14);
+            }
+            60% {
+                opacity: 1;
+                transform: scale(1.08) rotate(2deg);
+                filter: brightness(1.6) drop-shadow(0 0 26px #39FF14);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+                filter: brightness(1) drop-shadow(0 0 18px rgba(57, 255, 20, 0.75));
+            }
+        }
+
+        .alien-spawn-anim {
+            animation: alienFlashSpawn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                       floatHero 3s ease-in-out 0.65s infinite;
+        }
+
+        /* Stage 1: Alien centered in modal before sliding left */
+        #modalStageWrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #alienShowcasePanel {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #alienShowcasePanel img {
+            height: 230px;
+            transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #rulesRevealPanel {
+            width: 100%;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(18px);
+            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.6s ease;
+        }
+
+        /* Stage 2: Alien docked to the side & Rules visible */
+        #modalStageWrapper.rules-active #rulesRevealPanel {
+            max-height: 1200px;
+            opacity: 1;
+            transform: translateY(0);
+            margin-top: 1rem;
+        }
+
+        #modalStageWrapper.rules-active #alienShowcasePanel img {
+            height: 150px;
+        }
+
+        @media (min-width: 768px) {
+            #modalStageWrapper {
+                flex-direction: row;
+                min-height: 360px;
+            }
+
+            #alienShowcasePanel {
+                width: 100%;
+                flex-shrink: 0;
+            }
+
+            #alienShowcasePanel img {
+                height: 290px;
+            }
+
+            #rulesRevealPanel {
+                width: 0%;
+                max-height: none;
+                transform: translateX(35px);
+            }
+
+            #modalStageWrapper.rules-active #alienShowcasePanel {
+                width: 38%;
+                padding-right: 1.25rem;
+                border-right: 1px solid rgba(57, 255, 20, 0.25);
+            }
+
+            #modalStageWrapper.rules-active #alienShowcasePanel img {
+                height: 245px;
+            }
+
+            #modalStageWrapper.rules-active #rulesRevealPanel {
+                width: 62%;
+                padding-left: 1.5rem;
+                margin-top: 0;
+                transform: translateX(0);
+            }
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -232,7 +341,7 @@
         </div>
     </div>
 
-    <!-- Top Navigation Bar (Top-right Register button removed) -->
+    <!-- Top Navigation Bar -->
     <nav class="sticky top-0 z-40 bg-omni-black/90 backdrop-blur-md border-b border-omni-green/30">
         <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
             <a href="#" class="flex items-center gap-2.5 group">
@@ -357,9 +466,9 @@
                 <button onclick="openUGRegistration()" class="w-full sm:w-auto bg-omni-green hover:bg-white text-black font-hero font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-[0_0_25px_rgba(57,255,20,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-bolt"></i> REGISTER YOUR UG TEAM
                 </button>
-               <button onclick="openPGRegistration()" class="w-full sm:w-auto bg-omni-green hover:bg-white text-black font-hero font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-[0_0_25px_rgba(57,255,20,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer">
-    <i class="fa-solid fa-atom"></i> REGISTER YOUR PG TEAM
-</button>
+                <button onclick="openPGRegistration()" class="w-full sm:w-auto bg-omni-green hover:bg-white text-black font-hero font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-[0_0_25px_rgba(57,255,20,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-atom"></i> REGISTER YOUR PG TEAM
+                </button>
                 <a href="#events" class="w-full sm:w-auto bg-omni-card hover:bg-omni-green/10 text-white border border-omni-green/50 font-hero font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2">
                     <i class="fa-solid fa-list-check text-omni-green"></i> EXPLORE 11 EVENTS
                 </a>
@@ -375,7 +484,7 @@
                 EVENT ARENA & <span class="text-omni-green">RULES</span>
             </h2>
             <p class="text-sm text-gray-400 mt-2 max-w-xl mx-auto">
-                Select your category below and tap any event card to inspect full rules, team size, and judging criteria.
+                Select your category below and tap any event card to summon its Alien Hero and inspect full rules.
             </p>
         </div>
 
@@ -476,7 +585,7 @@
                 <ul class="space-y-3 text-sm text-gray-300">
                     <li class="flex items-start gap-2.5">
                         <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
-                        <span>All participants must carry a valid <strong>College ID Card</strong>
+                        <span>All participants must carry a valid <strong>College ID Card</strong>.</span>
                     </li>
                     <li class="flex items-start gap-2.5">
                         <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
@@ -529,44 +638,67 @@
         </div>
     </footer>
 
-    <!-- EVENT DETAILS MODAL (OMNITRIX HOLOGRAM POPUP - Register button removed) -->
-    <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-        <div class="bg-omni-card border-2 border-omni-green rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-[0_0_40px_rgba(57,255,20,0.3)] relative max-h-[90vh] overflow-y-auto">
+    <!-- ===================================================================== -->
+    <!-- EVENT DETAILS MODAL (ALIEN POP-IN -> SLIDE TO SIDE -> RULES REVEAL)   -->
+    <!-- ===================================================================== -->
+    <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/88 backdrop-blur-md p-4">
+        <div class="bg-omni-card border-2 border-omni-green rounded-3xl max-w-3xl w-full p-5 sm:p-7 shadow-[0_0_50px_rgba(57,255,20,0.35)] relative max-h-[90vh] overflow-y-auto overflow-x-hidden">
+            
             <!-- Close Button -->
-            <button onclick="closeEventModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-omni-black border border-omni-green/40 text-gray-300 hover:text-omni-green hover:border-omni-green flex items-center justify-center transition-all">
+            <button onclick="closeEventModal()" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-omni-black border border-omni-green/40 text-gray-300 hover:text-omni-green hover:border-omni-green flex items-center justify-center transition-all cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <!-- Modal Badges -->
-            <div class="flex flex-wrap items-center gap-2 mb-2 pr-10">
-                <span id="modalCategoryBadge" class="text-[11px] font-hero font-bold px-2.5 py-0.5 rounded bg-omni-green text-black">UG EVENT</span>
-                <span id="modalTypeBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-omni-black border border-omni-green/40 text-omni-green">Quiz</span>
-            </div>
+            <!-- Two-Stage Animated Container -->
+            <div id="modalStageWrapper">
+                
+                <!-- LEFT / CENTER STAGE: ALIEN CHARACTER -->
+                <div id="alienShowcasePanel" class="relative py-2">
+                    <!-- Omnitrix Green Energy Burst Behind Alien -->
+                    <div id="modalGreenBurst" class="pointer-events-none absolute w-52 h-52 sm:w-64 sm:h-64 rounded-full bg-omni-green/25 blur-2xl"></div>
+                    
+                    <img id="modalAlienImg" src="" alt="Event Alien Hero" class="relative z-10 w-auto object-contain select-none" />
+                    
+                    <span id="modalAlienTag" class="mt-3 inline-block rounded-full border border-omni-green/50 bg-omni-green/10 px-3.5 py-1 text-[10px] font-hero font-bold tracking-widest text-omni-green uppercase">
+                        OMNITRIX DNA LOCKED
+                    </span>
+                </div>
 
-            <!-- Modal Title -->
-            <h3 id="modalTitle" class="font-hero font-extrabold text-xl sm:text-2xl text-white mb-2">EVENT TITLE</h3>
+                <!-- RIGHT STAGE: EVENT DETAILS & RULES (Slides in after alien moves left) -->
+                <div id="rulesRevealPanel">
+                    <!-- Modal Badges -->
+                    <div class="flex flex-wrap items-center gap-2 mb-2 pr-8">
+                        <span id="modalCategoryBadge" class="text-[11px] font-hero font-bold px-2.5 py-0.5 rounded bg-omni-green text-black">UG EVENT</span>
+                        <span id="modalTypeBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-omni-black border border-omni-green/40 text-omni-green">Quiz</span>
+                    </div>
 
-            <!-- Team Size Info -->
-            <div class="inline-flex items-center gap-2 text-xs text-gray-300 bg-omni-black px-3 py-1.5 rounded-lg border border-gray-800 mb-4">
-                <i class="fa-solid fa-users text-omni-green"></i>
-                <span id="modalTeamSize">Team of 2 members</span>
-            </div>
+                    <!-- Modal Title -->
+                    <h3 id="modalTitle" class="font-hero font-extrabold text-xl sm:text-2xl text-white mb-2">EVENT TITLE</h3>
 
-            <!-- Rules List -->
-            <div class="mb-6">
-                <h4 class="font-hero text-xs uppercase tracking-wider text-omni-green mb-2.5 border-b border-omni-green/20 pb-1">
-                    Rules & Regulations
-                </h4>
-                <ul id="modalRulesList" class="space-y-2.5 text-sm text-gray-200">
-                    <!-- Injected via JS -->
-                </ul>
-            </div>
+                    <!-- Team Size Info -->
+                    <div class="inline-flex items-center gap-2 text-xs text-gray-300 bg-omni-black px-3 py-1.5 rounded-lg border border-gray-800 mb-4">
+                        <i class="fa-solid fa-users text-omni-green"></i>
+                        <span id="modalTeamSize">Team of 2 members</span>
+                    </div>
 
-            <!-- Modal Action Footer -->
-            <div class="flex items-center justify-end">
-                <button onclick="closeEventModal()" class="w-full py-3 rounded-xl bg-omni-black border border-omni-green/40 text-omni-green hover:bg-omni-green hover:text-black text-xs font-hero font-bold transition-all cursor-pointer">
-                    CLOSE
-                </button>
+                    <!-- Rules List -->
+                    <div class="mb-5">
+                        <h4 class="font-hero text-xs uppercase tracking-wider text-omni-green mb-2.5 border-b border-omni-green/20 pb-1">
+                            Rules & Regulations
+                        </h4>
+                        <ul id="modalRulesList" class="space-y-2 text-xs sm:text-sm text-gray-200">
+                            <!-- Injected via JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Modal Action Footer -->
+                    <div class="flex items-center justify-end">
+                        <button onclick="closeEventModal()" class="w-full py-2.5 rounded-xl bg-omni-black border border-omni-green/40 text-omni-green hover:bg-omni-green hover:text-black text-xs font-hero font-bold transition-all cursor-pointer">
+                            CLOSE
+                        </button>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
@@ -594,13 +726,12 @@
             PG_REGISTRATION_FORM_URL: "", 
             
             // OPTIONAL: Paste your "Published to Web (CSV)" Google Sheet link here to manage events from Google Sheets!
-            // Leave empty ("") to use the built-in event list below.
             GOOGLE_SHEET_CSV_URL: "",
 
             // Event Date for Countdown Timer (YYYY-MM-DDTHH:MM:SS)
             EVENT_DATE_ISO: "2027-02-12T09:00:00+05:30",
 
-            // Contact Details (Edit names and phone numbers below)
+            // Contact Details
             COORDINATORS: [
                 { 
                     role: "Staff Coordinator", 
@@ -624,8 +755,7 @@
         };
 
         /**
-         * 2. BUILT-IN EVENTS DATA (ALL 11 EVENTS FROM CELPHY'2K27 PDF)
-         * Categories: "UG", "PG", or "BOTH"
+         * 2. BUILT-IN EVENTS DATA WITH EXACT ALIEN PNG FILENAMES FROM YOUR FOLDER
          */
         const DEFAULT_EVENTS_DATA = [
             {
@@ -633,6 +763,8 @@
                 category: "UG",
                 title: "THE VOLTAGE QUIZ",
                 subtitle: "Quiz",
+                alienName: "BRAINSTORM",
+                alienImage: "Quiz.png",
                 teamSize: "Team of 2 members",
                 icon: "fa-bolt",
                 rules: [
@@ -650,6 +782,8 @@
                 category: "UG",
                 title: "VELOCITY QUEST: FIND THE OMNITRIX",
                 subtitle: "Treasure Hunt",
+                alienName: "XLR8",
+                alienImage: "Treasure hunt.png",
                 teamSize: "Team of 2 members",
                 icon: "fa-compass",
                 rules: [
@@ -667,6 +801,8 @@
                 category: "UG",
                 title: "ZAP THE MARKET",
                 subtitle: "Ad-Zap",
+                alienName: "ARMODRILLO",
+                alienImage: "Adzap.png",
                 teamSize: "Team of max. 4 members",
                 icon: "fa-bullhorn",
                 rules: [
@@ -682,6 +818,8 @@
                 category: "UG",
                 title: "SPECTRUM CAPTURE",
                 subtitle: "Photography",
+                alienName: "CHROMATOSTONE",
+                alienImage: "Photography.png",
                 teamSize: "Individual event",
                 icon: "fa-camera",
                 rules: [
@@ -698,6 +836,8 @@
                 category: "UG",
                 title: "VIRAL RESONANCE",
                 subtitle: "Meme Creation",
+                alienName: "ECHO ECHO",
+                alienImage: "Meme Creation.png",
                 teamSize: "Individual event",
                 icon: "fa-face-laugh-squint",
                 rules: [
@@ -713,6 +853,8 @@
                 category: "UG",
                 title: "SLIDE FUSION",
                 subtitle: "PowerPoint Presentation",
+                alienName: "UPGRADE",
+                alienImage: "Upgrade.png",
                 teamSize: "Individual or team of 2",
                 icon: "fa-display",
                 rules: [
@@ -728,6 +870,8 @@
                 category: "PG",
                 title: "CRYSTAL LATTICE GALLERY",
                 subtitle: "Poster Presentation",
+                alienName: "DIAMONDHEAD",
+                alienImage: "Poster Presentation.png",
                 teamSize: "Individual or team of 2",
                 icon: "fa-atom",
                 rules: [
@@ -743,6 +887,8 @@
                 category: "PG",
                 title: "OMNITRIX MORPH",
                 subtitle: "Face Painting",
+                alienName: "OMNITRIX CORE",
+                alienImage: "Face Painting.png",
                 teamSize: "Team of 2 (1 painter, 1 model)",
                 icon: "fa-palette",
                 rules: [
@@ -758,6 +904,8 @@
                 category: "PG",
                 title: "GALVAN CIPHER",
                 subtitle: "Equation Decoder",
+                alienName: "GREY MATTER",
+                alienImage: "Equation decoder.png",
                 teamSize: "Individual or team of 2",
                 icon: "fa-square-root-variable",
                 rules: [
@@ -773,6 +921,8 @@
                 category: "PG",
                 title: "OMNITRIX: THE ULTIMATE LINK",
                 subtitle: "Connection",
+                alienName: "ALIEN X",
+                alienImage: "Connection.png",
                 teamSize: "Team of 2 members",
                 icon: "fa-link",
                 rules: [
@@ -790,6 +940,8 @@
                 category: "BOTH",
                 title: "ENERGISE THE STAGE",
                 subtitle: "Culturals",
+                alienName: "ALIEN FORCE SQUAD",
+                alienImage: "Energize the Stage.png",
                 teamSize: "Solo or group (max. 6 members)",
                 icon: "fa-music",
                 rules: [
@@ -804,13 +956,14 @@
         ];
 
         // =====================================================================
-        // APPLICATION LOGIC (NO NEED TO EDIT BELOW THIS LINE)
+        // APPLICATION LOGIC
         // =====================================================================
         let activeEvents = [...DEFAULT_EVENTS_DATA];
         let currentCategory = "ALL";
         let currentSearch = "";
         let dialRotation = 0;
         let heroMode = false;
+        let modalRevealTimer = null;
 
         // Initialize Website
         window.addEventListener("DOMContentLoaded", async () => {
@@ -818,7 +971,6 @@
             startCountdown();
             setupFilters();
 
-            // Check if Google Sheet CSV URL is provided for live updates
             if (SITE_CONFIG.GOOGLE_SHEET_CSV_URL && SITE_CONFIG.GOOGLE_SHEET_CSV_URL.trim() !== "") {
                 await loadEventsFromGoogleSheet(SITE_CONFIG.GOOGLE_SHEET_CSV_URL.trim());
             }
@@ -857,6 +1009,7 @@
                     for (let i = 1; i < rows.length; i++) {
                         const row = rows[i];
                         if (!row[2]) continue;
+                        const fallbackMatch = DEFAULT_EVENTS_DATA.find(d => d.title.toLowerCase() === row[2].trim().toLowerCase());
                         parsedEvents.push({
                             id: row[0] || i,
                             category: (row[1] || "UG").toUpperCase().trim(),
@@ -864,7 +1017,9 @@
                             subtitle: (row[3] || "Competition").trim(),
                             teamSize: (row[4] || "See rules").trim(),
                             icon: (row[5] || "fa-bolt").trim(),
-                            rules: row[6] ? row[6].split("|").map(r => r.trim()).filter(Boolean) : ["Rules will be announced on the spot."]
+                            rules: row[6] ? row[6].split("|").map(r => r.trim()).filter(Boolean) : ["Rules will be announced on the spot."],
+                            alienImage: fallbackMatch ? fallbackMatch.alienImage : "ben10.png",
+                            alienName: fallbackMatch ? fallbackMatch.alienName : "OMNITRIX HERO"
                         });
                     }
                     if (parsedEvents.length > 0) {
@@ -941,7 +1096,7 @@
                         : "bg-white/15 text-white border-white/40";
 
                 const card = document.createElement("div");
-                card.className = "omni-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer group";
+                card.className = "omni-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer group relative overflow-hidden";
                 card.onclick = () => openEventModal(ev);
 
                 card.innerHTML = `
@@ -996,8 +1151,29 @@
             });
         }
 
-        // Open Event Rules Modal
+        // =====================================================================
+        // OPEN EVENT MODAL: ALIEN ENTERS FIRST -> SLIDES TO SIDE -> RULES SHOW
+        // =====================================================================
         function openEventModal(ev) {
+            clearTimeout(modalRevealTimer);
+
+            const stageWrapper = document.getElementById("modalStageWrapper");
+            const alienImg = document.getElementById("modalAlienImg");
+            const alienTag = document.getElementById("modalAlienTag");
+
+            // 1. Reset to Stage 1 (Alien centered, rules hidden)
+            stageWrapper.classList.remove("rules-active");
+
+            // 2. Load Event Alien Image & Replay Green Flash Spawn Animation
+            alienImg.src = ev.alienImage || "ben10.png";
+            alienImg.alt = ev.alienName || ev.subtitle;
+            alienTag.textContent = ev.alienName ? `HERO: ${ev.alienName}` : "OMNITRIX HERO";
+
+            alienImg.classList.remove("alien-spawn-anim");
+            void alienImg.offsetWidth; // Force reflow so animation restarts cleanly
+            alienImg.classList.add("alien-spawn-anim");
+
+            // 3. Populate Rules & Event Info
             const catLabel = ev.category === "BOTH" ? "BOTH UG & PG" : `${ev.category} EVENT`;
             document.getElementById("modalCategoryBadge").textContent = catLabel;
             document.getElementById("modalTypeBadge").textContent = ev.subtitle;
@@ -1012,15 +1188,23 @@
                 </li>
             `).join("");
 
+            // 4. Show Modal
             const modal = document.getElementById("eventModal");
             modal.classList.remove("hidden");
             modal.classList.add("flex");
+
+            // 5. After 850ms, slide Alien to the side and reveal Rules & Regulations
+            modalRevealTimer = setTimeout(() => {
+                stageWrapper.classList.add("rules-active");
+            }, 850);
         }
 
         function closeEventModal() {
+            clearTimeout(modalRevealTimer);
             const modal = document.getElementById("eventModal");
             modal.classList.add("hidden");
             modal.classList.remove("flex");
+            document.getElementById("modalStageWrapper").classList.remove("rules-active");
         }
 
         // Close modal when clicking outside card
@@ -1082,7 +1266,6 @@
         const timeoutAudio = new Audio('timeout.mp3');
         let isHeroMode = false;
 
-        // Create hidden red flash overlay for timeout effect
         const redFlashOverlay = document.createElement('div');
         redFlashOverlay.style.cssText = 'position:fixed;inset:0;background:radial-gradient(circle, rgba(220,38,38,0.45) 0%, rgba(127,29,29,0.85) 100%);pointer-events:none;opacity:0;transition:opacity 0.35s ease;z-index:9999;';
         document.body.appendChild(redFlashOverlay);

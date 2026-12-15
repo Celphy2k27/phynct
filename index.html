@@ -49,6 +49,24 @@
             overflow-x: hidden;
         }
 
+        /* Lock scroll while welcome popup is open */
+        body.site-locked {
+            overflow: hidden;
+        }
+
+        /* Heavy Blur on Main Website Until User Taps The Core */
+        #mainSiteContent {
+            transition: filter 0.65s ease, opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        body.site-locked #mainSiteContent {
+            filter: blur(28px) brightness(0.35);
+            opacity: 0.45;
+            transform: scale(0.985);
+            pointer-events: none;
+            user-select: none;
+        }
+
         /* Hero Mode Boost Class (Toggled when clicking Omnitrix) */
         body.hero-mode-active {
             background-image: 
@@ -244,7 +262,6 @@
                 flex-shrink: 0;
                 padding-right: 1.25rem;
                 border-right: 1px solid rgba(57, 255, 20, 0.2);
-                /* Starts visually centered, then glides left smoothly */
                 transform: translateX(82%) scale(1.18);
             }
 
@@ -282,12 +299,12 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-omni-green selection:text-black">
+<body class="site-locked antialiased selection:bg-omni-green selection:text-black">
 
     <!-- ===================================================================== -->
     <!-- OMNITRIX GREEN VANISH WELCOME POP-UP                                  -->
     <!-- ===================================================================== -->
-    <div id="heroWelcomePopup" class="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-4 transition-opacity duration-500">
+    <div id="heroWelcomePopup" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xl p-4 transition-opacity duration-500">
         <!-- Expanding Green Vanish Flash Ring -->
         <div class="green-vanish-burst pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-xl"></div>
 
@@ -329,302 +346,310 @@
         </div>
     </div>
 
-    <!-- Top Navigation Bar -->
-    <nav class="sticky top-0 z-40 bg-omni-black/95 border-b border-omni-green/30">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2.5 group">
-                <!-- Mini Omnitrix Icon -->
-                <svg class="w-8 h-8 text-omni-green group-hover:rotate-90 transition-transform duration-300" viewBox="0 0 100 100">
-                    <circle cx="50" cy="50" r="45" fill="#111" stroke="#39FF14" stroke-width="6"/>
-                    <polygon points="22,22 78,22 50,50" fill="#39FF14"/>
-                    <polygon points="22,78 78,78 50,50" fill="#39FF14"/>
-                </svg>
-                <span class="font-hero font-bold text-lg tracking-wider text-white">CELPHY<span class="text-omni-green">'2K27</span></span>
-            </a>
+    <!-- ===================================================================== -->
+    <!-- MAIN WEBSITE WRAPPER (BLURRED UNTIL CORE IS TAPPED)                   -->
+    <!-- ===================================================================== -->
+    <div id="mainSiteContent">
 
-            <div class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-gray-300">
-                <a href="#events" class="hover:text-omni-green transition-colors">Events & Rules</a>
-                <a href="#guidelines" class="hover:text-omni-green transition-colors">General Info</a>
-                <a href="#contact" class="hover:text-omni-green transition-colors">Contact</a>
+        <!-- Top Navigation Bar -->
+        <nav class="sticky top-0 z-40 bg-omni-black/95 border-b border-omni-green/30">
+            <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <!-- Mini Omnitrix Icon -->
+                    <svg class="w-8 h-8 text-omni-green group-hover:rotate-90 transition-transform duration-300" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" fill="#111" stroke="#39FF14" stroke-width="6"/>
+                        <polygon points="22,22 78,22 50,50" fill="#39FF14"/>
+                        <polygon points="22,78 78,78 50,50" fill="#39FF14"/>
+                    </svg>
+                    <span class="font-hero font-bold text-lg tracking-wider text-white">CELPHY<span class="text-omni-green">'2K27</span></span>
+                </a>
+
+                <div class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-gray-300">
+                    <a href="#events" class="hover:text-omni-green transition-colors">Events & Rules</a>
+                    <a href="#guidelines" class="hover:text-omni-green transition-colors">General Info</a>
+                    <a href="#contact" class="hover:text-omni-green transition-colors">Contact</a>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
 
-    <!-- HERO SECTION -->
-    <header class="relative pt-10 pb-14 px-4 text-center border-b border-omni-green/20">
-        <div class="max-w-4xl mx-auto">
-            <!-- College Header -->
-            <div class="inline-block bg-omni-card/90 border border-omni-green/30 rounded-2xl px-5 py-3 mb-6 shadow-lg">
-                <h2 class="font-hero font-bold text-base sm:text-xl text-white tracking-wide">
-                    NATIONAL COLLEGE <span class="text-omni-green font-normal text-sm sm:text-base">(Autonomous)</span>
-                </h2>
-                <p class="text-xs sm:text-sm text-gray-300 mt-0.5">
-                    (Nationally Re-accredited "A" Grade by NAAC)
-                </p>
-                <p class="text-xs text-omni-green/90 font-medium mt-0.5">
-                    Tiruchirappalli, Tamil Nadu
-                </p>
-            </div>
-
-            <!-- Department Sub-header -->
-            <p class="font-hero text-xs sm:text-sm uppercase tracking-[0.25em] text-omni-green font-semibold mb-3">
-                Department of Physics Presents
-            </p>
-
-            <!-- Ben 10 Mascot + Interactive Classic Omnitrix Dial -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 my-4">
-                <!-- Ben 10 Character Image -->
-                <img id="heroBenCharacter" src="ben10.png" alt="CELPHY'2K27 Hero" onclick="triggerOmnitrix()" title="Tap to Activate Omnitrix!" class="hero-ben-character h-48 sm:h-60 w-auto object-contain cursor-pointer select-none" />
-
-                <!-- Interactive Classic Omnitrix Dial SVG -->
-                <div class="flex flex-col items-center">
-                    <div id="omnitrixDial" onclick="triggerOmnitrix()" title="Click to Activate Hero Mode!" class="omnitrix-dial-container relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center">
-                        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_22px_rgba(57,255,20,0.55)]">
-                            <!-- Outer Metallic Bezel -->
-                            <circle cx="100" cy="100" r="92" fill="#181C18" stroke="#9CA3AF" stroke-width="6"/>
-                            <circle cx="100" cy="100" r="82" fill="#050805" stroke="#39FF14" stroke-width="3" class="omnitrix-pulse"/>
-                            
-                            <!-- 4 Classic Bezel Pins -->
-                            <circle cx="100" cy="14" r="5" fill="#39FF14"/>
-                            <circle cx="100" cy="186" r="5" fill="#39FF14"/>
-                            <circle cx="14" cy="100" r="5" fill="#39FF14"/>
-                            <circle cx="186" cy="100" r="5" fill="#39FF14"/>
-
-                            <!-- Rotating Hourglass Core -->
-                            <g id="omnitrixCore" class="omnitrix-spin">
-                                <circle cx="100" cy="100" r="70" fill="#0B120B"/>
-                                <!-- Top & Bottom Neon Green Triangles (Hourglass) -->
-                                <polygon points="48,48 152,48 100,100" fill="#39FF14"/>
-                                <polygon points="48,152 152,152 100,100" fill="#39FF14"/>
-                                <!-- Left & Right Dark Plates -->
-                                <polygon points="42,56 92,100 42,144" fill="#111611" stroke="#374151" stroke-width="2"/>
-                                <polygon points="158,56 108,100 158,144" fill="#111611" stroke="#374151" stroke-width="2"/>
-                            </g>
-                        </svg>
-                    </div>
-                    <p id="heroModeStatus" class="text-[11px] font-hero tracking-widest text-gray-400 uppercase mt-2">
-                        [ Tap Omnitrix Core to Energize ]
+        <!-- HERO SECTION -->
+        <header class="relative pt-10 pb-14 px-4 text-center border-b border-omni-green/20">
+            <div class="max-w-4xl mx-auto">
+                <!-- College Header -->
+                <div class="inline-block bg-omni-card/90 border border-omni-green/30 rounded-2xl px-5 py-3 mb-6 shadow-lg">
+                    <h2 class="font-hero font-bold text-base sm:text-xl text-white tracking-wide">
+                        NATIONAL COLLEGE <span class="text-omni-green font-normal text-sm sm:text-base">(Autonomous)</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-300 mt-0.5">
+                        (Nationally Re-accredited "A" Grade by NAAC)
+                    </p>
+                    <p class="text-xs text-omni-green/90 font-medium mt-0.5">
+                        Tiruchirappalli, Tamil Nadu
                     </p>
                 </div>
+
+                <!-- Department Sub-header -->
+                <p class="font-hero text-xs sm:text-sm uppercase tracking-[0.25em] text-omni-green font-semibold mb-3">
+                    Department of Physics Presents
+                </p>
+
+                <!-- Ben 10 Mascot + Interactive Classic Omnitrix Dial -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 my-4">
+                    <!-- Ben 10 Character Image -->
+                    <img id="heroBenCharacter" src="ben10.png" alt="CELPHY'2K27 Hero" onclick="triggerOmnitrix()" title="Tap to Activate Omnitrix!" class="hero-ben-character h-48 sm:h-60 w-auto object-contain cursor-pointer select-none" />
+
+                    <!-- Interactive Classic Omnitrix Dial SVG -->
+                    <div class="flex flex-col items-center">
+                        <div id="omnitrixDial" onclick="triggerOmnitrix()" title="Click to Activate Hero Mode!" class="omnitrix-dial-container relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center">
+                            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_22px_rgba(57,255,20,0.55)]">
+                                <!-- Outer Metallic Bezel -->
+                                <circle cx="100" cy="100" r="92" fill="#181C18" stroke="#9CA3AF" stroke-width="6"/>
+                                <circle cx="100" cy="100" r="82" fill="#050805" stroke="#39FF14" stroke-width="3" class="omnitrix-pulse"/>
+                                
+                                <!-- 4 Classic Bezel Pins -->
+                                <circle cx="100" cy="14" r="5" fill="#39FF14"/>
+                                <circle cx="100" cy="186" r="5" fill="#39FF14"/>
+                                <circle cx="14" cy="100" r="5" fill="#39FF14"/>
+                                <circle cx="186" cy="100" r="5" fill="#39FF14"/>
+
+                                <!-- Rotating Hourglass Core -->
+                                <g id="omnitrixCore" class="omnitrix-spin">
+                                    <circle cx="100" cy="100" r="70" fill="#0B120B"/>
+                                    <!-- Top & Bottom Neon Green Triangles (Hourglass) -->
+                                    <polygon points="48,48 152,48 100,100" fill="#39FF14"/>
+                                    <polygon points="48,152 152,152 100,100" fill="#39FF14"/>
+                                    <!-- Left & Right Dark Plates -->
+                                    <polygon points="42,56 92,100 42,144" fill="#111611" stroke="#374151" stroke-width="2"/>
+                                    <polygon points="158,56 108,100 158,144" fill="#111611" stroke="#374151" stroke-width="2"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <p id="heroModeStatus" class="text-[11px] font-hero tracking-widest text-gray-400 uppercase mt-2">
+                            [ Tap Omnitrix Core to Energize ]
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Main Event Title -->
+                <h1 class="font-hero font-black text-4xl sm:text-6xl md:text-7xl tracking-wider text-white omni-glow-text mb-3">
+                    CELPHY<span class="text-omni-green">'2K27</span>
+                </h1>
+
+                <!-- Tagline Banner -->
+                <div class="inline-block bg-omni-green/15 border border-omni-green rounded-full px-5 py-1.5 mb-6">
+                    <p class="font-hero font-bold text-xs sm:text-base tracking-widest text-omni-green">
+                        "IT'S HERO TIME: ENERGIZE THE FUTURE"
+                    </p>
+                </div>
+
+                <!-- Event Date & Live Countdown -->
+                <div class="max-w-xl mx-auto bg-omni-card border border-omni-green/40 rounded-2xl p-4 sm:p-5 mb-7 shadow-xl">
+                    <div class="flex items-center justify-center gap-2 text-white font-hero font-bold text-base sm:text-lg mb-3">
+                        <i class="fa-regular fa-calendar-check text-omni-green"></i>
+                        <span>12 FEBRUARY 2027</span>
+                        <span class="text-xs bg-omni-green text-black px-2 py-0.5 rounded font-bold">9:00 AM ONWARDS</span>
+                    </div>
+
+                    <!-- Countdown Grid -->
+                    <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-4 text-center">
+                        <div class="bg-omni-black border border-omni-green/30 rounded-xl py-2.5">
+                            <span id="cd-days" class="block font-hero font-extrabold text-xl sm:text-3xl text-omni-green">00</span>
+                            <span class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider">Days</span>
+                        </div>
+                        <div class="bg-omni-black border border-omni-green/30 rounded-xl py-2.5">
+                            <span id="cd-hours" class="block font-hero font-extrabold text-xl sm:text-3xl text-white">00</span>
+                            <span class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider">Hours</span>
+                        </div>
+                        <div class="bg-omni-black border border-omni-green/30 rounded-xl py-2.5">
+                            <span id="cd-mins" class="block font-hero font-extrabold text-xl sm:text-3xl text-white">00</span>
+                            <span class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider">Mins</span>
+                        </div>
+                        <div class="bg-omni-black border border-omni-green/30 rounded-xl py-2.5">
+                            <span id="cd-secs" class="block font-hero font-extrabold text-xl sm:text-3xl text-omni-green">00</span>
+                            <span class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider">Secs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons: UG Team, PG Team & Explore Events -->
+                <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
+                    <button onclick="openUGRegistration()" class="w-full sm:w-auto bg-omni-green hover:bg-white text-black font-hero font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-[0_0_25px_rgba(57,255,20,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-bolt"></i> REGISTER YOUR UG TEAM
+                    </button>
+                    <button onclick="openPGRegistration()" class="w-full sm:w-auto bg-omni-green hover:bg-white text-black font-hero font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-[0_0_25px_rgba(57,255,20,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-atom"></i> REGISTER YOUR PG TEAM
+                    </button>
+                    <a href="#events" class="w-full sm:w-auto bg-omni-card hover:bg-omni-green/10 text-white border border-omni-green/50 font-hero font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-list-check text-omni-green"></i> EXPLORE 11 EVENTS
+                    </a>
+                </div>
             </div>
+        </header>
 
-            <!-- Main Event Title -->
-            <h1 class="font-hero font-black text-4xl sm:text-6xl md:text-7xl tracking-wider text-white omni-glow-text mb-3">
-                CELPHY<span class="text-omni-green">'2K27</span>
-            </h1>
-
-            <!-- Tagline Banner -->
-            <div class="inline-block bg-omni-green/15 border border-omni-green rounded-full px-5 py-1.5 mb-6">
-                <p class="font-hero font-bold text-xs sm:text-base tracking-widest text-omni-green">
-                    "IT'S HERO TIME: ENERGIZE THE FUTURE"
+        <!-- EVENTS & RULES SECTION -->
+        <main id="events" class="max-w-6xl mx-auto px-4 py-12">
+            <div class="text-center mb-8">
+                <span class="text-xs font-hero tracking-widest text-omni-green uppercase">Intercollegiate Competitions</span>
+                <h2 class="font-hero font-extrabold text-2xl sm:text-4xl text-white mt-1">
+                    EVENT ARENA & <span class="text-omni-green">RULES</span>
+                </h2>
+                <p class="text-sm text-gray-400 mt-2 max-w-xl mx-auto">
+                    Select your category below and tap any event card to summon its Alien Hero and inspect full rules.
                 </p>
             </div>
 
-            <!-- Event Date & Live Countdown -->
-            <div class="max-w-xl mx-auto bg-omni-card border border-omni-green/40 rounded-2xl p-4 sm:p-5 mb-7 shadow-xl">
-                <div class="flex items-center justify-center gap-2 text-white font-hero font-bold text-base sm:text-lg mb-3">
-                    <i class="fa-regular fa-calendar-check text-omni-green"></i>
-                    <span>12 FEBRUARY 2027</span>
-                    <span class="text-xs bg-omni-green text-black px-2 py-0.5 rounded font-bold">9:00 AM ONWARDS</span>
+            <!-- PATRONS & CONVENER SECTION -->
+            <section class="max-w-6xl mx-auto px-4 pb-12">
+                <div class="omni-card rounded-2xl p-6 text-center">
+                    <span class="text-[11px] font-hero tracking-widest text-omni-green uppercase">With Best Compliments From</span>
+                    <h3 class="font-hero font-bold text-lg sm:text-xl text-white mt-1 mb-6">PATRONS & CONVENER</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- College Secretary -->
+                        <div class="bg-omni-black border border-omni-green/30 rounded-xl p-4">
+                            <span class="inline-block text-[10px] font-hero font-bold uppercase tracking-wider bg-omni-green/15 text-omni-green px-2.5 py-0.5 rounded mb-2">
+                                Chief Patron
+                            </span>
+                            <h4 class="font-bold text-white text-base">Shri. K. RAGHUNATHAN</h4>
+                            <p class="text-xs text-gray-400 mt-1">Secretary</p>
+                        </div>
+
+                        <!-- Principal -->
+                        <div class="bg-omni-black border border-omni-green/30 rounded-xl p-4">
+                            <span class="inline-block text-[10px] font-hero font-bold uppercase tracking-wider bg-omni-green/15 text-omni-green px-2.5 py-0.5 rounded mb-2">
+                                Patron
+                            </span>
+                            <h4 class="font-bold text-white text-base">Dr. D. PRASANNA BALAJI</h4>
+                            <p class="text-xs text-gray-400 mt-1">Principal</p>
+                        </div>
+
+                        <!-- HOD -->
+                        <div class="bg-omni-black border border-omni-green/30 rounded-xl p-4">
+                            <span class="inline-block text-[10px] font-hero font-bold uppercase tracking-wider bg-omni-green/15 text-omni-green px-2.5 py-0.5 rounded mb-2">
+                                Convener
+                            </span>
+                            <h4 class="font-bold text-white text-base">Dr. T. V. SUNDAR</h4>
+                            <p class="text-xs text-gray-400 mt-1">Vice Principal (Aided),<br>Head, Department of Physics</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filter Tabs & Search Bar -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8 bg-omni-card p-3 sm:p-4 rounded-2xl border border-omni-green/25">
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-2 w-full md:w-auto" id="categoryFilters">
+                    <button data-cat="ALL" class="filter-btn active bg-omni-green text-black font-hero font-bold text-xs px-4 py-2.5 rounded-xl transition-all">
+                        ALL (11)
+                    </button>
+                    <button data-cat="UG" class="filter-btn bg-omni-black text-gray-300 hover:text-omni-green border border-omni-green/30 font-hero font-bold text-xs px-4 py-2.5 rounded-xl transition-all">
+                        UG EVENTS (6)
+                    </button>
+                    <button data-cat="PG" class="filter-btn bg-omni-black text-gray-300 hover:text-omni-green border border-omni-green/30 font-hero font-bold text-xs px-4 py-2.5 rounded-xl transition-all">
+                        PG EVENTS (4)
+                    </button>
+                    <button data-cat="BOTH" class="filter-btn bg-omni-black text-gray-300 hover:text-omni-green border border-omni-green/30 font-hero font-bold text-xs px-4 py-2.5 rounded-xl transition-all">
+                        UG & PG (1)
+                    </button>
                 </div>
 
-                <!-- Countdown Grid -->
-                <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-4 text-center">
-                    <div class="bg-omni-black border border-omni-green/30 rounded-xl py-2.5">
-                        <span id="cd-days" class="block font-hero font-extrabold text-xl sm:text-3xl text-omni-green">00</span>
-                        <span class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider">Days</span>
-                    </div>
-                    <div class="bg-omni-black border border-omni-green/30 rounded-xl py-2.5">
-                        <span id="cd-hours" class="block font-hero font-extrabold text-xl sm:text-3xl text-white">00</span>
-                        <span class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider">Hours</span>
-                    </div>
-                    <div class="bg-omni-black border border-omni-green/30 rounded-xl py-2.5">
-                        <span id="cd-mins" class="block font-hero font-extrabold text-xl sm:text-3xl text-white">00</span>
-                        <span class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider">Mins</span>
-                    </div>
-                    <div class="bg-omni-black border border-omni-green/30 rounded-xl py-2.5">
-                        <span id="cd-secs" class="block font-hero font-extrabold text-xl sm:text-3xl text-omni-green">00</span>
-                        <span class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider">Secs</span>
-                    </div>
+                <!-- Search Input -->
+                <div class="relative w-full md:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-omni-green text-xs"></i>
+                    <input type="text" id="eventSearch" placeholder="Search quiz, team, photo..." 
+                        class="w-full bg-omni-black border border-omni-green/30 focus:border-omni-green rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none">
                 </div>
             </div>
 
-            <!-- Action Buttons: UG Team, PG Team & Explore Events -->
-            <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
-                <button onclick="openUGRegistration()" class="w-full sm:w-auto bg-omni-green hover:bg-white text-black font-hero font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-[0_0_25px_rgba(57,255,20,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-bolt"></i> REGISTER YOUR UG TEAM
-                </button>
-                <button onclick="openPGRegistration()" class="w-full sm:w-auto bg-omni-green hover:bg-white text-black font-hero font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-[0_0_25px_rgba(57,255,20,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-atom"></i> REGISTER YOUR PG TEAM
-                </button>
-                <a href="#events" class="w-full sm:w-auto bg-omni-card hover:bg-omni-green/10 text-white border border-omni-green/50 font-hero font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-list-check text-omni-green"></i> EXPLORE 11 EVENTS
-                </a>
+            <!-- Live Data Sync Status Indicator (Hidden unless Google Sheet URL is active) -->
+            <div id="sheetSyncBadge" class="hidden mb-4 text-center">
+                <span class="inline-flex items-center gap-2 text-xs bg-omni-green/10 border border-omni-green/40 text-omni-green px-3 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-omni-green animate-ping"></span> Live Synced with Organiser Database
+                </span>
             </div>
-        </div>
-    </header>
 
-    <!-- EVENTS & RULES SECTION -->
-    <main id="events" class="max-w-6xl mx-auto px-4 py-12">
-        <div class="text-center mb-8">
-            <span class="text-xs font-hero tracking-widest text-omni-green uppercase">Intercollegiate Competitions</span>
-            <h2 class="font-hero font-extrabold text-2xl sm:text-4xl text-white mt-1">
-                EVENT ARENA & <span class="text-omni-green">RULES</span>
-            </h2>
-            <p class="text-sm text-gray-400 mt-2 max-w-xl mx-auto">
-                Select your category below and tap any event card to summon its Alien Hero and inspect full rules.
-            </p>
-        </div>
+            <!-- Events Grid -->
+            <div id="eventsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Event cards are dynamically injected by JavaScript -->
+            </div>
 
-        <!-- PATRONS & CONVENER SECTION -->
-        <section class="max-w-6xl mx-auto px-4 pb-12">
-            <div class="omni-card rounded-2xl p-6 text-center">
-                <span class="text-[11px] font-hero tracking-widest text-omni-green uppercase">With Best Compliments From</span>
-                <h3 class="font-hero font-bold text-lg sm:text-xl text-white mt-1 mb-6">PATRONS & CONVENER</h3>
-                
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <!-- College Secretary -->
-                    <div class="bg-omni-black border border-omni-green/30 rounded-xl p-4">
-                        <span class="inline-block text-[10px] font-hero font-bold uppercase tracking-wider bg-omni-green/15 text-omni-green px-2.5 py-0.5 rounded mb-2">
-                            Chief Patron
-                        </span>
-                        <h4 class="font-bold text-white text-base">Shri. K. RAGHUNATHAN</h4>
-                        <p class="text-xs text-gray-400 mt-1">Secretary</p>
+            <!-- Empty Search State -->
+            <div id="noEventsFound" class="hidden text-center py-12 bg-omni-card rounded-2xl border border-omni-green/20">
+                <i class="fa-solid fa-triangle-exclamation text-3xl text-omni-green mb-2"></i>
+                <p class="font-hero text-white text-base">No matching events found!</p>
+                <p class="text-xs text-gray-400 mt-1">Try clearing your search or switching category tabs.</p>
+            </div>
+        </main>
+
+        <!-- GENERAL INSTRUCTIONS & COORDINATORS -->
+        <section id="guidelines" class="max-w-6xl mx-auto px-4 pb-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- General Guidelines Box -->
+                <div class="omni-card rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-omni-green/15 border border-omni-green flex items-center justify-center text-omni-green">
+                            <i class="fa-solid fa-shield-halved text-lg"></i>
+                        </div>
+                        <h3 class="font-hero font-bold text-lg sm:text-xl text-white">GENERAL PROTOCOL</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
+                            <span>All participants must carry a valid <strong>College ID Card</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
+                            <span>Reporting time at the registration desk is <strong>08:45 AM</strong> on 12th February 2027.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
+                            <span>UG students can participate in UG & Common events; PG students in PG & Common events.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
+                            <span>Judges' decision will be final and binding across all competitions.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Venue Box -->
+                <div id="contact" class="omni-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-omni-green/15 border border-omni-green flex items-center justify-center text-omni-green">
+                                <i class="fa-solid fa-headset text-lg"></i>
+                            </div>
+                            <h3 class="font-hero font-bold text-lg sm:text-xl text-white">COMMAND CENTER & CONTACT</h3>
+                        </div>
+
+                        <div id="coordinatorsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                            <!-- Dynamically populated from config -->
+                        </div>
                     </div>
 
-                    <!-- Principal -->
-                    <div class="bg-omni-black border border-omni-green/30 rounded-xl p-4">
-                        <span class="inline-block text-[10px] font-hero font-bold uppercase tracking-wider bg-omni-green/15 text-omni-green px-2.5 py-0.5 rounded mb-2">
-                            Patron
-                        </span>
-                        <h4 class="font-bold text-white text-base">Dr. D. PRASANNA BALAJI</h4>
-                        <p class="text-xs text-gray-400 mt-1">Principal</p>
-                    </div>
-
-                    <!-- HOD -->
-                    <div class="bg-omni-black border border-omni-green/30 rounded-xl p-4">
-                        <span class="inline-block text-[10px] font-hero font-bold uppercase tracking-wider bg-omni-green/15 text-omni-green px-2.5 py-0.5 rounded mb-2">
-                            Convener
-                        </span>
-                        <h4 class="font-bold text-white text-base">Dr. T. V. SUNDAR</h4>
-                        <p class="text-xs text-gray-400 mt-1">Vice Principal (Aided),<br>Head, Department of Physics</p>
+                    <div class="bg-omni-black border border-omni-green/30 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                        <div class="text-xs text-gray-300">
+                            <p class="font-bold text-white">Department of Physics</p>
+                            <p>National College (Autonomous), Dindigul Road, Karumandapam, Tiruchirappalli - 620001.</p>
+                        </div>
+                        <a href="https://maps.google.com/?q=National+College+Tiruchirappalli" target="_blank" rel="noopener noreferrer" 
+                            class="shrink-0 bg-omni-green/15 hover:bg-omni-green hover:text-black text-omni-green border border-omni-green px-3 py-2 rounded-lg text-xs font-hero font-bold transition-all">
+                            <i class="fa-solid fa-location-dot"></i> MAP
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Filter Tabs & Search Bar -->
-        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8 bg-omni-card p-3 sm:p-4 rounded-2xl border border-omni-green/25">
-            <!-- Category Filter Buttons -->
-            <div class="flex flex-wrap items-center justify-center gap-2 w-full md:w-auto" id="categoryFilters">
-                <button data-cat="ALL" class="filter-btn active bg-omni-green text-black font-hero font-bold text-xs px-4 py-2.5 rounded-xl transition-all">
-                    ALL (11)
-                </button>
-                <button data-cat="UG" class="filter-btn bg-omni-black text-gray-300 hover:text-omni-green border border-omni-green/30 font-hero font-bold text-xs px-4 py-2.5 rounded-xl transition-all">
-                    UG EVENTS (6)
-                </button>
-                <button data-cat="PG" class="filter-btn bg-omni-black text-gray-300 hover:text-omni-green border border-omni-green/30 font-hero font-bold text-xs px-4 py-2.5 rounded-xl transition-all">
-                    PG EVENTS (4)
-                </button>
-                <button data-cat="BOTH" class="filter-btn bg-omni-black text-gray-300 hover:text-omni-green border border-omni-green/30 font-hero font-bold text-xs px-4 py-2.5 rounded-xl transition-all">
-                    UG & PG (1)
-                </button>
+        <!-- FOOTER -->
+        <footer class="border-t border-omni-green/25 bg-omni-black py-6 px-4 text-center text-xs text-gray-400">
+            <div class="max-w-6xl mx-auto flex items-center justify-center">
+                <p>© 2027 <span class="text-white font-semibold">Department of Physics, National College (Autonomous)</span>, Trichy.</p>
             </div>
+        </footer>
 
-            <!-- Search Input -->
-            <div class="relative w-full md:w-64">
-                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-omni-green text-xs"></i>
-                <input type="text" id="eventSearch" placeholder="Search quiz, team, photo..." 
-                    class="w-full bg-omni-black border border-omni-green/30 focus:border-omni-green rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none">
-            </div>
-        </div>
-
-        <!-- Live Data Sync Status Indicator (Hidden unless Google Sheet URL is active) -->
-        <div id="sheetSyncBadge" class="hidden mb-4 text-center">
-            <span class="inline-flex items-center gap-2 text-xs bg-omni-green/10 border border-omni-green/40 text-omni-green px-3 py-1 rounded-full">
-                <span class="w-2 h-2 rounded-full bg-omni-green animate-ping"></span> Live Synced with Organiser Database
-            </span>
-        </div>
-
-        <!-- Events Grid -->
-        <div id="eventsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            <!-- Event cards are dynamically injected by JavaScript -->
-        </div>
-
-        <!-- Empty Search State -->
-        <div id="noEventsFound" class="hidden text-center py-12 bg-omni-card rounded-2xl border border-omni-green/20">
-            <i class="fa-solid fa-triangle-exclamation text-3xl text-omni-green mb-2"></i>
-            <p class="font-hero text-white text-base">No matching events found!</p>
-            <p class="text-xs text-gray-400 mt-1">Try clearing your search or switching category tabs.</p>
-        </div>
-    </main>
-
-    <!-- GENERAL INSTRUCTIONS & COORDINATORS -->
-    <section id="guidelines" class="max-w-6xl mx-auto px-4 pb-12">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- General Guidelines Box -->
-            <div class="omni-card rounded-2xl p-6">
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-10 h-10 rounded-xl bg-omni-green/15 border border-omni-green flex items-center justify-center text-omni-green">
-                        <i class="fa-solid fa-shield-halved text-lg"></i>
-                    </div>
-                    <h3 class="font-hero font-bold text-lg sm:text-xl text-white">GENERAL PROTOCOL</h3>
-                </div>
-                <ul class="space-y-3 text-sm text-gray-300">
-                    <li class="flex items-start gap-2.5">
-                        <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
-                        <span>All participants must carry a valid <strong>College ID Card</strong>.</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
-                        <span>Reporting time at the registration desk is <strong>08:45 AM</strong> on 12th February 2027.</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
-                        <span>UG students can participate in UG & Common events; PG students in PG & Common events.</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
-                        <span>Judges' decision will be final and binding across all competitions.</span>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Contact & Venue Box -->
-            <div id="contact" class="omni-card rounded-2xl p-6 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-xl bg-omni-green/15 border border-omni-green flex items-center justify-center text-omni-green">
-                            <i class="fa-solid fa-headset text-lg"></i>
-                        </div>
-                        <h3 class="font-hero font-bold text-lg sm:text-xl text-white">COMMAND CENTER & CONTACT</h3>
-                    </div>
-
-                    <div id="coordinatorsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                        <!-- Dynamically populated from config -->
-                    </div>
-                </div>
-
-                <div class="bg-omni-black border border-omni-green/30 rounded-xl p-3.5 flex items-center justify-between gap-3">
-                    <div class="text-xs text-gray-300">
-                        <p class="font-bold text-white">Department of Physics</p>
-                        <p>National College (Autonomous), Dindigul Road, Karumandapam, Tiruchirappalli - 620001.</p>
-                    </div>
-                    <a href="https://maps.google.com/?q=National+College+Tiruchirappalli" target="_blank" rel="noopener noreferrer" 
-                        class="shrink-0 bg-omni-green/15 hover:bg-omni-green hover:text-black text-omni-green border border-omni-green px-3 py-2 rounded-lg text-xs font-hero font-bold transition-all">
-                        <i class="fa-solid fa-location-dot"></i> MAP
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="border-t border-omni-green/25 bg-omni-black py-6 px-4 text-center text-xs text-gray-400">
-        <div class="max-w-6xl mx-auto flex items-center justify-center">
-            <p>© 2027 <span class="text-white font-semibold">Department of Physics, National College (Autonomous)</span>, Trichy.</p>
-        </div>
-    </footer>
+    </div>
+    <!-- END MAIN WEBSITE WRAPPER -->
 
     <!-- ===================================================================== -->
     <!-- EVENT DETAILS MODAL (ALIEN POP-IN -> SLIDE TO SIDE -> RULES REVEAL)   -->
@@ -977,7 +1002,7 @@
             renderEvents();
         });
 
-        // Welcome Pop-up "TAP THE CORE" Handler
+        // Welcome Pop-up "TAP THE CORE" Handler -> Unblurs & Reveals Website
         function enterWithHeroMode() {
             if (!heroMode) {
                 triggerOmnitrix();
@@ -985,13 +1010,16 @@
                 playOmnitrixBeep();
             }
 
+            // Unblur and unlock the background website
+            document.body.classList.remove("site-locked");
+
             const popup = document.getElementById("heroWelcomePopup");
             if (popup) {
                 popup.style.opacity = "0";
                 popup.style.pointerEvents = "none";
                 setTimeout(() => {
                     popup.style.display = "none";
-                }, 500);
+                }, 550);
             }
         }
 
@@ -1169,7 +1197,7 @@
             alienTag.textContent = ev.alienName ? `HERO: ${ev.alienName}` : "OMNITRIX HERO";
 
             alienImg.classList.remove("alien-spawn-anim");
-            void alienImg.offsetWidth; // Force reflow so animation restarts cleanly
+            void alienImg.offsetWidth;
             alienImg.classList.add("alien-spawn-anim");
 
             // 3. Populate Rules & Event Info

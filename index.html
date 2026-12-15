@@ -172,38 +172,32 @@
         }
 
         /* ========================================================= */
-        /* ALIEN TRANSFORMATION & SIDE-SLIDE STAGE ANIMATIONS        */
+        /* ULTRA-SMOOTH 60FPS ALIEN TRANSFORMATION & SLIDE           */
         /* ========================================================= */
-        @keyframes alienFlashSpawn {
+        @keyframes alienPopIn {
             0% {
                 opacity: 0;
-                transform: scale(0.35) rotate(-6deg);
-                filter: brightness(4) drop-shadow(0 0 40px #39FF14);
+                transform: scale(0.45);
             }
-            60% {
+            70% {
                 opacity: 1;
-                transform: scale(1.08) rotate(2deg);
-                filter: brightness(1.6) drop-shadow(0 0 26px #39FF14);
+                transform: scale(1.06);
             }
             100% {
                 opacity: 1;
-                transform: scale(1) rotate(0deg);
-                filter: brightness(1) drop-shadow(0 0 18px rgba(57, 255, 20, 0.75));
+                transform: scale(1);
             }
         }
 
         .alien-spawn-anim {
-            animation: alienFlashSpawn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-                       floatHero 3s ease-in-out 0.65s infinite;
+            animation: alienPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        /* Stage 1: Alien centered in modal before sliding left */
         #modalStageWrapper {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         #alienShowcasePanel {
@@ -212,35 +206,33 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         #alienShowcasePanel img {
-            height: 230px;
-            transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            height: 210px;
+            filter: drop-shadow(0 0 14px rgba(57, 255, 20, 0.55));
+            will-change: transform, opacity;
         }
 
         #rulesRevealPanel {
             width: 100%;
-            max-height: 0;
             opacity: 0;
-            overflow: hidden;
-            transform: translateY(18px);
-            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.6s ease;
+            pointer-events: none;
+            transform: translateY(16px);
+            will-change: transform, opacity;
+            transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* Stage 2: Alien docked to the side & Rules visible */
         #modalStageWrapper.rules-active #rulesRevealPanel {
-            max-height: 1200px;
             opacity: 1;
+            pointer-events: auto;
             transform: translateY(0);
             margin-top: 1rem;
         }
 
-        #modalStageWrapper.rules-active #alienShowcasePanel img {
-            height: 150px;
-        }
-
+        /* Desktop: Fixed 2-column layout, Alien glides purely via GPU translateX */
         @media (min-width: 768px) {
             #modalStageWrapper {
                 flex-direction: row;
@@ -248,34 +240,30 @@
             }
 
             #alienShowcasePanel {
-                width: 100%;
+                width: 38%;
                 flex-shrink: 0;
+                padding-right: 1.25rem;
+                border-right: 1px solid rgba(57, 255, 20, 0.2);
+                /* Starts visually centered, then glides left smoothly */
+                transform: translateX(82%) scale(1.18);
             }
 
             #alienShowcasePanel img {
-                height: 290px;
-            }
-
-            #rulesRevealPanel {
-                width: 0%;
-                max-height: none;
-                transform: translateX(35px);
-            }
-
-            #modalStageWrapper.rules-active #alienShowcasePanel {
-                width: 38%;
-                padding-right: 1.25rem;
-                border-right: 1px solid rgba(57, 255, 20, 0.25);
-            }
-
-            #modalStageWrapper.rules-active #alienShowcasePanel img {
                 height: 245px;
             }
 
-            #modalStageWrapper.rules-active #rulesRevealPanel {
+            #rulesRevealPanel {
                 width: 62%;
                 padding-left: 1.5rem;
                 margin-top: 0;
+                transform: translateX(28px);
+            }
+
+            #modalStageWrapper.rules-active #alienShowcasePanel {
+                transform: translateX(0) scale(1);
+            }
+
+            #modalStageWrapper.rules-active #rulesRevealPanel {
                 transform: translateX(0);
             }
         }
@@ -299,7 +287,7 @@
     <!-- ===================================================================== -->
     <!-- OMNITRIX GREEN VANISH WELCOME POP-UP                                  -->
     <!-- ===================================================================== -->
-    <div id="heroWelcomePopup" class="fixed inset-0 z-50 flex items-center justify-center bg-black/92 backdrop-blur-md p-4 transition-opacity duration-500">
+    <div id="heroWelcomePopup" class="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-4 transition-opacity duration-500">
         <!-- Expanding Green Vanish Flash Ring -->
         <div class="green-vanish-burst pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-xl"></div>
 
@@ -342,7 +330,7 @@
     </div>
 
     <!-- Top Navigation Bar -->
-    <nav class="sticky top-0 z-40 bg-omni-black/90 backdrop-blur-md border-b border-omni-green/30">
+    <nav class="sticky top-0 z-40 bg-omni-black/95 border-b border-omni-green/30">
         <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
             <a href="#" class="flex items-center gap-2.5 group">
                 <!-- Mini Omnitrix Icon -->
@@ -641,7 +629,7 @@
     <!-- ===================================================================== -->
     <!-- EVENT DETAILS MODAL (ALIEN POP-IN -> SLIDE TO SIDE -> RULES REVEAL)   -->
     <!-- ===================================================================== -->
-    <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/88 backdrop-blur-md p-4">
+    <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4">
         <div class="bg-omni-card border-2 border-omni-green rounded-3xl max-w-3xl w-full p-5 sm:p-7 shadow-[0_0_50px_rgba(57,255,20,0.35)] relative max-h-[90vh] overflow-y-auto overflow-x-hidden">
             
             <!-- Close Button -->
@@ -654,8 +642,8 @@
                 
                 <!-- LEFT / CENTER STAGE: ALIEN CHARACTER -->
                 <div id="alienShowcasePanel" class="relative py-2">
-                    <!-- Omnitrix Green Energy Burst Behind Alien -->
-                    <div id="modalGreenBurst" class="pointer-events-none absolute w-52 h-52 sm:w-64 sm:h-64 rounded-full bg-omni-green/25 blur-2xl"></div>
+                    <!-- Omnitrix Green Energy Glow Behind Alien -->
+                    <div class="pointer-events-none absolute w-48 h-48 sm:w-60 sm:h-60 rounded-full bg-omni-green/20 blur-xl"></div>
                     
                     <img id="modalAlienImg" src="" alt="Event Alien Hero" class="relative z-10 w-auto object-contain select-none" />
                     
@@ -965,11 +953,22 @@
         let heroMode = false;
         let modalRevealTimer = null;
 
+        // Preload & decode all 11 alien PNGs in background so zero lag on click
+        function preloadAlienImages() {
+            DEFAULT_EVENTS_DATA.forEach(ev => {
+                if (ev.alienImage) {
+                    const img = new Image();
+                    img.src = ev.alienImage;
+                }
+            });
+        }
+
         // Initialize Website
         window.addEventListener("DOMContentLoaded", async () => {
             renderCoordinators();
             startCountdown();
             setupFilters();
+            preloadAlienImages();
 
             if (SITE_CONFIG.GOOGLE_SHEET_CSV_URL && SITE_CONFIG.GOOGLE_SHEET_CSV_URL.trim() !== "") {
                 await loadEventsFromGoogleSheet(SITE_CONFIG.GOOGLE_SHEET_CSV_URL.trim());
@@ -1152,7 +1151,7 @@
         }
 
         // =====================================================================
-        // OPEN EVENT MODAL: ALIEN ENTERS FIRST -> SLIDES TO SIDE -> RULES SHOW
+        // OPEN EVENT MODAL: ALIEN ENTERS FIRST -> GLIDES TO SIDE -> RULES SHOW
         // =====================================================================
         function openEventModal(ev) {
             clearTimeout(modalRevealTimer);
@@ -1164,7 +1163,7 @@
             // 1. Reset to Stage 1 (Alien centered, rules hidden)
             stageWrapper.classList.remove("rules-active");
 
-            // 2. Load Event Alien Image & Replay Green Flash Spawn Animation
+            // 2. Load Event Alien Image & Replay Pop-In Animation
             alienImg.src = ev.alienImage || "ben10.png";
             alienImg.alt = ev.alienName || ev.subtitle;
             alienTag.textContent = ev.alienName ? `HERO: ${ev.alienName}` : "OMNITRIX HERO";
@@ -1193,10 +1192,10 @@
             modal.classList.remove("hidden");
             modal.classList.add("flex");
 
-            // 5. After 850ms, slide Alien to the side and reveal Rules & Regulations
+            // 5. Smoothly glide Alien to the side right after pop-in finishes
             modalRevealTimer = setTimeout(() => {
                 stageWrapper.classList.add("rules-active");
-            }, 850);
+            }, 520);
         }
 
         function closeEventModal() {

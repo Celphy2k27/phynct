@@ -12,6 +12,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- QRCode.js & jsPDF for Dynamic UPI QR + Instant PDF Receipt -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <script>
         tailwind.config = {
@@ -250,7 +253,6 @@
             margin-top: 1rem;
         }
 
-        /* Desktop: Fixed 2-column layout, Alien glides purely via GPU translateX */
         @media (min-width: 768px) {
             #modalStageWrapper {
                 flex-direction: row;
@@ -285,6 +287,28 @@
             }
         }
 
+        /* Omnitrix Form Input Styling */
+        .omni-input {
+            background-color: #050805;
+            border: 1.5px solid rgba(57, 255, 20, 0.35);
+            color: #FFFFFF;
+            transition: all 0.2s ease;
+        }
+        .omni-input:focus {
+            outline: none;
+            border-color: #39FF14;
+            box-shadow: 0 0 14px rgba(57, 255, 20, 0.3);
+        }
+        .omni-input::placeholder {
+            color: #6B7280;
+        }
+
+        /* QR Code Container Styling */
+        #upiQrContainer img, #upiQrContainer canvas {
+            margin: 0 auto;
+            border-radius: 10px;
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -305,22 +329,18 @@
     <!-- OMNITRIX GREEN VANISH WELCOME POP-UP                                  -->
     <!-- ===================================================================== -->
     <div id="heroWelcomePopup" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xl p-4 transition-opacity duration-500">
-        <!-- Expanding Green Vanish Flash Ring -->
         <div class="green-vanish-burst pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-xl"></div>
 
         <div class="relative max-w-md w-full rounded-3xl border-2 border-omni-green bg-gradient-to-b from-omni-card via-omni-black to-omni-card p-6 text-center shadow-[0_0_55px_rgba(57,255,20,0.45)] overflow-hidden">
             
-            <!-- Top Badge -->
             <span class="inline-block rounded-full border border-omni-green/50 bg-omni-green/10 px-3.5 py-1 text-[10px] sm:text-xs font-hero font-bold tracking-widest text-omni-green uppercase mb-2">
                 Dept. of Physics • National College
             </span>
 
-            <!-- Ben 10 Character Image (Tappable too) -->
             <div onclick="enterWithHeroMode()" class="relative mx-auto my-1 flex justify-center cursor-pointer" title="Tap the Core!">
                 <img src="ben10.png" alt="Ben 10 Hero" class="ben-popup-reveal h-56 sm:h-64 w-auto object-contain select-none" />
             </div>
 
-            <!-- Welcome Message -->
             <h2 class="font-hero font-black text-2xl sm:text-3xl tracking-wider text-white omni-glow-text mt-1">
                 IT'S <span class="text-omni-green">HERO TIME!</span>
             </h2>
@@ -329,7 +349,6 @@
                 State Level Physics Fest • 12 Feb 2027
             </p>
 
-            <!-- Tap The Core Trigger Button -->
             <div class="mt-5 flex flex-col items-center">
                 <button onclick="enterWithHeroMode()" class="tap-core-btn group inline-flex items-center justify-center gap-3 rounded-full border-2 border-omni-green bg-omni-black hover:bg-omni-green hover:text-black px-7 py-3 font-hero font-extrabold text-xs sm:text-sm tracking-widest text-omni-green uppercase cursor-pointer">
                     <svg class="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" viewBox="0 0 100 100">
@@ -355,7 +374,6 @@
         <nav class="sticky top-0 z-40 bg-omni-black/95 border-b border-omni-green/30">
             <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
                 <a href="#" class="flex items-center gap-2.5 group">
-                    <!-- Mini Omnitrix Icon -->
                     <svg class="w-8 h-8 text-omni-green group-hover:rotate-90 transition-transform duration-300" viewBox="0 0 100 100">
                         <circle cx="50" cy="50" r="45" fill="#111" stroke="#39FF14" stroke-width="6"/>
                         <polygon points="22,22 78,22 50,50" fill="#39FF14"/>
@@ -375,7 +393,6 @@
         <!-- HERO SECTION -->
         <header class="relative pt-10 pb-14 px-4 text-center border-b border-omni-green/20">
             <div class="max-w-4xl mx-auto">
-                <!-- College Header -->
                 <div class="inline-block bg-omni-card/90 border border-omni-green/30 rounded-2xl px-5 py-3 mb-6 shadow-lg">
                     <h2 class="font-hero font-bold text-base sm:text-xl text-white tracking-wide">
                         NATIONAL COLLEGE <span class="text-omni-green font-normal text-sm sm:text-base">(Autonomous)</span>
@@ -388,37 +405,27 @@
                     </p>
                 </div>
 
-                <!-- Department Sub-header -->
                 <p class="font-hero text-xs sm:text-sm uppercase tracking-[0.25em] text-omni-green font-semibold mb-3">
                     Department of Physics Presents
                 </p>
 
                 <!-- Ben 10 Mascot + Interactive Classic Omnitrix Dial -->
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 my-4">
-                    <!-- Ben 10 Character Image -->
                     <img id="heroBenCharacter" src="ben10.png" alt="CELPHY'2K27 Hero" onclick="triggerOmnitrix()" title="Tap to Activate Omnitrix!" class="hero-ben-character h-48 sm:h-60 w-auto object-contain cursor-pointer select-none" />
 
-                    <!-- Interactive Classic Omnitrix Dial SVG -->
                     <div class="flex flex-col items-center">
                         <div id="omnitrixDial" onclick="triggerOmnitrix()" title="Click to Activate Hero Mode!" class="omnitrix-dial-container relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center">
                             <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_22px_rgba(57,255,20,0.55)]">
-                                <!-- Outer Metallic Bezel -->
                                 <circle cx="100" cy="100" r="92" fill="#181C18" stroke="#9CA3AF" stroke-width="6"/>
                                 <circle cx="100" cy="100" r="82" fill="#050805" stroke="#39FF14" stroke-width="3" class="omnitrix-pulse"/>
-                                
-                                <!-- 4 Classic Bezel Pins -->
                                 <circle cx="100" cy="14" r="5" fill="#39FF14"/>
                                 <circle cx="100" cy="186" r="5" fill="#39FF14"/>
                                 <circle cx="14" cy="100" r="5" fill="#39FF14"/>
                                 <circle cx="186" cy="100" r="5" fill="#39FF14"/>
-
-                                <!-- Rotating Hourglass Core -->
                                 <g id="omnitrixCore" class="omnitrix-spin">
                                     <circle cx="100" cy="100" r="70" fill="#0B120B"/>
-                                    <!-- Top & Bottom Neon Green Triangles (Hourglass) -->
                                     <polygon points="48,48 152,48 100,100" fill="#39FF14"/>
                                     <polygon points="48,152 152,152 100,100" fill="#39FF14"/>
-                                    <!-- Left & Right Dark Plates -->
                                     <polygon points="42,56 92,100 42,144" fill="#111611" stroke="#374151" stroke-width="2"/>
                                     <polygon points="158,56 108,100 158,144" fill="#111611" stroke="#374151" stroke-width="2"/>
                                 </g>
@@ -430,12 +437,10 @@
                     </div>
                 </div>
 
-                <!-- Main Event Title -->
                 <h1 class="font-hero font-black text-4xl sm:text-6xl md:text-7xl tracking-wider text-white omni-glow-text mb-3">
                     CELPHY<span class="text-omni-green">'2K27</span>
                 </h1>
 
-                <!-- Tagline Banner -->
                 <div class="inline-block bg-omni-green/15 border border-omni-green rounded-full px-5 py-1.5 mb-6">
                     <p class="font-hero font-bold text-xs sm:text-base tracking-widest text-omni-green">
                         "IT'S HERO TIME: ENERGIZE THE FUTURE"
@@ -450,7 +455,6 @@
                         <span class="text-xs bg-omni-green text-black px-2 py-0.5 rounded font-bold">9:00 AM ONWARDS</span>
                     </div>
 
-                    <!-- Countdown Grid -->
                     <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-4 text-center">
                         <div class="bg-omni-black border border-omni-green/30 rounded-xl py-2.5">
                             <span id="cd-days" class="block font-hero font-extrabold text-xl sm:text-3xl text-omni-green">00</span>
@@ -473,10 +477,10 @@
 
                 <!-- Action Buttons: UG Team, PG Team & Explore Events -->
                 <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
-                    <button onclick="openUGRegistration()" class="w-full sm:w-auto bg-omni-green hover:bg-white text-black font-hero font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-[0_0_25px_rgba(57,255,20,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <button onclick="openRegistrationModal('UG')" class="w-full sm:w-auto bg-omni-green hover:bg-white text-black font-hero font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-[0_0_25px_rgba(57,255,20,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-bolt"></i> REGISTER YOUR UG TEAM
                     </button>
-                    <button onclick="openPGRegistration()" class="w-full sm:w-auto bg-omni-green hover:bg-white text-black font-hero font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-[0_0_25px_rgba(57,255,20,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <button onclick="openRegistrationModal('PG')" class="w-full sm:w-auto bg-omni-green hover:bg-white text-black font-hero font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-[0_0_25px_rgba(57,255,20,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-atom"></i> REGISTER YOUR PG TEAM
                     </button>
                     <a href="#events" class="w-full sm:w-auto bg-omni-card hover:bg-omni-green/10 text-white border border-omni-green/50 font-hero font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2">
@@ -505,7 +509,6 @@
                     <h3 class="font-hero font-bold text-lg sm:text-xl text-white mt-1 mb-6">PATRONS & CONVENER</h3>
                     
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <!-- College Secretary -->
                         <div class="bg-omni-black border border-omni-green/30 rounded-xl p-4">
                             <span class="inline-block text-[10px] font-hero font-bold uppercase tracking-wider bg-omni-green/15 text-omni-green px-2.5 py-0.5 rounded mb-2">
                                 Chief Patron
@@ -514,7 +517,6 @@
                             <p class="text-xs text-gray-400 mt-1">Secretary</p>
                         </div>
 
-                        <!-- Principal -->
                         <div class="bg-omni-black border border-omni-green/30 rounded-xl p-4">
                             <span class="inline-block text-[10px] font-hero font-bold uppercase tracking-wider bg-omni-green/15 text-omni-green px-2.5 py-0.5 rounded mb-2">
                                 Patron
@@ -523,7 +525,6 @@
                             <p class="text-xs text-gray-400 mt-1">Principal</p>
                         </div>
 
-                        <!-- HOD -->
                         <div class="bg-omni-black border border-omni-green/30 rounded-xl p-4">
                             <span class="inline-block text-[10px] font-hero font-bold uppercase tracking-wider bg-omni-green/15 text-omni-green px-2.5 py-0.5 rounded mb-2">
                                 Convener
@@ -537,7 +538,6 @@
 
             <!-- Filter Tabs & Search Bar -->
             <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8 bg-omni-card p-3 sm:p-4 rounded-2xl border border-omni-green/25">
-                <!-- Category Filter Buttons -->
                 <div class="flex flex-wrap items-center justify-center gap-2 w-full md:w-auto" id="categoryFilters">
                     <button data-cat="ALL" class="filter-btn active bg-omni-green text-black font-hero font-bold text-xs px-4 py-2.5 rounded-xl transition-all">
                         ALL (11)
@@ -553,19 +553,11 @@
                     </button>
                 </div>
 
-                <!-- Search Input -->
                 <div class="relative w-full md:w-64">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-omni-green text-xs"></i>
                     <input type="text" id="eventSearch" placeholder="Search quiz, team, photo..." 
                         class="w-full bg-omni-black border border-omni-green/30 focus:border-omni-green rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none">
                 </div>
-            </div>
-
-            <!-- Live Data Sync Status Indicator (Hidden unless Google Sheet URL is active) -->
-            <div id="sheetSyncBadge" class="hidden mb-4 text-center">
-                <span class="inline-flex items-center gap-2 text-xs bg-omni-green/10 border border-omni-green/40 text-omni-green px-3 py-1 rounded-full">
-                    <span class="w-2 h-2 rounded-full bg-omni-green animate-ping"></span> Live Synced with Organiser Database
-                </span>
             </div>
 
             <!-- Events Grid -->
@@ -584,7 +576,6 @@
         <!-- GENERAL INSTRUCTIONS & COORDINATORS -->
         <section id="guidelines" class="max-w-6xl mx-auto px-4 pb-12">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- General Guidelines Box -->
                 <div class="omni-card rounded-2xl p-6">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-10 h-10 rounded-xl bg-omni-green/15 border border-omni-green flex items-center justify-center text-omni-green">
@@ -599,11 +590,11 @@
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
-                            <span>Reporting time at the registration desk is <strong>08:45 AM</strong> on 12th February 2027.</span>
+                            <span>Registration fee is <strong>₹200 per unique participant</strong> (participating in multiple events incurs no extra charge per person).</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
-                            <span>UG students can participate in UG & Common events; PG students in PG & Common events.</span>
+                            <span>Reporting time at the registration desk is <strong>08:45 AM</strong> on 12th February 2027.</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
@@ -612,7 +603,6 @@
                     </ul>
                 </div>
 
-                <!-- Contact & Venue Box -->
                 <div id="contact" class="omni-card rounded-2xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-3 mb-4">
@@ -657,89 +647,248 @@
     <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4">
         <div class="bg-omni-card border-2 border-omni-green rounded-3xl max-w-3xl w-full p-5 sm:p-7 shadow-[0_0_50px_rgba(57,255,20,0.35)] relative max-h-[90vh] overflow-y-auto overflow-x-hidden">
             
-            <!-- Close Button -->
             <button onclick="closeEventModal()" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-omni-black border border-omni-green/40 text-gray-300 hover:text-omni-green hover:border-omni-green flex items-center justify-center transition-all cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <!-- Two-Stage Animated Container -->
             <div id="modalStageWrapper">
-                
-                <!-- LEFT / CENTER STAGE: ALIEN CHARACTER -->
                 <div id="alienShowcasePanel" class="relative py-2">
-                    <!-- Omnitrix Green Energy Glow Behind Alien -->
                     <div class="pointer-events-none absolute w-48 h-48 sm:w-60 sm:h-60 rounded-full bg-omni-green/20 blur-xl"></div>
-                    
                     <img id="modalAlienImg" src="" alt="Event Alien Hero" class="relative z-10 w-auto object-contain select-none" />
-                    
                     <span id="modalAlienTag" class="mt-3 inline-block rounded-full border border-omni-green/50 bg-omni-green/10 px-3.5 py-1 text-[10px] font-hero font-bold tracking-widest text-omni-green uppercase">
                         OMNITRIX DNA LOCKED
                     </span>
                 </div>
 
-                <!-- RIGHT STAGE: EVENT DETAILS & RULES (Slides in after alien moves left) -->
                 <div id="rulesRevealPanel">
-                    <!-- Modal Badges -->
                     <div class="flex flex-wrap items-center gap-2 mb-2 pr-8">
                         <span id="modalCategoryBadge" class="text-[11px] font-hero font-bold px-2.5 py-0.5 rounded bg-omni-green text-black">UG EVENT</span>
                         <span id="modalTypeBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-omni-black border border-omni-green/40 text-omni-green">Quiz</span>
                     </div>
 
-                    <!-- Modal Title -->
                     <h3 id="modalTitle" class="font-hero font-extrabold text-xl sm:text-2xl text-white mb-2">EVENT TITLE</h3>
 
-                    <!-- Team Size Info -->
                     <div class="inline-flex items-center gap-2 text-xs text-gray-300 bg-omni-black px-3 py-1.5 rounded-lg border border-gray-800 mb-4">
                         <i class="fa-solid fa-users text-omni-green"></i>
                         <span id="modalTeamSize">Team of 2 members</span>
                     </div>
 
-                    <!-- Rules List -->
                     <div class="mb-5">
                         <h4 class="font-hero text-xs uppercase tracking-wider text-omni-green mb-2.5 border-b border-omni-green/20 pb-1">
                             Rules & Regulations
                         </h4>
-                        <ul id="modalRulesList" class="space-y-2 text-xs sm:text-sm text-gray-200">
-                            <!-- Injected via JS -->
-                        </ul>
+                        <ul id="modalRulesList" class="space-y-2 text-xs sm:text-sm text-gray-200"></ul>
                     </div>
 
-                    <!-- Modal Action Footer -->
                     <div class="flex items-center justify-end">
                         <button onclick="closeEventModal()" class="w-full py-2.5 rounded-xl bg-omni-black border border-omni-green/40 text-omni-green hover:bg-omni-green hover:text-black text-xs font-hero font-bold transition-all cursor-pointer">
                             CLOSE
                         </button>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
 
-    <!-- CUSTOM TOAST MESSAGE (Replaces alert) -->
+    <!-- ===================================================================== -->
+    <!-- OMNITRIX REGISTRATION & PAYMENT PORTAL MODAL (UG / PG)                -->
+    <!-- ===================================================================== -->
+    <div id="registrationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/92 p-3 sm:p-5">
+        <div class="bg-omni-card border-2 border-omni-green rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-[0_0_55px_rgba(57,255,20,0.38)] relative max-h-[92vh] overflow-y-auto">
+            
+            <!-- Close Button -->
+            <button onclick="closeRegistrationModal()" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-omni-black border border-omni-green/40 text-gray-300 hover:text-omni-green hover:border-omni-green flex items-center justify-center transition-all cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Portal Header -->
+            <div class="flex items-center gap-3 border-b border-omni-green/25 pb-4 mb-5 pr-10">
+                <div class="w-11 h-11 rounded-2xl bg-omni-green/15 border border-omni-green flex items-center justify-center text-omni-green shrink-0">
+                    <i class="fa-solid fa-dna text-xl"></i>
+                </div>
+                <div>
+                    <span id="regCategoryBadge" class="text-[10px] font-hero font-bold uppercase tracking-widest bg-omni-green text-black px-2.5 py-0.5 rounded">
+                        UG SQUAD REGISTRATION
+                    </span>
+                    <h2 id="regPortalTitle" class="font-hero font-black text-xl sm:text-2xl text-white mt-1">
+                        OMNITRIX SQUAD <span class="text-omni-green">ENROLLMENT</span>
+                    </h2>
+                </div>
+            </div>
+
+            <!-- STEP 1: COLLEGE DETAILS & EVENT PARTICIPANT SLOTS -->
+            <div id="regStep1">
+                <!-- College Info Card -->
+                <div class="bg-omni-black/90 border border-omni-green/30 rounded-2xl p-4 sm:p-5 mb-5">
+                    <h3 class="font-hero text-xs font-bold tracking-wider text-omni-green uppercase mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-building-columns"></i> 1. Institution Details
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                        <div>
+                            <label class="block text-[11px] font-hero text-gray-300 uppercase mb-1">College Name *</label>
+                            <input type="text" id="regCollegeName" placeholder="e.g. National College" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-hero text-gray-300 uppercase mb-1">Place / City *</label>
+                            <input type="text" id="regPlace" placeholder="e.g. Tiruchirappalli" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-hero text-gray-300 uppercase mb-1">Team Contact Phone *</label>
+                            <input type="tel" id="regPhone" placeholder="e.g. 9876543210" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Slots Instruction Banner -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-omni-green/10 border border-omni-green/40 rounded-xl px-4 py-2.5 mb-4">
+                    <p class="text-xs text-gray-200">
+                        <i class="fa-solid fa-circle-info text-omni-green mr-1"></i>
+                        Enter participant names in the events your team is joining. <strong>Same person in 2+ events = charged only once (₹200)!</strong>
+                    </p>
+                    <span id="liveMiniCounter" class="shrink-0 font-hero text-xs font-bold text-omni-green bg-omni-black px-3 py-1 rounded-lg border border-omni-green/40">
+                        Unique: 0 | ₹0
+                    </span>
+                </div>
+
+                <!-- Dynamic Events List with Exact Max Participant Input Boxes -->
+                <div id="regEventsContainer" class="space-y-4 mb-6">
+                    <!-- Injected via JS based on UG or PG -->
+                </div>
+
+                <!-- Proceed to Payment Button -->
+                <button onclick="proceedToPayment()" class="w-full bg-omni-green hover:bg-white text-black font-hero font-extrabold text-xs sm:text-sm py-4 rounded-2xl shadow-[0_0_25px_rgba(57,255,20,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-calculator"></i> SUBMIT & CALCULATE PAYMENT
+                </button>
+            </div>
+
+            <!-- STEP 2: PAYMENT BREAKDOWN, DYNAMIC UPI QR & UTR SUBMISSION -->
+            <div id="regStep2" class="hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    
+                    <!-- Left: Omnitrix Fee Calculation Breakdown -->
+                    <div class="bg-omni-black border border-omni-green/35 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-hero text-xs font-bold tracking-wider text-omni-green uppercase mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-file-invoice-dollar"></i> Fee Calculation Summary
+                            </h3>
+
+                            <div class="bg-omni-card border border-omni-green/20 rounded-xl p-3.5 mb-4 text-xs space-y-1">
+                                <p class="text-gray-400">College: <strong id="sumCollege" class="text-white"></strong></p>
+                                <p class="text-gray-400">Place: <strong id="sumPlace" class="text-white"></strong> | Phone: <strong id="sumPhone" class="text-white"></strong></p>
+                            </div>
+
+                            <!-- Selected Events & Participants Breakdown -->
+                            <div id="sumEventsList" class="space-y-2 max-h-44 overflow-y-auto pr-1 mb-4 text-xs">
+                                <!-- Injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Math Calculation Box -->
+                        <div class="border-t border-omni-green/30 pt-3.5 space-y-2 text-xs sm:text-sm">
+                            <div class="flex justify-between text-gray-300">
+                                <span>Total Event Slots Filled (<span id="calcTotalSlots">0</span> × ₹200)</span>
+                                <span id="calcGrossAmount" class="font-semibold">₹0</span>
+                            </div>
+                            <div id="calcDiscountRow" class="flex justify-between text-omni-green font-semibold">
+                                <span>Multi-Event Same Person Discount (<span id="calcDupCount">0</span> repeated)</span>
+                                <span id="calcDiscountAmount">- ₹0</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-omni-green/15 border border-omni-green rounded-xl px-3.5 py-2.5 mt-2">
+                                <span class="font-hero font-bold text-white text-xs sm:text-sm">FINAL PAYABLE AMOUNT</span>
+                                <span id="calcFinalAmount" class="font-hero font-black text-xl sm:text-2xl text-omni-green">₹0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Dynamic UPI QR Code & Transaction ID Input -->
+                    <div class="bg-omni-black border border-omni-green/35 rounded-2xl p-5 text-center flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-[10px] font-hero font-bold tracking-widest uppercase bg-omni-green/15 text-omni-green px-3 py-1 rounded-full mb-2">
+                                Scan & Pay via GPay / PhonePe / Paytm
+                            </span>
+                            <p class="text-xs text-gray-300 mb-3">
+                                Scan the QR below — exact amount <strong id="qrAmountText" class="text-omni-green font-hero">₹0</strong> is auto-locked!
+                            </p>
+
+                            <!-- QR Code Box -->
+                            <div class="inline-block bg-white p-3.5 rounded-2xl shadow-[0_0_25px_rgba(57,255,20,0.35)] mb-2">
+                                <div id="upiQrContainer"></div>
+                            </div>
+                            <p id="upiIdDisplay" class="text-[11px] font-mono text-gray-400 mb-4"></p>
+                        </div>
+
+                        <!-- UTR / Transaction ID Input -->
+                        <div class="text-left">
+                            <label class="block text-[11px] font-hero text-omni-green uppercase mb-1">
+                                Enter 12-Digit UPI Transaction ID / UTR No. *
+                            </label>
+                            <input type="text" id="regUtrInput" placeholder="e.g. 432198765432" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono mb-3">
+
+                            <div class="flex gap-2.5">
+                                <button onclick="backToRegStep1()" class="w-1/3 py-3 rounded-xl bg-omni-card border border-omni-green/40 text-gray-300 hover:text-white text-xs font-hero font-bold cursor-pointer">
+                                    <i class="fa-solid fa-arrow-left"></i> EDIT
+                                </button>
+                                <button id="finalSubmitBtn" onclick="completeRegistrationAndDownloadPDF()" class="w-2/3 py-3 rounded-xl bg-omni-green hover:bg-white text-black text-xs font-hero font-extrabold shadow-[0_0_20px_rgba(57,255,20,0.45)] transition-all cursor-pointer">
+                                    <i class="fa-solid fa-file-pdf"></i> CONFIRM & DOWNLOAD RECEIPT
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- STEP 3: SUCCESS & RE-DOWNLOAD RECEIPT -->
+            <div id="regStep3" class="hidden text-center py-6">
+                <div class="w-16 h-16 rounded-full bg-omni-green/20 border-2 border-omni-green text-omni-green flex items-center justify-center mx-auto mb-3 text-3xl shadow-[0_0_25px_rgba(57,255,20,0.5)]">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <span class="text-[10px] font-hero tracking-widest text-omni-green uppercase">Omnitrix Transmission Complete</span>
+                <h3 class="font-hero font-black text-2xl text-white mt-1">REGISTRATION CONFIRMED!</h3>
+                <p class="text-xs sm:text-sm text-gray-300 max-w-md mx-auto mt-2">
+                    Your Registration ID is <strong id="confirmedRegId" class="text-omni-green font-hero"></strong>. Your official PDF receipt has been downloaded automatically. Bring it on 12 Feb 2027!
+                </p>
+
+                <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button onclick="generatePDFReceipt()" class="w-full sm:w-auto bg-omni-green hover:bg-white text-black font-hero font-extrabold text-xs px-6 py-3 rounded-xl transition-all cursor-pointer">
+                        <i class="fa-solid fa-download"></i> DOWNLOAD PDF RECEIPT AGAIN
+                    </button>
+                    <button onclick="closeRegistrationModal()" class="w-full sm:w-auto bg-omni-black border border-omni-green/50 text-omni-green hover:bg-omni-green hover:text-black font-hero font-bold text-xs px-6 py-3 rounded-xl transition-all cursor-pointer">
+                        DONE & RETURN TO SITE
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CUSTOM TOAST MESSAGE -->
     <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden bg-omni-card border border-omni-green text-white px-4 py-3 rounded-xl shadow-[0_0_20px_rgba(57,255,20,0.4)] text-xs sm:text-sm max-w-xs">
         <div class="flex items-start gap-2.5">
             <i class="fa-solid fa-circle-info text-omni-green mt-0.5"></i>
-            <p id="toastMessage">Registration link will open here!</p>
+            <p id="toastMessage">Alert</p>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- CONFIGURATION & DATA SCRIPT (EASY TO EDIT FOR ORGANISERS)             -->
+    <!-- CONFIGURATION & DATA SCRIPT                                           -->
     <!-- ===================================================================== -->
     <script>
         /**
-         * 1. QUICK SETTINGS (EDIT THESE ANYTIME)
+         * 1. QUICK SETTINGS — INGA UNGA UPI ID & GOOGLE SHEET LINK PODUNGA
          */
         const SITE_CONFIG = {
-            // Paste your UG Google Form registration link between the quotes below:
-            UG_REGISTRATION_FORM_URL: "", 
+            // 1. UNGA UPI ID INGA PODUNGA (Example: "9786528937@okbizaxis" or "celphy@oksbi")
+            UPI_ID: "mbharath2394@okhdfcbank",
 
-            // Paste your PG Google Form registration link between the quotes below:
-            PG_REGISTRATION_FORM_URL: "", 
-            
-            // OPTIONAL: Paste your "Published to Web (CSV)" Google Sheet link here to manage events from Google Sheets!
-            GOOGLE_SHEET_CSV_URL: "",
+            // 2. RECEIVER NAME (GPay / Bank-la kaattura peru)
+            UPI_PAYEE_NAME: "CELPHY 2K27 Physics Dept",
+
+            // 3. GOOGLE APPS SCRIPT WEB APP URL (Data Google Sheet-la save aaga)
+            GOOGLE_SHEET_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbzSZ-C2IGwy0gUfu87MgCsnlT7caLG-o5Js99ftGV8XMrHDh2A9GvIxv7_39_MoZu6rHQ/exec",
+
+            // Per Unique Participant Fee (INR)
+            FEE_PER_PERSON: 200,
 
             // Event Date for Countdown Timer (YYYY-MM-DDTHH:MM:SS)
             EVENT_DATE_ISO: "2027-02-12T09:00:00+05:30",
@@ -768,7 +917,7 @@
         };
 
         /**
-         * 2. BUILT-IN EVENTS DATA WITH EXACT ALIEN PNG FILENAMES FROM YOUR FOLDER
+         * 2. ALL 11 EVENTS DATA (WITH EXACT MAX PARTICIPANTS & ALIEN IMAGES)
          */
         const DEFAULT_EVENTS_DATA = [
             {
@@ -779,6 +928,7 @@
                 alienName: "BRAINSTORM",
                 alienImage: "Quiz.png",
                 teamSize: "Team of 2 members",
+                maxParticipants: 2,
                 icon: "fa-bolt",
                 rules: [
                     "Team of 2 members can participate.",
@@ -798,6 +948,7 @@
                 alienName: "XLR8",
                 alienImage: "Treasure hunt.png",
                 teamSize: "Team of 2 members",
+                maxParticipants: 2,
                 icon: "fa-compass",
                 rules: [
                     "Team of 2 members.",
@@ -817,6 +968,7 @@
                 alienName: "ARMODRILLO",
                 alienImage: "Adzap.png",
                 teamSize: "Team of max. 4 members",
+                maxParticipants: 4,
                 icon: "fa-bullhorn",
                 rules: [
                     "Team of max. 4 members.",
@@ -834,6 +986,7 @@
                 alienName: "CHROMATOSTONE",
                 alienImage: "Photography.png",
                 teamSize: "Individual event",
+                maxParticipants: 1,
                 icon: "fa-camera",
                 rules: [
                     "Individual event.",
@@ -852,6 +1005,7 @@
                 alienName: "ECHO ECHO",
                 alienImage: "Meme Creation.png",
                 teamSize: "Individual event",
+                maxParticipants: 1,
                 icon: "fa-face-laugh-squint",
                 rules: [
                     "Individual event.",
@@ -869,6 +1023,7 @@
                 alienName: "UPGRADE",
                 alienImage: "Upgrade.png",
                 teamSize: "Individual or team of 2",
+                maxParticipants: 2,
                 icon: "fa-display",
                 rules: [
                     "Individual or team of 2 participants.",
@@ -886,6 +1041,7 @@
                 alienName: "DIAMONDHEAD",
                 alienImage: "Poster Presentation.png",
                 teamSize: "Individual or team of 2",
+                maxParticipants: 2,
                 icon: "fa-atom",
                 rules: [
                     "Individual or team of 2.",
@@ -903,6 +1059,7 @@
                 alienName: "OMNITRIX CORE",
                 alienImage: "Face Painting.png",
                 teamSize: "Team of 2 (1 painter, 1 model)",
+                maxParticipants: 2,
                 icon: "fa-palette",
                 rules: [
                     "Team of 2: one painter and one model.",
@@ -920,6 +1077,7 @@
                 alienName: "GREY MATTER",
                 alienImage: "Equation decoder.png",
                 teamSize: "Individual or team of 2",
+                maxParticipants: 2,
                 icon: "fa-square-root-variable",
                 rules: [
                     "Individual or team of 2.",
@@ -937,6 +1095,7 @@
                 alienName: "ALIEN X",
                 alienImage: "Connection.png",
                 teamSize: "Team of 2 members",
+                maxParticipants: 2,
                 icon: "fa-link",
                 rules: [
                     "Team of 2 members can participate.",
@@ -956,6 +1115,7 @@
                 alienName: "ALIEN FORCE SQUAD",
                 alienImage: "Energize the Stage.png",
                 teamSize: "Solo or group (max. 6 members)",
+                maxParticipants: 6,
                 icon: "fa-music",
                 rules: [
                     "Singing, dancing, mime and other performances are allowed.",
@@ -978,7 +1138,11 @@
         let heroMode = false;
         let modalRevealTimer = null;
 
-        // Preload & decode all 11 alien PNGs in background so zero lag on click
+        // Registration & Payment State
+        let currentRegType = "UG"; // "UG" or "PG"
+        let currentRegistrationPayload = null;
+
+        // Preload alien PNGs for 60fps smooth open
         function preloadAlienImages() {
             DEFAULT_EVENTS_DATA.forEach(ev => {
                 if (ev.alienImage) {
@@ -988,17 +1152,11 @@
             });
         }
 
-        // Initialize Website
-        window.addEventListener("DOMContentLoaded", async () => {
+        window.addEventListener("DOMContentLoaded", () => {
             renderCoordinators();
             startCountdown();
             setupFilters();
             preloadAlienImages();
-
-            if (SITE_CONFIG.GOOGLE_SHEET_CSV_URL && SITE_CONFIG.GOOGLE_SHEET_CSV_URL.trim() !== "") {
-                await loadEventsFromGoogleSheet(SITE_CONFIG.GOOGLE_SHEET_CSV_URL.trim());
-            }
-
             renderEvents();
         });
 
@@ -1010,7 +1168,6 @@
                 playOmnitrixBeep();
             }
 
-            // Unblur and unlock the background website
             document.body.classList.remove("site-locked");
 
             const popup = document.getElementById("heroWelcomePopup");
@@ -1021,78 +1178,6 @@
                     popup.style.display = "none";
                 }, 550);
             }
-        }
-
-        // Parse CSV from Google Sheets if configured
-        async function loadEventsFromGoogleSheet(csvUrl) {
-            try {
-                const response = await fetch(csvUrl);
-                if (!response.ok) throw new Error("Failed to fetch Google Sheet");
-                const csvText = await response.text();
-                const rows = parseCSV(csvText);
-                
-                if (rows.length > 1) {
-                    const parsedEvents = [];
-                    for (let i = 1; i < rows.length; i++) {
-                        const row = rows[i];
-                        if (!row[2]) continue;
-                        const fallbackMatch = DEFAULT_EVENTS_DATA.find(d => d.title.toLowerCase() === row[2].trim().toLowerCase());
-                        parsedEvents.push({
-                            id: row[0] || i,
-                            category: (row[1] || "UG").toUpperCase().trim(),
-                            title: row[2].trim(),
-                            subtitle: (row[3] || "Competition").trim(),
-                            teamSize: (row[4] || "See rules").trim(),
-                            icon: (row[5] || "fa-bolt").trim(),
-                            rules: row[6] ? row[6].split("|").map(r => r.trim()).filter(Boolean) : ["Rules will be announced on the spot."],
-                            alienImage: fallbackMatch ? fallbackMatch.alienImage : "ben10.png",
-                            alienName: fallbackMatch ? fallbackMatch.alienName : "OMNITRIX HERO"
-                        });
-                    }
-                    if (parsedEvents.length > 0) {
-                        activeEvents = parsedEvents;
-                        document.getElementById("sheetSyncBadge").classList.remove("hidden");
-                    }
-                }
-            } catch (err) {
-                console.warn("Using default built-in events due to sheet fetch error:", err);
-            }
-        }
-
-        // Robust CSV Parser supporting quoted commas
-        function parseCSV(text) {
-            const rows = [];
-            let currentRow = [];
-            let currentCell = "";
-            let insideQuotes = false;
-
-            for (let i = 0; i < text.length; i++) {
-                const char = text[i];
-                const nextChar = text[i + 1];
-
-                if (char === '"' && insideQuotes && nextChar === '"') {
-                    currentCell += '"';
-                    i++;
-                } else if (char === '"') {
-                    insideQuotes = !insideQuotes;
-                } else if (char === ',' && !insideQuotes) {
-                    currentRow.push(currentCell);
-                    currentCell = "";
-                } else if ((char === '\r' || char === '\n') && !insideQuotes) {
-                    if (char === '\r' && nextChar === '\n') i++;
-                    currentRow.push(currentCell);
-                    rows.push(currentRow);
-                    currentRow = [];
-                    currentCell = "";
-                } else {
-                    currentCell += char;
-                }
-            }
-            if (currentCell !== "" || currentRow.length > 0) {
-                currentRow.push(currentCell);
-                rows.push(currentRow);
-            }
-            return rows;
         }
 
         // Render Event Cards
@@ -1179,7 +1264,7 @@
         }
 
         // =====================================================================
-        // OPEN EVENT MODAL: ALIEN ENTERS FIRST -> GLIDES TO SIDE -> RULES SHOW
+        // EVENT RULES MODAL (ALIEN POP-IN -> GLIDE TO SIDE -> RULES SHOW)
         // =====================================================================
         function openEventModal(ev) {
             clearTimeout(modalRevealTimer);
@@ -1188,10 +1273,8 @@
             const alienImg = document.getElementById("modalAlienImg");
             const alienTag = document.getElementById("modalAlienTag");
 
-            // 1. Reset to Stage 1 (Alien centered, rules hidden)
             stageWrapper.classList.remove("rules-active");
 
-            // 2. Load Event Alien Image & Replay Pop-In Animation
             alienImg.src = ev.alienImage || "ben10.png";
             alienImg.alt = ev.alienName || ev.subtitle;
             alienTag.textContent = ev.alienName ? `HERO: ${ev.alienName}` : "OMNITRIX HERO";
@@ -1200,7 +1283,6 @@
             void alienImg.offsetWidth;
             alienImg.classList.add("alien-spawn-anim");
 
-            // 3. Populate Rules & Event Info
             const catLabel = ev.category === "BOTH" ? "BOTH UG & PG" : `${ev.category} EVENT`;
             document.getElementById("modalCategoryBadge").textContent = catLabel;
             document.getElementById("modalTypeBadge").textContent = ev.subtitle;
@@ -1215,12 +1297,10 @@
                 </li>
             `).join("");
 
-            // 4. Show Modal
             const modal = document.getElementById("eventModal");
             modal.classList.remove("hidden");
             modal.classList.add("flex");
 
-            // 5. Smoothly glide Alien to the side right after pop-in finishes
             modalRevealTimer = setTimeout(() => {
                 stageWrapper.classList.add("rules-active");
             }, 520);
@@ -1234,27 +1314,354 @@
             document.getElementById("modalStageWrapper").classList.remove("rules-active");
         }
 
-        // Close modal when clicking outside card
         document.getElementById("eventModal").addEventListener("click", (e) => {
             if (e.target.id === "eventModal") closeEventModal();
         });
 
-        // UG Team Registration Handler
-        function openUGRegistration() {
-            if (SITE_CONFIG.UG_REGISTRATION_FORM_URL && SITE_CONFIG.UG_REGISTRATION_FORM_URL.trim() !== "") {
-                window.open(SITE_CONFIG.UG_REGISTRATION_FORM_URL.trim(), "_blank", "noopener,noreferrer");
-            } else {
-                showToast("UG Team Registration Google Form link not yet attached! Organisers will update soon.");
+        // =====================================================================
+        // UG & PG REGISTRATION + DUPLICATE DISCOUNT CALCULATOR + UPI QR + PDF
+        // =====================================================================
+        function openRegistrationModal(type) {
+            currentRegType = type; // "UG" or "PG"
+            document.getElementById("regCategoryBadge").textContent = `${type} SQUAD REGISTRATION`;
+            document.getElementById("regPortalTitle").innerHTML = `${type} OMNITRIX <span class="text-omni-green">ENROLLMENT</span>`;
+
+            // Reset steps
+            document.getElementById("regStep1").classList.remove("hidden");
+            document.getElementById("regStep2").classList.add("hidden");
+            document.getElementById("regStep3").classList.add("hidden");
+
+            // Filter eligible events (UG + BOTH or PG + BOTH)
+            const eligibleEvents = activeEvents.filter(ev => ev.category === type || ev.category === "BOTH");
+            const container = document.getElementById("regEventsContainer");
+            container.innerHTML = "";
+
+            eligibleEvents.forEach(ev => {
+                const maxSlots = ev.maxParticipants || 2;
+                let inputsHtml = "";
+                for (let i = 1; i <= maxSlots; i++) {
+                    inputsHtml += `
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-hero text-omni-green/80">#${i}</span>
+                            <input type="text" 
+                                data-event-id="${ev.id}" 
+                                data-event-title="${ev.title}" 
+                                data-event-sub="${ev.subtitle}"
+                                oninput="updateLiveFeeCounter()"
+                                placeholder="Participant ${i} Full Name" 
+                                class="reg-participant-input omni-input w-full rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm">
+                        </div>
+                    `;
+                }
+
+                const eventBox = document.createElement("div");
+                eventBox.className = "bg-omni-black/90 border border-omni-green/25 rounded-2xl p-4";
+                eventBox.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-omni-green/15 border border-omni-green/50 text-omni-green flex items-center justify-center text-xs">
+                                <i class="fa-solid ${ev.icon}"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-hero font-bold text-xs sm:text-sm text-white">${ev.title}</h4>
+                                <p class="text-[11px] text-omni-green">${ev.subtitle} • Max ${maxSlots} ${maxSlots === 1 ? 'Participant' : 'Participants'}</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-hero uppercase px-2 py-0.5 rounded bg-omni-card border border-omni-green/30 text-gray-300">
+                            ${ev.category === 'BOTH' ? 'COMMON (UG & PG)' : type}
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${inputsHtml}
+                    </div>
+                `;
+                container.appendChild(eventBox);
+            });
+
+            updateLiveFeeCounter();
+
+            const modal = document.getElementById("registrationModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeRegistrationModal() {
+            const modal = document.getElementById("registrationModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // Normalize name so "Bharath Kumar" and "bharath kumar " match as same person
+        function normalizeParticipantName(raw) {
+            return raw.trim().toLowerCase().replace(/\s+/g, " ");
+        }
+
+        // Compute unique participants & duplicate discount
+        function calculateRegistrationStats() {
+            const inputs = document.querySelectorAll(".reg-participant-input");
+            let totalEntries = 0;
+            const uniqueSet = new Set();
+            const eventMap = {};
+
+            inputs.forEach(inp => {
+                const rawName = inp.value.trim();
+                if (rawName !== "") {
+                    totalEntries++;
+                    const norm = normalizeParticipantName(rawName);
+                    uniqueSet.add(norm);
+
+                    const evId = inp.getAttribute("data-event-id");
+                    const evTitle = inp.getAttribute("data-event-title");
+                    const evSub = inp.getAttribute("data-event-sub");
+                    if (!eventMap[evId]) {
+                        eventMap[evId] = { title: evTitle, subtitle: evSub, members: [] };
+                    }
+                    eventMap[evId].members.push(rawName);
+                }
+            });
+
+            const uniqueCount = uniqueSet.size;
+            const duplicateCount = totalEntries - uniqueCount;
+            const grossAmount = totalEntries * SITE_CONFIG.FEE_PER_PERSON;
+            const discountAmount = duplicateCount * SITE_CONFIG.FEE_PER_PERSON;
+            const finalAmount = uniqueCount * SITE_CONFIG.FEE_PER_PERSON;
+
+            return {
+                totalEntries,
+                uniqueCount,
+                duplicateCount,
+                grossAmount,
+                discountAmount,
+                finalAmount,
+                selectedEvents: Object.values(eventMap)
+            };
+        }
+
+        function updateLiveFeeCounter() {
+            const stats = calculateRegistrationStats();
+            const badge = document.getElementById("liveMiniCounter");
+            if (badge) {
+                badge.textContent = `Unique: ${stats.uniqueCount} | ₹${stats.finalAmount}`;
             }
         }
 
-        // PG Team Registration Handler
-        function openPGRegistration() {
-            if (SITE_CONFIG.PG_REGISTRATION_FORM_URL && SITE_CONFIG.PG_REGISTRATION_FORM_URL.trim() !== "") {
-                window.open(SITE_CONFIG.PG_REGISTRATION_FORM_URL.trim(), "_blank", "noopener,noreferrer");
-            } else {
-                showToast("PG Team Registration Google Form link not yet attached! Organisers will update soon.");
+        // Step 1 -> Step 2: Validate, Calculate & Generate Dynamic UPI QR Code
+        function proceedToPayment() {
+            const collegeName = document.getElementById("regCollegeName").value.trim();
+            const place = document.getElementById("regPlace").value.trim();
+            const phone = document.getElementById("regPhone").value.trim();
+
+            if (!collegeName || !place || !phone) {
+                showToast("Please fill College Name, Place, and Contact Phone!");
+                return;
             }
+            if (phone.replace(/\D/g, "").length < 10) {
+                showToast("Please enter a valid 10-digit Contact Phone number!");
+                return;
+            }
+
+            const stats = calculateRegistrationStats();
+            if (stats.uniqueCount === 0) {
+                showToast("Please enter at least 1 participant name in any event!");
+                return;
+            }
+
+            // Populate Summary UI
+            document.getElementById("sumCollege").textContent = collegeName;
+            document.getElementById("sumPlace").textContent = place;
+            document.getElementById("sumPhone").textContent = phone;
+
+            const sumList = document.getElementById("sumEventsList");
+            sumList.innerHTML = stats.selectedEvents.map(ev => `
+                <div class="bg-omni-card/80 border border-omni-green/20 rounded-lg p-2.5">
+                    <p class="font-hero font-bold text-omni-green text-[11px]">${ev.title} <span class="text-gray-400 font-sans">(${ev.subtitle})</span></p>
+                    <p class="text-gray-200 mt-0.5"><i class="fa-solid fa-user-check text-omni-green mr-1"></i> ${ev.members.join(", ")}</p>
+                </div>
+            `).join("");
+
+            document.getElementById("calcTotalSlots").textContent = stats.totalEntries;
+            document.getElementById("calcGrossAmount").textContent = `₹${stats.grossAmount}`;
+            document.getElementById("calcDupCount").textContent = stats.duplicateCount;
+            document.getElementById("calcDiscountAmount").textContent = `- ₹${stats.discountAmount}`;
+            document.getElementById("calcFinalAmount").textContent = `₹${stats.finalAmount}`;
+            document.getElementById("qrAmountText").textContent = `₹${stats.finalAmount}`;
+
+            // Generate Dynamic UPI QR Code with Exact Payable Amount
+            const qrContainer = document.getElementById("upiQrContainer");
+            qrContainer.innerHTML = "";
+            const upiId = SITE_CONFIG.UPI_ID.trim();
+            const payeeName = encodeURIComponent(SITE_CONFIG.UPI_PAYEE_NAME);
+            const note = encodeURIComponent(`CELPHY2K27 ${currentRegType} - ${collegeName.substring(0, 18)}`);
+            const upiUri = `upi://pay?pa=${upiId}&pn=${payeeName}&am=${stats.finalAmount}&cu=INR&tn=${note}`;
+
+            new QRCode(qrContainer, {
+                text: upiUri,
+                width: 175,
+                height: 175,
+                colorDark: "#050805",
+                colorLight: "#FFFFFF",
+                correctLevel: QRCode.CorrectLevel.M
+            });
+
+            document.getElementById("upiIdDisplay").textContent = `UPI ID: ${upiId}`;
+
+            // Save draft payload
+            const randomCode = Math.floor(1000 + Math.random() * 9000);
+            currentRegistrationPayload = {
+                regId: `CEL27-${currentRegType}-${randomCode}`,
+                category: currentRegType,
+                collegeName,
+                place,
+                phone,
+                ...stats
+            };
+
+            // Switch to Step 2
+            document.getElementById("regStep1").classList.add("hidden");
+            document.getElementById("regStep2").classList.remove("hidden");
+        }
+
+        function backToRegStep1() {
+            document.getElementById("regStep2").classList.add("hidden");
+            document.getElementById("regStep1").classList.remove("hidden");
+        }
+
+        // Step 2 -> Save to Google Sheet & Download PDF Receipt
+        async function completeRegistrationAndDownloadPDF() {
+            const utr = document.getElementById("regUtrInput").value.trim();
+            if (utr.length < 6) {
+                showToast("Please enter your valid UPI Transaction ID / UTR Number after paying!");
+                return;
+            }
+
+            currentRegistrationPayload.utr = utr;
+            currentRegistrationPayload.eventsSummary = currentRegistrationPayload.selectedEvents
+                .map(e => `${e.title}: [${e.members.join(", ")}]`)
+                .join(" | ");
+
+            const btn = document.getElementById("finalSubmitBtn");
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> SAVING...`;
+
+            // Send to Google Sheet if Web App URL is configured
+            if (SITE_CONFIG.GOOGLE_SHEET_WEBAPP_URL && SITE_CONFIG.GOOGLE_SHEET_WEBAPP_URL.trim() !== "") {
+                try {
+                    await fetch(SITE_CONFIG.GOOGLE_SHEET_WEBAPP_URL.trim(), {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(currentRegistrationPayload)
+                    });
+                } catch (err) {
+                    console.warn("Sheet sync warning (PDF will still download):", err);
+                }
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+
+            // Download PDF Receipt Immediately
+            generatePDFReceipt();
+
+            // Show Step 3 Confirmation
+            document.getElementById("confirmedRegId").textContent = currentRegistrationPayload.regId;
+            document.getElementById("regStep2").classList.add("hidden");
+            document.getElementById("regStep3").classList.remove("hidden");
+        }
+
+        // Generate Official Omnitrix Styled PDF Receipt
+        function generatePDFReceipt() {
+            if (!currentRegistrationPayload || !window.jspdf) return;
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const d = currentRegistrationPayload;
+
+            // Dark Omnitrix Header Banner
+            doc.setFillColor(5, 8, 5);
+            doc.rect(0, 0, 210, 44, "F");
+            doc.setDrawColor(57, 255, 20);
+            doc.setLineWidth(1.2);
+            doc.line(0, 44, 210, 44);
+
+            doc.setTextColor(57, 255, 20);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(22);
+            doc.text("CELPHY'2K27", 15, 19);
+
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(10);
+            doc.text("DEPARTMENT OF PHYSICS | NATIONAL COLLEGE (AUTONOMOUS), TRICHY", 15, 27);
+            doc.setTextColor(180, 255, 170);
+            doc.text("OFFICIAL REGISTRATION & PAYMENT RECEIPT  |  EVENT DATE: 12 FEB 2027", 15, 35);
+
+            // Registration Meta Box
+            doc.setTextColor(20, 20, 20);
+            doc.setFontSize(11);
+            doc.setFont("helvetica", "bold");
+            doc.text(`Registration ID: ${d.regId}`, 15, 56);
+            doc.text(`Category: ${d.category} EVENTS`, 145, 56);
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            doc.text(`College Name : ${d.collegeName}`, 15, 65);
+            doc.text(`Place / City     : ${d.place}`, 15, 72);
+            doc.text(`Contact Phone : ${d.phone}`, 15, 79);
+            doc.text(`UPI UTR / Txn ID: ${d.utr}`, 15, 86);
+
+            // Divider
+            doc.setDrawColor(200, 200, 200);
+            doc.line(15, 92, 195, 92);
+
+            // Events & Participants List
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(11);
+            doc.text("REGISTERED EVENTS & PARTICIPANTS:", 15, 101);
+
+            let y = 110;
+            doc.setFontSize(10);
+            d.selectedEvents.forEach((ev, idx) => {
+                if (y > 245) {
+                    doc.addPage();
+                    y = 20;
+                }
+                doc.setFont("helvetica", "bold");
+                doc.text(`${idx + 1}. ${ev.title} (${ev.subtitle})`, 15, y);
+                y += 6;
+                doc.setFont("helvetica", "normal");
+                const wrappedNames = doc.splitTextToSize(`Participants: ${ev.members.join(", ")}`, 175);
+                doc.text(wrappedNames, 20, y);
+                y += wrappedNames.length * 5 + 4;
+            });
+
+            // Fee Calculation Summary Box
+            if (y > 235) {
+                doc.addPage();
+                y = 20;
+            }
+            y += 4;
+            doc.setFillColor(242, 252, 240);
+            doc.setDrawColor(36, 179, 11);
+            doc.roundedRect(15, y, 180, 36, 3, 3, "FD");
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            doc.setTextColor(30, 30, 30);
+            doc.text(`Total Event Slots Filled: ${d.totalEntries} x Rs. 200 = Rs. ${d.grossAmount}`, 20, y + 9);
+            doc.text(`Multi-Event Duplicate Person Discount (${d.duplicateCount} repeated): - Rs. ${d.discountAmount}`, 20, y + 17);
+
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(12);
+            doc.setTextColor(15, 110, 10);
+            doc.text(`TOTAL AMOUNT PAID: Rs. ${d.finalAmount} /- (${d.uniqueCount} Unique Participants)`, 20, y + 28);
+
+            // Footer Note
+            doc.setFont("helvetica", "italic");
+            doc.setFontSize(9);
+            doc.setTextColor(100, 100, 100);
+            doc.text("Note: Please present this receipt and valid College ID cards at the registration desk at 08:45 AM.", 15, 282);
+
+            doc.save(`${d.regId}_Receipt.pdf`);
         }
 
         // Render Coordinators

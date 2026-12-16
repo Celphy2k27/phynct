@@ -347,6 +347,12 @@
 
                 <div class="flex items-center gap-3 sm:gap-6 text-[11px] sm:text-sm font-medium text-gray-300">
                     <a href="#events" class="hover:text-omni-green transition-colors">Events</a>
+                    <div class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-gray-300">
+                    <a href="#events" class="hover:text-omni-green transition-colors">Events & Rules</a>
+                    <a href="#venue" class="hover:text-omni-green transition-colors">Venue</a>
+                    <a href="#guidelines" class="hover:text-omni-green transition-colors">General Info</a>
+                    <a href="#contact" class="hover:text-omni-green transition-colors">Contact</a>
+                </div>
                     <a href="#guidelines" class="hover:text-omni-green transition-colors">Info</a>
                     <a href="#contact" class="hover:text-omni-green transition-colors">Contact</a>
                 </div>
@@ -534,7 +540,30 @@
             </div>
         </main>
 
+        </main>
+
+        <!-- ---> INGA PASTE PANNUNGA (3B) <--- -->
+        <section id="venue" class="max-w-6xl mx-auto px-3 sm:px-4 pb-8 w-full scroll-mt-20">
+            <div class="omni-card rounded-2xl p-6 text-center border border-omni-green/40">
+                <div class="w-11 h-11 rounded-xl bg-omni-green/15 border border-omni-green flex items-center justify-center text-omni-green mx-auto mb-3">
+                    <i class="fa-solid fa-location-crosshairs text-lg"></i>
+                </div>
+                <span class="text-[11px] font-hero tracking-widest text-omni-green uppercase">Campus Arena Allocation</span>
+                <h3 class="font-hero font-bold text-lg sm:text-2xl text-white mt-1">EVENT VENUE DETAILS</h3>
+                <div class="inline-block mt-3 bg-omni-black border border-omni-green/50 rounded-full px-5 py-2">
+                    <p class="font-hero font-bold text-xs sm:text-sm tracking-widest text-omni-green uppercase animate-pulse">
+                        <i class="fa-solid fa-hourglass-half mr-1.5"></i> Will Be Announced Soon
+                    </p>
+                </div>
+                <p class="text-xs text-gray-400 mt-3">
+                    Room numbers & stage locations for each competition will be updated here prior to the event.
+                </p>
+            </div>
+        </section>
+        <!-- ---> END OF 3B <--- -->
+
         <!-- GENERAL INSTRUCTIONS & COORDINATORS -->
+        <section id="guidelines" class="max-w-6xl mx-auto px-4 pb-12">
         <section id="guidelines" class="max-w-6xl mx-auto px-3 sm:px-4 pb-12 w-full">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="omni-card rounded-2xl p-5 sm:p-6">
@@ -691,9 +720,9 @@
                             <input type="text" id="regPlace" placeholder="e.g. Tiruchirappalli" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-hero text-gray-300 uppercase mb-1">Team Leader Name *</label>
-                            <input type="text" id="regLeaderName" placeholder="e.g. BHARATH KUMAR M" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
-                        </div>
+    <label class="block text-[11px] font-hero text-gray-300 uppercase mb-1">Team Leader Name *</label>
+    <input type="text" id="regLeaderName" placeholder="Enter Team Leader Full Name" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+</div>
                         <div>
                             <label class="block text-[11px] font-hero text-gray-300 uppercase mb-1">Team Leader Mobile *</label>
                             <input type="tel" id="regPhone" maxlength="15" placeholder="e.g. 9876543210" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
@@ -706,24 +735,24 @@
                 </div>
 
                 <!-- Certificate Spelling & Initial Warning Banner -->
-                <div class="bg-amber-500/15 border border-amber-400/70 rounded-xl px-4 py-3 mb-4 flex items-start gap-2.5">
-                    <i class="fa-solid fa-certificate text-amber-400 mt-0.5 text-base shrink-0"></i>
-                    <div class="text-xs text-amber-100 leading-relaxed">
-                        <strong class="font-hero text-amber-300 uppercase tracking-wide block">Important Certificate Notice:</strong>
-                        Enter participant names clearly with <strong>exact spelling and INITIAL</strong> (e.g., <strong>ARAVIND MARAN P</strong>). Certificates will be printed directly from these names!
-                    </div>
-                </div>
+           <div class="bg-amber-500/15 border border-amber-400/70 rounded-xl px-4 py-3 mb-4 flex items-start gap-2.5">
+    <i class="fa-solid fa-certificate text-amber-400 mt-0.5 text-base shrink-0"></i>
+    <div class="text-xs text-amber-100 leading-relaxed">
+        <strong class="font-hero text-amber-300 uppercase tracking-wide block">Important Certificate Notice:</strong>
+        Enter participant names with <strong>proper spelling and initial</strong>. The exact name entered here will be printed on the certificate!
+    </div>
+</div>
 
                 <!-- Fee & Team Rule Summary Bar -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-omni-green/10 border border-omni-green/40 rounded-xl px-4 py-2.5 mb-4">
-                    <p class="text-xs text-gray-200">
-                        <i class="fa-solid fa-circle-info text-omni-green mr-1"></i>
-                        Same person in 2+ events = <strong>₹200 only once!</strong> Team events require full team size (except PPT & Culturals).
-                    </p>
-                    <span id="liveMiniCounter" class="shrink-0 font-hero text-xs font-bold text-omni-green bg-omni-black px-3 py-1 rounded-lg border border-omni-green/40">
-                        Unique: 0 | ₹0
-                    </span>
-                </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-omni-green/10 border border-omni-green/40 rounded-xl px-4 py-2.5 mb-4">
+    <p class="text-xs text-gray-200">
+        <i class="fa-solid fa-circle-info text-omni-green mr-1"></i>
+        Fee is <strong>₹200 per person</strong>. One participant can participate in a <strong>maximum of 2 events only</strong> (even if there is no clash).
+    </p>
+    <span id="liveMiniCounter" class="shrink-0 font-hero text-xs font-bold text-omni-green bg-omni-black px-3 py-1 rounded-lg border border-omni-green/40">
+        Unique: 0 | ₹0
+    </span>
+</div>
 
                 <!-- Dynamic Events List -->
                 <div id="regEventsContainer" class="space-y-4 mb-6"></div>
@@ -1422,7 +1451,7 @@
                                 data-min-req="${minSlots}"
                                 data-max-req="${maxSlots}"
                                 oninput="updateLiveFeeCounter()"
-                                placeholder="Name with Initial (e.g. KUMAR S)${isReqMark}" 
+                                placeholder="Enter Full Name with Initial (For Certificate)${isReqMark}"
                                 class="reg-participant-input omni-input w-full rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm uppercase">
                         </div>
                     `;
@@ -1550,7 +1579,33 @@
             }
 
             const stats = calculateRegistrationStats();
+            if (stats.uniqueCount === 0) 
+            const stats = calculateRegistrationStats();
             if (stats.uniqueCount === 0) {
+                showToast("Please enter at least 1 participant name in any event!");
+                return;
+            }
+
+            // ---> INGA PASTE PANNUNGA (2B) <---
+            const participantEventCounts = {};
+            for (const ev of stats.selectedEvents) {
+                for (const member of ev.members) {
+                    const normName = normalizeParticipantName(member);
+                    if (!participantEventCounts[normName]) {
+                        participantEventCounts[normName] = { displayName: member, count: 0 };
+                    }
+                    participantEventCounts[normName].count++;
+                    if (participantEventCounts[normName].count > 2) {
+                        showToast(`${member} is entered in more than 2 events! One participant can join a maximum of 2 events only (even if there is no clash).`);
+                        return;
+                    }
+                }
+            }
+            // ---> END OF 2B <---
+
+            // Populate Summary UI
+            document.getElementById("sumCollege").textContent = collegeName;
+            {
                 showToast("Please enter participant names in at least 1 event!");
                 return;
             }

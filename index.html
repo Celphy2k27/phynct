@@ -57,7 +57,6 @@
             background-size: 100% 100%, 40px 40px, 40px 40px;
         }
 
-        /* Lock scroll when welcome popup or registration modal is open */
         body.site-locked,
         body.modal-open {
             overflow: hidden;
@@ -69,7 +68,6 @@
             transition: filter 0.45s ease, opacity 0.45s ease, transform 0.45s ease;
         }
 
-        /* Blur background for Welcome Popup OR Registration Modal */
         body.site-locked #mainSiteContent {
             filter: blur(26px) brightness(0.35);
             opacity: 0.45;
@@ -347,12 +345,7 @@
 
                 <div class="flex items-center gap-3 sm:gap-6 text-[11px] sm:text-sm font-medium text-gray-300">
                     <a href="#events" class="hover:text-omni-green transition-colors">Events</a>
-                    <div class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-gray-300">
-                    <a href="#events" class="hover:text-omni-green transition-colors">Events & Rules</a>
                     <a href="#venue" class="hover:text-omni-green transition-colors">Venue</a>
-                    <a href="#guidelines" class="hover:text-omni-green transition-colors">General Info</a>
-                    <a href="#contact" class="hover:text-omni-green transition-colors">Contact</a>
-                </div>
                     <a href="#guidelines" class="hover:text-omni-green transition-colors">Info</a>
                     <a href="#contact" class="hover:text-omni-green transition-colors">Contact</a>
                 </div>
@@ -540,9 +533,7 @@
             </div>
         </main>
 
-        </main>
-
-        <!-- ---> INGA PASTE PANNUNGA (3B) <--- -->
+        <!-- EVENT VENUE DETAILS SECTION -->
         <section id="venue" class="max-w-6xl mx-auto px-3 sm:px-4 pb-8 w-full scroll-mt-20">
             <div class="omni-card rounded-2xl p-6 text-center border border-omni-green/40">
                 <div class="w-11 h-11 rounded-xl bg-omni-green/15 border border-omni-green flex items-center justify-center text-omni-green mx-auto mb-3">
@@ -560,10 +551,8 @@
                 </p>
             </div>
         </section>
-        <!-- ---> END OF 3B <--- -->
 
         <!-- GENERAL INSTRUCTIONS & COORDINATORS -->
-        <section id="guidelines" class="max-w-6xl mx-auto px-4 pb-12">
         <section id="guidelines" class="max-w-6xl mx-auto px-3 sm:px-4 pb-12 w-full">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="omni-card rounded-2xl p-5 sm:p-6">
@@ -580,7 +569,7 @@
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
-                            <span>Registration fee is <strong>₹200 per unique participant</strong> (participating in multiple events incurs no extra charge per person).</span>
+                            <span>Registration fee is <strong>₹200 per unique participant</strong>. One participant can participate in a <strong>maximum of 2 events only</strong> (even if there is no clash).</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
@@ -713,46 +702,46 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                         <div>
                             <label class="block text-[11px] font-hero text-gray-300 uppercase mb-1">College Name *</label>
-                            <input type="text" id="regCollegeName" placeholder="e.g. National College" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                            <input type="text" id="regCollegeName" placeholder="Enter College Name" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
                         </div>
                         <div>
                             <label class="block text-[11px] font-hero text-gray-300 uppercase mb-1">Place / City *</label>
-                            <input type="text" id="regPlace" placeholder="e.g. Tiruchirappalli" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                            <input type="text" id="regPlace" placeholder="Enter Place / City" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
                         </div>
                         <div>
-    <label class="block text-[11px] font-hero text-gray-300 uppercase mb-1">Team Leader Name *</label>
-    <input type="text" id="regLeaderName" placeholder="Enter Team Leader Full Name" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
-</div>
+                            <label class="block text-[11px] font-hero text-gray-300 uppercase mb-1">Team Leader Name *</label>
+                            <input type="text" id="regLeaderName" placeholder="Enter Team Leader Full Name" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
                         <div>
                             <label class="block text-[11px] font-hero text-gray-300 uppercase mb-1">Team Leader Mobile *</label>
-                            <input type="tel" id="regPhone" maxlength="15" placeholder="e.g. 9876543210" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                            <input type="tel" id="regPhone" maxlength="15" placeholder="Enter 10-Digit Mobile Number" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-[11px] font-hero text-gray-300 uppercase mb-1">Team Leader Email Address *</label>
-                            <input type="email" id="regEmail" placeholder="e.g. teamleader@gmail.com" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                            <input type="email" id="regEmail" placeholder="Enter Team Leader Email Address" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm">
                         </div>
                     </div>
                 </div>
 
                 <!-- Certificate Spelling & Initial Warning Banner -->
-           <div class="bg-amber-500/15 border border-amber-400/70 rounded-xl px-4 py-3 mb-4 flex items-start gap-2.5">
-    <i class="fa-solid fa-certificate text-amber-400 mt-0.5 text-base shrink-0"></i>
-    <div class="text-xs text-amber-100 leading-relaxed">
-        <strong class="font-hero text-amber-300 uppercase tracking-wide block">Important Certificate Notice:</strong>
-        Enter participant names with <strong>proper spelling and initial</strong>. The exact name entered here will be printed on the certificate!
-    </div>
-</div>
+                <div class="bg-amber-500/15 border border-amber-400/70 rounded-xl px-4 py-3 mb-4 flex items-start gap-2.5">
+                    <i class="fa-solid fa-certificate text-amber-400 mt-0.5 text-base shrink-0"></i>
+                    <div class="text-xs text-amber-100 leading-relaxed">
+                        <strong class="font-hero text-amber-300 uppercase tracking-wide block">Important Certificate Notice:</strong>
+                        Enter participant names with <strong>proper spelling and initial</strong>. The exact name entered here will be printed on the certificate!
+                    </div>
+                </div>
 
                 <!-- Fee & Team Rule Summary Bar -->
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-omni-green/10 border border-omni-green/40 rounded-xl px-4 py-2.5 mb-4">
-    <p class="text-xs text-gray-200">
-        <i class="fa-solid fa-circle-info text-omni-green mr-1"></i>
-        Fee is <strong>₹200 per person</strong>. One participant can participate in a <strong>maximum of 2 events only</strong> (even if there is no clash).
-    </p>
-    <span id="liveMiniCounter" class="shrink-0 font-hero text-xs font-bold text-omni-green bg-omni-black px-3 py-1 rounded-lg border border-omni-green/40">
-        Unique: 0 | ₹0
-    </span>
-</div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-omni-green/10 border border-omni-green/40 rounded-xl px-4 py-2.5 mb-4">
+                    <p class="text-xs text-gray-200">
+                        <i class="fa-solid fa-circle-info text-omni-green mr-1"></i>
+                        Fee is <strong>₹200 per person</strong>. One participant can participate in a <strong>maximum of 2 events only</strong> (even if there is no clash).
+                    </p>
+                    <span id="liveMiniCounter" class="shrink-0 font-hero text-xs font-bold text-omni-green bg-omni-black px-3 py-1 rounded-lg border border-omni-green/40">
+                        Unique: 0 | ₹0
+                    </span>
+                </div>
 
                 <!-- Dynamic Events List -->
                 <div id="regEventsContainer" class="space-y-4 mb-6"></div>
@@ -870,7 +859,7 @@
                             <label class="block text-[11px] font-hero text-omni-green uppercase mb-1">
                                 UPI Transaction ID / UTR Number *
                             </label>
-                            <input type="text" id="regUtrInput" placeholder="e.g. 432198765432" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono">
+                            <input type="text" id="regUtrInput" placeholder="Enter 12-Digit UPI Transaction / UTR ID" class="omni-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono">
                         </div>
 
                         <!-- Receipt Screenshot Upload -->
@@ -988,14 +977,6 @@
             ]
         };
 
-        /**
-         * ALL 11 EVENTS WITH STRICT minParticipants & maxParticipants RULES:
-         * - Energise the Stage (11): min 1, max 6 (Solo allowed)
-         * - Slide Fusion / PPT (6): min 1, max 2 (Solo allowed)
-         * - Zap the Market / Ad-Zap (3): min 3, max 4 (Minimum 3 required)
-         * - Solo events (4, 5): min 1, max 1
-         * - All other team events (1, 2, 7, 8, 9, 10): min 2, max 2 (Full team mandatory)
-         */
         const DEFAULT_EVENTS_DATA = [
             {
                 id: 1,
@@ -1116,7 +1097,7 @@
                     "Judging: content, design, delivery, Q&A."
                 ]
             },
-           {
+            {
                 id: 7,
                 category: "PG",
                 title: "CRYSTAL LATTICE GALLERY",
@@ -1411,7 +1392,6 @@
             document.getElementById("regCategoryBadge").textContent = `${type} SQUAD REGISTRATION`;
             document.getElementById("regPortalTitle").innerHTML = `${type} OMNITRIX <span class="text-omni-green">ENROLLMENT</span>`;
 
-            // Reset payment & receipt states
             uploadedReceiptBase64 = "";
             uploadedReceiptMimeType = "";
             uploadedReceiptFileName = "";
@@ -1579,14 +1559,12 @@
             }
 
             const stats = calculateRegistrationStats();
-            if (stats.uniqueCount === 0) 
-            const stats = calculateRegistrationStats();
             if (stats.uniqueCount === 0) {
-                showToast("Please enter at least 1 participant name in any event!");
+                showToast("Please enter participant names in at least 1 event!");
                 return;
             }
 
-            // ---> INGA PASTE PANNUNGA (2B) <---
+            // Max 2 events per participant validation (even if no clash)
             const participantEventCounts = {};
             for (const ev of stats.selectedEvents) {
                 for (const member of ev.members) {
@@ -1601,14 +1579,6 @@
                     }
                 }
             }
-            // ---> END OF 2B <---
-
-            // Populate Summary UI
-            document.getElementById("sumCollege").textContent = collegeName;
-            {
-                showToast("Please enter participant names in at least 1 event!");
-                return;
-            }
 
             // Strict Team Size Validation per Event
             for (const ev of stats.selectedEvents) {
@@ -1620,7 +1590,6 @@
                     }
                     return;
                 }
-                // Check duplicate same person inside the SAME event
                 const uniqueInEvent = new Set(ev.members.map(normalizeParticipantName));
                 if (uniqueInEvent.size !== ev.members.length) {
                     showToast(`Duplicate name found inside ${ev.title}! Each slot in an event must be a different teammate.`);
@@ -1682,7 +1651,6 @@
                 ...stats
             };
 
-            // Reset Paid/Unpaid checkdown to Unpaid initially
             document.getElementById("paymentStatusSelect").value = "UNPAID";
             handlePaymentStatusChange();
 
@@ -1693,7 +1661,6 @@
             showRegStep("regStep1");
         }
 
-        // Paid / Unpaid Checkdown Handler
         function handlePaymentStatusChange() {
             const status = document.getElementById("paymentStatusSelect").value;
             const nextBtn = document.getElementById("toUploadStepBtn");
@@ -1724,7 +1691,6 @@
             showRegStep("regStep2");
         }
 
-        // Handle Payment Receipt Screenshot Selection & Preview
         function handleReceiptFileSelect(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -1754,7 +1720,6 @@
             reader.readAsDataURL(file);
         }
 
-        // Final Submit -> Sync to Google Sheet + Drive -> Show Ben 10 Welcome Popup
         async function completeRegistrationAndShowWelcome() {
             const utr = document.getElementById("regUtrInput").value.trim();
             if (utr.length < 6) {
@@ -1796,7 +1761,6 @@
             btn.disabled = false;
             btn.innerHTML = originalText;
 
-            // Play Hero Time sound & reveal Ben 10 Enrolled Welcome Screen
             if (!heroMode) {
                 triggerOmnitrix();
             } else {
@@ -1808,14 +1772,12 @@
             showRegStep("regStep4Welcome");
         }
 
-        // Generate Official PDF Receipt on Download Click
         function generatePDFReceipt() {
             if (!currentRegistrationPayload || !window.jspdf) return;
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF();
             const d = currentRegistrationPayload;
 
-            // Dark Omnitrix Header Banner
             doc.setFillColor(5, 8, 5);
             doc.rect(0, 0, 210, 44, "F");
             doc.setDrawColor(57, 255, 20);
@@ -1833,7 +1795,6 @@
             doc.setTextColor(180, 255, 170);
             doc.text("OFFICIAL ENROLLMENT & PAYMENT RECEIPT  |  12 FEBRUARY 2027", 15, 35);
 
-            // Registration Details
             doc.setTextColor(20, 20, 20);
             doc.setFontSize(11);
             doc.setFont("helvetica", "bold");
@@ -1852,7 +1813,6 @@
             doc.setDrawColor(200, 200, 200);
             doc.line(15, 105, 195, 105);
 
-            // Events & Certificate Names
             doc.setFont("helvetica", "bold");
             doc.setFontSize(11);
             doc.text("REGISTERED EVENTS & CERTIFICATE PARTICIPANT NAMES:", 15, 114);

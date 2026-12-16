@@ -332,25 +332,50 @@
     <div id="mainSiteContent">
 
         <!-- Top Navigation Bar -->
-        <nav class="sticky top-0 z-40 bg-omni-black/95 border-b border-omni-green/30 w-full">
-            <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
-                <a href="#" class="flex items-center gap-2 group shrink-0">
-                    <svg class="w-7 h-7 sm:w-8 sm:h-8 text-omni-green group-hover:rotate-90 transition-transform duration-300" viewBox="0 0 100 100">
-                        <circle cx="50" cy="50" r="45" fill="#111" stroke="#39FF14" stroke-width="6"/>
-                        <polygon points="22,22 78,22 50,50" fill="#39FF14"/>
-                        <polygon points="22,78 78,78 50,50" fill="#39FF14"/>
-                    </svg>
-                    <span class="font-hero font-bold text-base sm:text-lg tracking-wider text-white">CELPHY<span class="text-omni-green">'2K27</span></span>
-                </a>
+        <!-- Top Navigation Bar -->
+<nav class="sticky top-0 z-40 bg-omni-black/95 border-b border-omni-green/30 w-full">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 group shrink-0">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-omni-green group-hover:rotate-90 transition-transform duration-300" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="#111" stroke="#39FF14" stroke-width="6"/>
+                <polygon points="22,22 78,22 50,50" fill="#39FF14"/>
+                <polygon points="22,78 78,78 50,50" fill="#39FF14"/>
+            </svg>
+            <span class="font-hero font-bold text-base sm:text-lg tracking-wider text-white">CELPHY<span class="text-omni-green">'2K27</span></span>
+        </a>
 
-                <div class="flex items-center gap-3 sm:gap-6 text-[11px] sm:text-sm font-medium text-gray-300">
-                    <a href="#events" class="hover:text-omni-green transition-colors">Events</a>
-                    <a href="#venue" class="hover:text-omni-green transition-colors">Venue</a>
-                    <a href="#guidelines" class="hover:text-omni-green transition-colors">Info</a>
-                    <a href="#contact" class="hover:text-omni-green transition-colors">Contact</a>
-                </div>
-            </div>
-        </nav>
+        <!-- Desktop View Links (Phone-la hidden, Desktop-la normal-aa theriyum) -->
+        <div class="hidden sm:flex items-center gap-6 text-sm font-medium text-gray-300">
+            <a href="#events" class="hover:text-omni-green transition-colors">Events</a>
+            <a href="#venue" class="hover:text-omni-green transition-colors">Venue</a>
+            <a href="#guidelines" class="hover:text-omni-green transition-colors">Info</a>
+            <a href="#contact" class="hover:text-omni-green transition-colors">Contact</a>
+        </div>
+
+        <!-- Mobile 3-Line Hamburger Button (Phone-la mattum theriyum) -->
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu"
+            class="sm:hidden w-10 h-10 rounded-xl bg-omni-card border border-omni-green/40 text-omni-green flex items-center justify-center text-lg active:scale-95 transition-all cursor-pointer">
+            <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu (3-Line click panna open aagum) -->
+    <div id="mobileDropdownMenu" class="hidden sm:hidden bg-omni-card/95 border-t border-omni-green/30 px-4 py-3 space-y-1.5 shadow-2xl">
+        <a href="#events" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-hero font-bold text-gray-200 hover:bg-omni-green/15 hover:text-omni-green transition-all">
+            <i class="fa-solid fa-bolt text-omni-green w-5"></i> Events
+        </a>
+        <a href="#venue" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-hero font-bold text-gray-200 hover:bg-omni-green/15 hover:text-omni-green transition-all">
+            <i class="fa-solid fa-location-crosshairs text-omni-green w-5"></i> Venue
+        </a>
+        <a href="#guidelines" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-hero font-bold text-gray-200 hover:bg-omni-green/15 hover:text-omni-green transition-all">
+            <i class="fa-solid fa-circle-info text-omni-green w-5"></i> Info
+        </a>
+        <a href="#contact" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-hero font-bold text-gray-200 hover:bg-omni-green/15 hover:text-omni-green transition-all">
+            <i class="fa-solid fa-headset text-omni-green w-5"></i> Contact
+        </a>
+    </div>
+</nav>
 
         <!-- HERO SECTION -->
         <header class="relative pt-8 pb-12 sm:pt-10 sm:pb-14 px-3 sm:px-4 text-center border-b border-omni-green/20 w-full overflow-hidden">
@@ -1966,6 +1991,38 @@
             box.classList.remove("hidden");
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => box.classList.add("hidden"), 4500);
+        }
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById("toastBox");
+            document.getElementById("toastMessage").textContent = msg;
+            box.classList.remove("hidden");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => box.classList.add("hidden"), 4500);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobileDropdownMenu");
+            const icon = document.getElementById("mobileMenuIcon");
+            const isHidden = menu.classList.contains("hidden");
+
+            if (isHidden) {
+                menu.classList.remove("hidden");
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-xmark");
+            } else {
+                menu.classList.add("hidden");
+                icon.classList.remove("fa-xmark");
+                icon.classList.add("fa-bars");
+            }
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById("mobileDropdownMenu");
+            const icon = document.getElementById("mobileMenuIcon");
+            menu.classList.add("hidden");
+            icon.classList.remove("fa-xmark");
+            icon.classList.add("fa-bars");
         }
     </script>
 </body>

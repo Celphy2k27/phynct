@@ -1983,15 +1983,6 @@
             update();
             setInterval(update, 1000);
         }
-
-        let toastTimeout;
-        function showToast(msg) {
-            const box = document.getElementById("toastBox");
-            document.getElementById("toastMessage").textContent = msg;
-            box.classList.remove("hidden");
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => box.classList.add("hidden"), 4500);
-        }
         let toastTimeout;
         function showToast(msg) {
             const box = document.getElementById("toastBox");

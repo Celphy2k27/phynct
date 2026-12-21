@@ -307,7 +307,7 @@
             </h2>
             <p class="mt-2 text-xs sm:text-sm text-gray-300 leading-relaxed">
                 Welcome to <strong class="text-white font-hero">CELPHY'2K27</strong> — <span class="text-omni-green font-semibold">Energize the Future!</span><br>
-                State Level Physics Fest • 12 Feb 2027
+                State Level Physics Fest • 19 Feb 2027
             </p>
 
             <div class="mt-5 flex flex-col items-center">
@@ -332,50 +332,49 @@
     <div id="mainSiteContent">
 
         <!-- Top Navigation Bar -->
-        <!-- Top Navigation Bar -->
-<nav class="sticky top-0 z-40 bg-omni-black/95 border-b border-omni-green/30 w-full">
-    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
-        <!-- Logo -->
-        <a href="#" class="flex items-center gap-2 group shrink-0">
-            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-omni-green group-hover:rotate-90 transition-transform duration-300" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="45" fill="#111" stroke="#39FF14" stroke-width="6"/>
-                <polygon points="22,22 78,22 50,50" fill="#39FF14"/>
-                <polygon points="22,78 78,78 50,50" fill="#39FF14"/>
-            </svg>
-            <span class="font-hero font-bold text-base sm:text-lg tracking-wider text-white">CELPHY<span class="text-omni-green">'2K27</span></span>
-        </a>
+        <nav class="sticky top-0 z-40 bg-omni-black/95 border-b border-omni-green/30 w-full">
+            <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group shrink-0">
+                    <svg class="w-7 h-7 sm:w-8 sm:h-8 text-omni-green group-hover:rotate-90 transition-transform duration-300" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" fill="#111" stroke="#39FF14" stroke-width="6"/>
+                        <polygon points="22,22 78,22 50,50" fill="#39FF14"/>
+                        <polygon points="22,78 78,78 50,50" fill="#39FF14"/>
+                    </svg>
+                    <span class="font-hero font-bold text-base sm:text-lg tracking-wider text-white">CELPHY<span class="text-omni-green">'2K27</span></span>
+                </a>
 
-        <!-- Desktop View Links (Phone-la hidden, Desktop-la normal-aa theriyum) -->
-        <div class="hidden sm:flex items-center gap-6 text-sm font-medium text-gray-300">
-            <a href="#events" class="hover:text-omni-green transition-colors">Events</a>
-            <a href="#venue" class="hover:text-omni-green transition-colors">Venue</a>
-            <a href="#guidelines" class="hover:text-omni-green transition-colors">Info</a>
-            <a href="#contact" class="hover:text-omni-green transition-colors">Contact</a>
-        </div>
+                <!-- Desktop View Links -->
+                <div class="hidden sm:flex items-center gap-6 text-sm font-medium text-gray-300">
+                    <a href="#events" class="hover:text-omni-green transition-colors">Events</a>
+                    <a href="#venue" class="hover:text-omni-green transition-colors">Venue</a>
+                    <a href="#guidelines" class="hover:text-omni-green transition-colors">Info</a>
+                    <a href="#contact" class="hover:text-omni-green transition-colors">Contact</a>
+                </div>
 
-        <!-- Mobile 3-Line Hamburger Button (Phone-la mattum theriyum) -->
-        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu"
-            class="sm:hidden w-10 h-10 rounded-xl bg-omni-card border border-omni-green/40 text-omni-green flex items-center justify-center text-lg active:scale-95 transition-all cursor-pointer">
-            <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
-        </button>
-    </div>
+                <!-- Mobile 3-Line Hamburger Button -->
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu"
+                    class="sm:hidden w-10 h-10 rounded-xl bg-omni-card border border-omni-green/40 text-omni-green flex items-center justify-center text-lg active:scale-95 transition-all cursor-pointer">
+                    <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
+                </button>
+            </div>
 
-    <!-- Mobile Dropdown Menu (3-Line click panna open aagum) -->
-    <div id="mobileDropdownMenu" class="hidden sm:hidden bg-omni-card/95 border-t border-omni-green/30 px-4 py-3 space-y-1.5 shadow-2xl">
-        <a href="#events" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-hero font-bold text-gray-200 hover:bg-omni-green/15 hover:text-omni-green transition-all">
-            <i class="fa-solid fa-bolt text-omni-green w-5"></i> Events
-        </a>
-        <a href="#venue" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-hero font-bold text-gray-200 hover:bg-omni-green/15 hover:text-omni-green transition-all">
-            <i class="fa-solid fa-location-crosshairs text-omni-green w-5"></i> Venue
-        </a>
-        <a href="#guidelines" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-hero font-bold text-gray-200 hover:bg-omni-green/15 hover:text-omni-green transition-all">
-            <i class="fa-solid fa-circle-info text-omni-green w-5"></i> Info
-        </a>
-        <a href="#contact" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-hero font-bold text-gray-200 hover:bg-omni-green/15 hover:text-omni-green transition-all">
-            <i class="fa-solid fa-headset text-omni-green w-5"></i> Contact
-        </a>
-    </div>
-</nav>
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobileDropdownMenu" class="hidden sm:hidden bg-omni-card/95 border-t border-omni-green/30 px-4 py-3 space-y-1.5 shadow-2xl">
+                <a href="#events" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-hero font-bold text-gray-200 hover:bg-omni-green/15 hover:text-omni-green transition-all">
+                    <i class="fa-solid fa-bolt text-omni-green w-5"></i> Events
+                </a>
+                <a href="#venue" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-hero font-bold text-gray-200 hover:bg-omni-green/15 hover:text-omni-green transition-all">
+                    <i class="fa-solid fa-location-crosshairs text-omni-green w-5"></i> Venue
+                </a>
+                <a href="#guidelines" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-hero font-bold text-gray-200 hover:bg-omni-green/15 hover:text-omni-green transition-all">
+                    <i class="fa-solid fa-circle-info text-omni-green w-5"></i> Info
+                </a>
+                <a href="#contact" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-hero font-bold text-gray-200 hover:bg-omni-green/15 hover:text-omni-green transition-all">
+                    <i class="fa-solid fa-headset text-omni-green w-5"></i> Contact
+                </a>
+            </div>
+        </nav>
 
         <!-- HERO SECTION -->
         <header class="relative pt-8 pb-12 sm:pt-10 sm:pb-14 px-3 sm:px-4 text-center border-b border-omni-green/20 w-full overflow-hidden">
@@ -438,7 +437,7 @@
                 <div class="max-w-xl mx-auto bg-omni-card border border-omni-green/40 rounded-2xl p-4 sm:p-5 mb-7 shadow-xl">
                     <div class="flex flex-wrap items-center justify-center gap-2 text-white font-hero font-bold text-sm sm:text-lg mb-3">
                         <i class="fa-regular fa-calendar-check text-omni-green"></i>
-                        <span>12 FEBRUARY 2027</span>
+                        <span>19 FEBRUARY 2027</span>
                         <span class="text-[10px] sm:text-xs bg-omni-green text-black px-2 py-0.5 rounded font-bold">9:00 AM ONWARDS</span>
                     </div>
 
@@ -594,11 +593,11 @@
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
-                            <span>Registration fee is <strong>₹200 per unique participant</strong>. One participant can participate in a <strong>maximum of 2 events only</strong> (even if there is no clash).</span>
+                            <span>Registration fee is <strong>₹150 per unique participant</strong>. One participant can participate in a <strong>maximum of 2 events only</strong> (even if there is no clash).</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
-                            <span>Reporting time at the registration desk is <strong>08:45 AM</strong> on 12th February 2027.</span>
+                            <span>Reporting time at the registration desk is <strong>08:45 AM</strong> on 19th February 2027.</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-caret-right text-omni-green mt-1"></i>
@@ -761,7 +760,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-omni-green/10 border border-omni-green/40 rounded-xl px-4 py-2.5 mb-4">
                     <p class="text-xs text-gray-200">
                         <i class="fa-solid fa-circle-info text-omni-green mr-1"></i>
-                        Fee is <strong>₹200 per person</strong>. One participant can participate in a <strong>maximum of 2 events only</strong> (even if there is no clash).
+                        Fee is <strong>₹150 per person</strong>. One participant can participate in a <strong>maximum of 2 events only</strong> (even if there is no clash).
                     </p>
                     <span id="liveMiniCounter" class="shrink-0 font-hero text-xs font-bold text-omni-green bg-omni-black px-3 py-1 rounded-lg border border-omni-green/40">
                         Unique: 0 | ₹0
@@ -801,7 +800,7 @@
 
                         <div class="border-t border-omni-green/30 pt-3.5 space-y-2 text-xs sm:text-sm">
                             <div class="flex justify-between text-gray-300">
-                                <span>Total Event Slots (<span id="calcTotalSlots">0</span> × ₹200)</span>
+                                <span>Total Event Slots (<span id="calcTotalSlots">0</span> × ₹150)</span>
                                 <span id="calcGrossAmount" class="font-semibold">₹0</span>
                             </div>
                             <div class="flex justify-between text-omni-green font-semibold">
@@ -946,7 +945,7 @@
                 <div class="max-w-md mx-auto bg-omni-black border border-omni-green/40 rounded-2xl p-3.5 mt-3 text-xs text-gray-200 space-y-1">
                     <p>Registration ID: <strong id="confirmedRegId" class="text-omni-green font-hero text-sm"></strong></p>
                     <p>Team Leader: <strong id="confirmedLeaderName" class="text-white"></strong></p>
-                    <p class="text-[11px] text-gray-400">Download your official PDF receipt below and bring it along with College ID cards on <strong>12 Feb 2027</strong>.</p>
+                    <p class="text-[11px] text-gray-400">Download your official PDF receipt below and bring it along with College ID cards on <strong>19 Feb 2027</strong>.</p>
                 </div>
 
                 <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -978,8 +977,8 @@
             UPI_ID: "mbharath2394@okhdfcbank",
             UPI_PAYEE_NAME: "CELPHY 2K27 Physics Dept",
             GOOGLE_SHEET_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbwhP9riYdm6iCcC7Bsq_Ji6wJRFmPhN2PTzolGZTlnXVbbsIi1ZYwrj8VWJRzCZQrBIfg/exec",
-            FEE_PER_PERSON: 200,
-            EVENT_DATE_ISO: "2027-02-12T09:00:00+05:30",
+            FEE_PER_PERSON: 150,
+            EVENT_DATE_ISO: "2027-02-19T09:00:00+05:30",
             COORDINATORS: [
                 { 
                     role: "Staff Coordinator", 
@@ -1818,7 +1817,7 @@
             doc.setFontSize(10);
             doc.text("DEPARTMENT OF PHYSICS | NATIONAL COLLEGE (AUTONOMOUS), TRICHY", 15, 27);
             doc.setTextColor(180, 255, 170);
-            doc.text("OFFICIAL ENROLLMENT & PAYMENT RECEIPT  |  12 FEBRUARY 2027", 15, 35);
+            doc.text("OFFICIAL ENROLLMENT & PAYMENT RECEIPT  |  19 FEBRUARY 2027", 15, 35);
 
             doc.setTextColor(20, 20, 20);
             doc.setFontSize(11);
@@ -1870,7 +1869,7 @@
             doc.setFont("helvetica", "normal");
             doc.setFontSize(10);
             doc.setTextColor(30, 30, 30);
-            doc.text(`Total Event Slots Filled: ${d.totalEntries} x Rs. 200 = Rs. ${d.grossAmount}`, 20, y + 9);
+            doc.text(`Total Event Slots Filled: ${d.totalEntries} x Rs. 150 = Rs. ${d.grossAmount}`, 20, y + 9);
             doc.text(`Multi-Event Same Person Discount (${d.duplicateCount} repeated): - Rs. ${d.discountAmount}`, 20, y + 17);
 
             doc.setFont("helvetica", "bold");

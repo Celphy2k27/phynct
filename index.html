@@ -283,6 +283,96 @@
             border-radius: 4px;
             border: 1px solid #39FF14;
         }
+
+        /* ===================================================================== */
+/* BEN 10 x CHRISTMAS EDITION THEME                                      */
+/* ===================================================================== */
+.xmas-banner {
+    background: linear-gradient(90deg, #0b190b 0%, #3a0d0d 30%, #0e2a0e 50%, #3a0d0d 70%, #0b190b 100%);
+    border-bottom: 1.5px solid rgba(57, 255, 20, 0.45);
+    box-shadow: 0 2px 18px rgba(57, 255, 20, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.xmas-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: xmasScroll 18s linear infinite;
+}
+
+@keyframes xmasScroll {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Snowfall Layer */
+#snowCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 45;
+}
+
+/* Flying Santa Claus */
+.santa-fly {
+    position: fixed;
+    top: 14%;
+    left: -220px;
+    font-size: 2.2rem;
+    z-index: 44;
+    pointer-events: none;
+    filter: drop-shadow(0 0 12px rgba(255, 60, 60, 0.7)) drop-shadow(0 0 20px rgba(57, 255, 20, 0.5));
+    animation: flySanta 22s linear infinite;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+@keyframes flySanta {
+    0%   { transform: translateX(-120px) translateY(0px) rotate(4deg); opacity: 0; }
+    5%   { opacity: 1; }
+    25%  { transform: translateX(30vw) translateY(-18px) rotate(-2deg); }
+    50%  { transform: translateX(60vw) translateY(10px) rotate(3deg); }
+    75%  { transform: translateX(90vw) translateY(-12px) rotate(-2deg); }
+    95%  { opacity: 1; }
+    100% { transform: translateX(125vw) translateY(0px) rotate(4deg); opacity: 0; }
+}
+
+/* Twinkling Omnitrix Christmas Lights */
+.xmas-lights {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    padding: 0 8px;
+    pointer-events: none;
+    position: relative;
+    z-index: 41;
+}
+
+.light-bulb {
+    width: 10px;
+    height: 14px;
+    border-radius: 50%;
+    animation: twinkle 1.6s infinite alternate ease-in-out;
+}
+.light-bulb.green { background: #39FF14; box-shadow: 0 0 10px #39FF14; animation-delay: 0s; }
+.light-bulb.red   { background: #FF3B3B; box-shadow: 0 0 10px #FF3B3B; animation-delay: 0.4s; }
+.light-bulb.gold  { background: #FFD700; box-shadow: 0 0 10px #FFD700; animation-delay: 0.8s; }
+
+@keyframes twinkle {
+    0%   { opacity: 0.35; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Subtle Snow Cap on Navbar */
+nav.sticky {
+    border-top: 2px solid rgba(255, 255, 255, 0.35);
+}
+        
     </style>
 </head>
 <body class="site-locked antialiased selection:bg-omni-green selection:text-black">
@@ -330,6 +420,37 @@
     <!-- MAIN WEBSITE WRAPPER                                                  -->
     <!-- ===================================================================== -->
     <div id="mainSiteContent">
+
+        <!-- Snowfall Canvas -->
+<canvas id="snowCanvas"></canvas>
+
+<!-- Flying Santa Claus (Ben 10 Christmas Vibe) -->
+<div class="santa-fly" aria-hidden="true">
+    <span>🦌</span>
+    <span>🛷</span>
+    <span>🎅</span>
+    <span class="text-xs font-hero font-bold text-omni-green bg-black/70 border border-omni-green/60 px-2 py-0.5 rounded-full">
+        HO-HO-HERO TIME!
+    </span>
+</div>
+
+<!-- Top Christmas Wishes Banner -->
+<div class="xmas-banner w-full py-2 text-center z-40">
+    <div class="xmas-marquee font-hero text-[11px] sm:text-xs font-bold tracking-widest text-white">
+        🎄 <span class="text-red-400">MERRY CHRISTMAS 2026</span> &amp; <span class="text-omni-green">HAPPY NEW YEAR 2027!</span> 🎅 
+        &nbsp;•&nbsp; CELPHY'2K27 WISHES YOU A SNOWY, <span class="text-omni-green">OMNITRIX-POWERED</span> CHRISTMAS! ❄️ 
+        &nbsp;•&nbsp; GET READY FOR <span class="text-yellow-300">19 FEB 2027</span> — IT'S HERO TIME! 🎁
+    </div>
+</div>
+
+<!-- Twinkling Omnitrix Christmas Lights -->
+<div class="xmas-lights bg-omni-black/90 border-b border-white/10 py-1">
+    <span class="light-bulb green"></span><span class="light-bulb red"></span><span class="light-bulb gold"></span>
+    <span class="light-bulb green"></span><span class="light-bulb red"></span><span class="light-bulb gold"></span>
+    <span class="light-bulb green"></span><span class="light-bulb red"></span><span class="light-bulb gold"></span>
+    <span class="light-bulb green"></span><span class="light-bulb red"></span><span class="light-bulb gold"></span>
+    <span class="light-bulb green"></span><span class="light-bulb red"></span><span class="light-bulb gold"></span>
+</div>
 
         <!-- Top Navigation Bar -->
         <nav class="sticky top-0 z-40 bg-omni-black/95 border-b border-omni-green/30 w-full">
@@ -2014,6 +2135,57 @@
             icon.classList.remove("fa-xmark");
             icon.classList.add("fa-bars");
         }
+
+        // =====================================================================
+// BEN 10 x CHRISTMAS SNOWFALL ANIMATION
+// =====================================================================
+(function initChristmasSnow() {
+    const canvas = document.getElementById('snowCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    });
+
+    const flakeCount = window.innerWidth < 640 ? 45 : 85;
+    const flakes = Array.from({ length: flakeCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 3 + 1.2,
+        d: Math.random() * 1.2 + 0.4,
+        drift: Math.random() * 0.8 - 0.4,
+        // Subtle mix of pure white snow & faint Omnitrix-green frost!
+        color: Math.random() > 0.82 ? 'rgba(57, 255, 20, 0.55)' : 'rgba(255, 255, 255, 0.82)'
+    }));
+
+    function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+        for (const f of flakes) {
+            ctx.beginPath();
+            ctx.fillStyle = f.color;
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            f.y += f.d;
+            f.x += f.drift + Math.sin(f.y * 0.015) * 0.4;
+
+            if (f.y > height + 5) {
+                f.y = -10;
+                f.x = Math.random() * width;
+            }
+            if (f.x > width + 5) f.x = -5;
+            if (f.x < -5) f.x = width + 5;
+        }
+        requestAnimationFrame(drawSnow);
+    }
+
+    drawSnow();
+})();
     </script>
 </body>
 </html>
